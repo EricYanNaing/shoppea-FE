@@ -4,13 +4,13 @@ React, TypeScript and Vite. Use Node 24 and npm. Run `npm ci` then `npm run dev`
 
 ## Try the demo
 
-Development and tests use mock auth. Open /register for Shopper or /register?role=merchant for Merchant. Register with test details and log in using the same credentials. A built-in shopper is alex@example.com with password shoppea. Demo accounts live in memory until reload. The active session and built-in demo profile survive a tab reload. Never enter real credentials in demo mode.
+Development and tests use mock auth. Open /register to create a shopper account. Register with test details and log in using the same credentials. A built-in shopper is alex@example.com with password shoppea. Demo accounts live in memory until reload. The active session and built-in demo profile survive a tab reload. Never enter real credentials in demo mode.
 
 ## API configuration
 
 Copy .env.example to .env.local and set VITE_USE_MOCK_API=false to connect to the server on localhost:3000. Restart Vite. Production defaults to same-origin /api/v1 unless overridden. To preview a demo build explicitly use `VITE_USE_MOCK_API=true npm run build`. Keep secrets out of VITE_ variables.
 
-The cookie client supports login, session lookup, refresh, logout and customer registration. Merchant selection is blocked in live mode because the server creates customers only. Enable it only once the server accepts and validates merchant applications. No store is created by these forms.
+The cookie client supports login, session lookup, refresh, logout and customer registration. Only CUSTOMER sessions are accepted by the storefront. The shared server still handles other roles. No store is created by these forms.
 
 ## Structure
 
@@ -55,7 +55,7 @@ The image tiles group products by category. For shops with more than one page, a
 
 ## Marketplace directories
 
-The landing carousel links to `/products`, `/shops` and `/register?role=merchant`. Both directories use the existing catalog endpoints with `keyword` and `category` URL parameters. The shop spotlight displays a sample of the first page. Recently joined shops follow the server's newest-first order. Merchant registration remains available in demo mode.
+The landing carousel links to `/products` and `/shops`. Both directories use the existing catalog endpoints with `keyword` and `category` URL parameters. The shop spotlight displays a sample of the first page. Recently joined shops follow the server's newest-first order. Merchant banners are informational and have no links.
 
 ## Profile, cart and checkout
 

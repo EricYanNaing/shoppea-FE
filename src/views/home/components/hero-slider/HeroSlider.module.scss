@@ -14,8 +14,8 @@
   user-select: none;
 }
 .target {
-  position:absolute;
-  inset:0;
+  position: absolute;
+  inset: 0;
   &:active {
     scale: none;
   }
@@ -76,11 +76,11 @@
   font-style: normal;
 }
 .invitation {
-  display:inline-flex;
-  align-items:center;
-  min-height:48px;
-  font-size:16px;
-  font-weight:500;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 500;
 }
 .action {
   display: inline-flex;

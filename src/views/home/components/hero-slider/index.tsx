@@ -81,8 +81,17 @@ export function HeroSlider() {
             />
           </div>
         ))}
-        {url && <Link className={s.target} to={url} draggable={false} aria-label={t(action)}
-        onClick={(e)=>{if(swiped.current && e.detail) e.preventDefault()}}/>}
+        {url && (
+          <Link
+            className={s.target}
+            to={url}
+            draggable={false}
+            aria-label={t(action)}
+            onClick={(e) => {
+              if (swiped.current && e.detail) e.preventDefault()
+            }}
+          />
+        )}
       </div>
       <div className={s.controls}>
         <span aria-hidden="true">0{index + 1}</span>

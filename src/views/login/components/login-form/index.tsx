@@ -34,7 +34,11 @@ export function LoginForm() {
         error={errors.password?.message}
         autoComplete="current-password"
       />
-      {mutation.isError && <span role="alert">{t(mutation.error instanceof CustomerOnlyError ? 'customerOnly' : 'badLogin')}</span>}
+      {mutation.isError && (
+        <span role="alert">
+          {t(mutation.error instanceof CustomerOnlyError ? 'customerOnly' : 'badLogin')}
+        </span>
+      )}
       <button className="primary" disabled={mutation.isPending}>
         {t('login')}
       </button>{' '}

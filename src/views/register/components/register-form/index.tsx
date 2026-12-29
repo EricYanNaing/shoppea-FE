@@ -23,30 +23,30 @@ export function RegisterForm() {
     <form
       noValidate
       onSubmit={handleSubmit((values) => {
-          mutation.mutate(values, {
-            onSuccess: (user) => {
-              toast.success(t('created'))
-              navigate('/login', { replace: true, state: { email: user.email } })
-            },
-          })
+        mutation.mutate(values, {
+          onSuccess: (user) => {
+            toast.success(t('created'))
+            navigate('/login', { replace: true, state: { email: user.email } })
+          },
+        })
       })}
     >
-          <Field field={register('name')} error={errors.name?.message} autoComplete="name" />
-          <Field field={register('email')} error={errors.email?.message} autoComplete="email" />
-          <Field
-            field={register('password')}
-            error={errors.password?.message}
-            autoComplete="new-password"
-          />
-          <Field
-            field={register('confirmPassword')}
-            error={errors.confirmPassword?.message}
-            autoComplete="new-password"
-          />
-          {mutation.isError && <span role="alert">{t('badRegister')}</span>}
-          <button className="primary" disabled={mutation.isPending}>
-            {t('register')}
-          </button>
+      <Field field={register('name')} error={errors.name?.message} autoComplete="name" />
+      <Field field={register('email')} error={errors.email?.message} autoComplete="email" />
+      <Field
+        field={register('password')}
+        error={errors.password?.message}
+        autoComplete="new-password"
+      />
+      <Field
+        field={register('confirmPassword')}
+        error={errors.confirmPassword?.message}
+        autoComplete="new-password"
+      />
+      {mutation.isError && <span role="alert">{t('badRegister')}</span>}
+      <button className="primary" disabled={mutation.isPending}>
+        {t('register')}
+      </button>
     </form>
   )
 }

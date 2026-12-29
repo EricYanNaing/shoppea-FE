@@ -14,15 +14,16 @@ afterEach(() => {
   document.cookie = 'shoppea_consent=; Max-Age=0; Path=/'
   localStorage.clear()
 })
-test.each(['CUSTOMER', 'MERCHANT'])('register, sign in and sign out as %s', async (role) => {
-  window.history.pushState({}, '', '/register')
+test('old merchant links only allow shopper registration, login and logout', async () => {
+  window.history.pushState({}, '', '/register?role=merchant')
   render(
     <AppProviders>
       <App />
     </AppProviders>,
   )
-  const email = role + '@example.com'
-  fireEvent.click(await screen.findByLabelText(role === 'CUSTOMER' ? 'Shopper' : 'Merchant'))
+  const email = 'customer@example.com'
+  await screen.findByLabelText('Your name')
+  expect(screen.queryByRole('radio')).toBeNull()
   function fill(label: string, value: string) {
     fireEvent.change(screen.getByLabelText(label), { target: { value } })
   }
@@ -36,7 +37,7 @@ test.each(['CUSTOMER', 'MERCHANT'])('register, sign in and sign out as %s', asyn
   fill('Password', 'demo123')
   fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
   await screen.findByText('Test User')
-  expect((await currentUser())?.role).toBe(role)
+  expect((await currentUser())?.role).toBe('CUSTOMER')
   const trigger = screen.getByRole('button', { name: 'Log out' })
   // jsdom does not implement the native dialog methods.
   const dialog = document.querySelector('dialog')!
@@ -50,7 +51,7 @@ test.each(['CUSTOMER', 'MERCHANT'])('register, sign in and sign out as %s', asyn
   const modal = screen.getByRole('dialog', { name: 'Log out of Shoppea?' })
   fireEvent.click(within(modal).getByRole('button', { name: 'Cancel' }))
   expect(screen.queryByRole('dialog')).toBeNull()
-  expect((await currentUser())?.role).toBe(role)
+  expect((await currentUser())?.role).toBe('CUSTOMER')
   fireEvent.click(trigger)
   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Log out' }))
   await screen.findByRole('link', { name: 'Profile' })
@@ -69,7 +70,6 @@ test.each([
     password,
     confirmPassword: password,
     name: 'Alex',
-    role: 'CUSTOMER',
   }
   for (const schema of [loginSchema, registerSchema]) {
     const result = schema.safeParse(input)
@@ -83,9 +83,9 @@ test('rejects mismatched passwords and unsupported roles', () => {
     email: 'a@example.com',
     password: 'abcdef',
     confirmPassword: 'abcdef',
-    role: 'CUSTOMER',
   }
   expect(registerSchema.safeParse({ ...input, confirmPassword: 'different' }).success).toBe(false)
+  expect(registerSchema.safeParse({ ...input, role: 'MERCHANT' }).success).toBe(false)
   expect(registerSchema.safeParse({ ...input, role: 'ADMIN' }).success).toBe(false)
 })
 test('switches auth labels and keeps the selected language with consent', async () => {

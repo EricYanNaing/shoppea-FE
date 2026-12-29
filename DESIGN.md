@@ -188,10 +188,10 @@ Show a native dialog on first visit. Essential only keeps session functionality 
 ## Authentication and feedback
 
 - Keep language selection and a route home available before login. Replace the profile icon with the account name and logout control after login.
-- Give Shopper and Merchant equal weight in one radio group. Support keyboard selection and a visible focus outline. Never offer admin registration.
+- Use one shopper registration form without a role selector. Only customer accounts can sign in here.
 - Keep labels visible above 48px inputs. Use 4px input and action radii and a minimum 44px touch target. Include independent password visibility controls.
 - Place errors next to their field. Announce submission errors and preserve entered values. Disable submission during requests. Use top-center charcoal notifications with warm white text, a status icon and a dismiss button. Underline the optional cart action. Use a peach alert icon for errors.
-- Label demo forms clearly. Live merchant registration requires explicit server support. Account registration does not imply shop approval.
+- Label demo forms clearly. Keep both merchant banners informational, without links or buttons.
 
 ## Catalog and navigation
 
