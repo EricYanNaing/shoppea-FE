@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "message": "Store categories retrieved successfully",
+  "data": [
+    {
+      "id": "sc-arts-and-crafts",
+      "name": "Arts and Crafts",
+      "slug": "arts-and-crafts"
+    },
+    {
+      "id": "sc-beauty",
+      "name": "Beauty",
+      "slug": "beauty"
+    },
+    {
+      "id": "sc-electronics",
+      "name": "Electronics",
+      "slug": "electronics"
+    },
+    {
+      "id": "sc-fashion",
+      "name": "Fashion",
+      "slug": "fashion"
+    },
+    {
+      "id": "sc-food-and-drink",
+      "name": "Food and Drink",
+      "slug": "food-and-drink"
+    },
+    {
+      "id": "sc-home-and-living",
+      "name": "Home and Living",
+      "slug": "home-and-living"
+    },
+    {
+      "id": "sc-sports",
+      "name": "Sports",
+      "slug": "sports"
+    },
+    {
+      "id": "sc-travel",
+      "name": "Travel",
+      "slug": "travel"
+    }
+  ]
+}

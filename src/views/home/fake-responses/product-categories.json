@@ -1,0 +1,66 @@
+{
+  "success": true,
+  "message": "Product categories retrieved successfully",
+  "data": [
+    {
+      "id": "pc-accessories",
+      "name": "Accessories",
+      "slug": "accessories"
+    },
+    {
+      "id": "pc-activewear",
+      "name": "Activewear",
+      "slug": "activewear"
+    },
+    {
+      "id": "pc-audio",
+      "name": "Audio",
+      "slug": "audio"
+    },
+    {
+      "id": "pc-bags",
+      "name": "Bags",
+      "slug": "bags"
+    },
+    {
+      "id": "pc-cameras",
+      "name": "Cameras",
+      "slug": "cameras"
+    },
+    {
+      "id": "pc-coffee",
+      "name": "Coffee",
+      "slug": "coffee"
+    },
+    {
+      "id": "pc-eyewear",
+      "name": "Eyewear",
+      "slug": "eyewear"
+    },
+    {
+      "id": "pc-lighting",
+      "name": "Lighting",
+      "slug": "lighting"
+    },
+    {
+      "id": "pc-plants",
+      "name": "Plants",
+      "slug": "plants"
+    },
+    {
+      "id": "pc-skincare",
+      "name": "Skincare",
+      "slug": "skincare"
+    },
+    {
+      "id": "pc-sneakers",
+      "name": "Sneakers",
+      "slug": "sneakers"
+    },
+    {
+      "id": "pc-stationery",
+      "name": "Stationery",
+      "slug": "stationery"
+    }
+  ]
+}

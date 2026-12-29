@@ -1,6 +1,6 @@
 import { test, expect, afterEach } from 'vitest'
 import { cleanup, render, screen, fireEvent } from '@testing-library/react'
-import './i18n'
+import { languages } from './i18n'
 import { App } from './App'
 import { AppProviders } from './providers/AppProviders'
 import { queryClient } from './configs/query-client'
@@ -35,7 +35,7 @@ test.each(['CUSTOMER', 'MERCHANT'])('register, sign in and sign out as %s', asyn
   await screen.findByText('Test User')
   expect((await currentUser())?.role).toBe(role)
   fireEvent.click(screen.getByRole('button', { name: 'Log out' }))
-  await screen.findByText('Log in')
+  await screen.findByRole('link', { name: 'Profile' })
   expect(await currentUser()).toBeNull()
 })
 test('rejects mismatched passwords and unsupported roles', () => {
@@ -63,9 +63,74 @@ test('switches auth labels and keeps the selected language', async () => {
     ['th', 'ยินดีต้อนรับกลับมา'],
     ['en', 'Welcome back'],
   ]) {
-    fireEvent.change(select, { target: { value: lang } })
+    fireEvent.click(select)
+    fireEvent.click(screen.getByRole('option', { name: languages[lang as keyof typeof languages] }))
     await screen.findByText(title)
     expect(document.documentElement.lang).toBe(lang)
     expect(localStorage.getItem('language')).toBe(lang)
   }
+})
+test.each(['profile', 'cart'])(
+  'public Home only opens login on guest %s action',
+  async (action) => {
+    window.history.pushState({}, '', '/')
+    render(
+      <AppProviders>
+        <App />
+      </AppProviders>,
+    )
+    await screen.findByText('Studio Headphones')
+    const profile = await screen.findByRole('link', { name: 'Profile' })
+    expect(window.location.pathname).toBe('/')
+    expect(screen.queryByText('Create account')).toBeNull()
+    fireEvent.click(
+      action === 'profile' ? profile : screen.getByRole('button', { name: /Add to cart · Studio/ }),
+    )
+    await screen.findByText('Welcome back')
+    expect(window.location.pathname).toBe('/login')
+  },
+)
+test('signed-in cart click stays on Home without claiming a purchase', async () => {
+  window.history.pushState({}, '', '/')
+  queryClient.setQueryData(['auth', 'me'], { name: 'Alex', role: 'CUSTOMER' })
+  render(
+    <AppProviders>
+      <App />
+    </AppProviders>,
+  )
+  fireEvent.click(await screen.findByRole('button', { name: /Add to cart · Studio/ }))
+  await screen.findByText('Cart is coming soon.')
+  expect(window.location.pathname).toBe('/')
+})
+
+test('language picker supports keyboard selection, cancellation and outside taps', async () => {
+  window.history.pushState({}, '', '/')
+  render(
+    <AppProviders>
+      <App />
+    </AppProviders>,
+  )
+  const trigger = screen.getByRole('combobox')
+  const press = (key: string) => fireEvent.keyDown(trigger, { key })
+  trigger.focus()
+  press('Enter')
+  const selected = screen.getByRole('option', { selected: true })
+  expect(selected.textContent).toContain('English')
+  press('ArrowDown')
+  expect(trigger.getAttribute('aria-activedescendant')).toBe(
+    screen.getByRole('option', { name: 'မြန်မာ' }).id,
+  )
+  press('Escape')
+  expect(screen.queryByRole('listbox')).toBeNull()
+  expect(document.documentElement.lang).toBe('en')
+  press('End')
+  press('Enter')
+  expect(document.documentElement.lang).toBe('th')
+  expect(document.activeElement).toBe(trigger)
+  press('Home')
+  press(' ')
+  expect(document.documentElement.lang).toBe('en')
+  fireEvent.click(trigger)
+  fireEvent.pointerDown(document.body, { pointerType: 'touch' })
+  expect(trigger.getAttribute('aria-expanded')).toBe('false')
 })

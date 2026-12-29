@@ -1,0 +1,53 @@
+.menu {
+  display: none;
+}
+@media (max-width: 800px) {
+  .menu {
+    position: fixed;
+    z-index: 9;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    background: white;
+    padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--edge);
+    box-shadow: 0 -6px 24px #3120570a;
+  }
+  .menu button {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: var(--text);
+    font-size: clamp(10px, 2.7vw, 12px);
+    font-weight: 550;
+    padding: 3px 0;
+    min-height: 52px;
+    overflow-wrap: anywhere;
+  }
+  .menu button[aria-current] {
+    color: var(--link);
+  }
+  .menu svg {
+    box-sizing: content-box;
+    width: 21px;
+    height: 21px;
+    padding: 3px 11px;
+    border-radius: 18px;
+  }
+  .menu button[aria-current] svg,
+  .menu button:active svg {
+    background: #f1edff;
+  }
+  .menu span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 800px) {
+  :global(html):has(.menu) {
+    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}

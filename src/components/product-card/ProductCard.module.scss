@@ -1,0 +1,143 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 13px;
+  border: 1px solid var(--edge);
+  background: white;
+  overflow: hidden;
+  min-width: 0;
+  transition:
+    translate 220ms var(--ease),
+    box-shadow 220ms var(--ease),
+    border-color var(--duration);
+}
+.photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: #f1edff;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 420ms var(--ease);
+}
+.sale {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  background: #ff9f43;
+  color: #451e00;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 22px;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(12px, 1.1vw, 16px);
+}
+.vendor {
+  font-size: 13px;
+  color: #686477;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.card h3 {
+  font-size: clamp(0.925rem, 1.1vw, 1.05rem);
+  font-weight: 550;
+  margin: 5px 0 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.36;
+  min-height: 2.72em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.prices {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+.prices strong {
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  overflow-wrap: anywhere;
+}
+.prices del {
+  font-size: 12px;
+  color: #736d80;
+}
+.sold {
+  font-size: 12px;
+  color: #ba1a1a;
+}
+.footer button {
+  width: 44px;
+  border-radius: 9px;
+  background: #f1edff;
+}
+.footer button:enabled:active,
+.footer button:focus-visible {
+  background: var(--primary);
+  color: white;
+}
+.card:focus-within {
+  border-color: #c6baff;
+  box-shadow: 0 6px 20px #31196812;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    translate: 0 -4px;
+    border-color: #dfd8f6;
+    box-shadow: 0 10px 24px #31196815;
+  }
+  .footer button:enabled:hover {
+    background: var(--primary);
+    color: white;
+  }
+  .card:hover img {
+    scale: 1.045;
+  }
+}
+@media (max-width: 600px) {
+  .body {
+    padding: 10px;
+  }
+  .vendor {
+    font-size: 12px;
+  }
+  .prices strong {
+    font-size: clamp(14px, 4vw, 17px);
+  }
+  .card h3 {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .footer button {
+    margin-right: -4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer button:enabled:active {
+    scale: 0.9;
+  }
+}

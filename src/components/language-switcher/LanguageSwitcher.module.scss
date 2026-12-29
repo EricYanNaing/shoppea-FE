@@ -1,0 +1,115 @@
+.root {
+  position: relative;
+  font-size: 14px;
+}
+.trigger {
+  color: var(--text);
+  padding: 0 12px;
+  border-radius: 24px;
+  font-weight: 550;
+  gap: 7px;
+  svg:last-child {
+    transition: rotate var(--duration) var(--ease);
+  }
+  &[aria-expanded='true'] {
+    color: var(--link);
+    background: #f1edff;
+  }
+  &[aria-expanded='true'] svg:last-child {
+    rotate: 180deg;
+  }
+}
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 5;
+  width: min(232px, calc(100vw - 24px));
+  padding: 8px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid var(--edge);
+  box-shadow:
+    0 14px 40px #2318501a,
+    0 3px 9px #2318500d;
+  transform-origin: top right;
+}
+.heading {
+  padding: 6px 10px 8px;
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 600;
+}
+.option {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 11px;
+  font-weight: 500;
+  transition:
+    color var(--duration),
+    background-color var(--duration);
+  svg {
+    margin-left: auto;
+    stroke-width: 2.4;
+  }
+  &[aria-selected='true'] {
+    color: var(--link);
+    font-weight: 650;
+  }
+  &[aria-selected='true'] .badge {
+    background: var(--primary);
+    color: white;
+  }
+  &[data-active='true'],
+  &:active {
+    background: #f3efff;
+  }
+}
+.badge {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #f6f5fa;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 9px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover {
+    background: #f1edff;
+    color: var(--link);
+  }
+}
+@media (max-width: 600px) {
+  .root {
+    position: static;
+  }
+  .panel {
+    right: 12px;
+    top: calc(100% - 3px);
+  }
+  .trigger {
+    padding: 0 6px;
+    gap: 3px;
+  }
+  .trigger svg:first-child {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: open 180ms var(--ease);
+  }
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}

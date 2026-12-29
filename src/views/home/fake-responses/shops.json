@@ -1,0 +1,504 @@
+{
+  "success": true,
+  "message": "Stores retrieved successfully",
+  "data": [
+    {
+      "id": "store-1",
+      "name": "Wave Audio Studio",
+      "slug": "wave-audio-studio",
+      "description": "Headphones and speakers for home listening and travel.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=wave-audio-studio",
+      "bannerUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T12:00:00.000Z",
+      "updatedAt": "2026-12-07T12:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-electronics",
+          "name": "Electronics",
+          "slug": "electronics"
+        },
+        {
+          "id": "sc-travel",
+          "name": "Travel",
+          "slug": "travel"
+        }
+      ]
+    },
+    {
+      "id": "store-2",
+      "name": "Second Hand Studio",
+      "slug": "second-hand-studio",
+      "description": "Simple timepieces with interchangeable straps.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=second-hand-studio",
+      "bannerUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T11:00:00.000Z",
+      "updatedAt": "2026-12-07T11:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-fashion",
+          "name": "Fashion",
+          "slug": "fashion"
+        }
+      ]
+    },
+    {
+      "id": "store-3",
+      "name": "Stride Supply",
+      "slug": "stride-supply",
+      "description": "Sneakers for morning runs and everyday walks.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=stride-supply",
+      "bannerUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T10:00:00.000Z",
+      "updatedAt": "2026-12-07T10:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-fashion",
+          "name": "Fashion",
+          "slug": "fashion"
+        },
+        {
+          "id": "sc-sports",
+          "name": "Sports",
+          "slug": "sports"
+        }
+      ]
+    },
+    {
+      "id": "store-4",
+      "name": "Frame Supply",
+      "slug": "frame-supply",
+      "description": "Compact cameras and gear for street photography.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=frame-supply",
+      "bannerUrl": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T09:00:00.000Z",
+      "updatedAt": "2026-12-07T09:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-electronics",
+          "name": "Electronics",
+          "slug": "electronics"
+        },
+        {
+          "id": "sc-travel",
+          "name": "Travel",
+          "slug": "travel"
+        }
+      ]
+    },
+    {
+      "id": "store-5",
+      "name": "Solar Studio",
+      "slug": "solar-studio",
+      "description": "Sunglasses and lightweight frames for sunny days.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=solar-studio",
+      "bannerUrl": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T08:00:00.000Z",
+      "updatedAt": "2026-12-07T08:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-fashion",
+          "name": "Fashion",
+          "slug": "fashion"
+        },
+        {
+          "id": "sc-travel",
+          "name": "Travel",
+          "slug": "travel"
+        }
+      ]
+    },
+    {
+      "id": "store-6",
+      "name": "Ridge Supply",
+      "slug": "ridge-supply",
+      "description": "Daypacks and bags for work and weekend trips.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=ridge-supply",
+      "bannerUrl": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T07:00:00.000Z",
+      "updatedAt": "2026-12-07T07:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-fashion",
+          "name": "Fashion",
+          "slug": "fashion"
+        },
+        {
+          "id": "sc-travel",
+          "name": "Travel",
+          "slug": "travel"
+        }
+      ]
+    },
+    {
+      "id": "store-7",
+      "name": "River Coffee House",
+      "slug": "river-coffee-house",
+      "description": "Small batch coffee roasted for filter and espresso.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=river-coffee-house",
+      "bannerUrl": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T06:00:00.000Z",
+      "updatedAt": "2026-12-07T06:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-food-and-drink",
+          "name": "Food and Drink",
+          "slug": "food-and-drink"
+        }
+      ]
+    },
+    {
+      "id": "store-8",
+      "name": "Dew House",
+      "slug": "dew-house",
+      "description": "Simple cleansing and moisturizing routines.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=dew-house",
+      "bannerUrl": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T05:00:00.000Z",
+      "updatedAt": "2026-12-07T05:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-beauty",
+          "name": "Beauty",
+          "slug": "beauty"
+        }
+      ]
+    },
+    {
+      "id": "store-9",
+      "name": "Glow Studio",
+      "slug": "glow-studio",
+      "description": "Warm lights for reading corners and workspaces.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=glow-studio",
+      "bannerUrl": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T04:00:00.000Z",
+      "updatedAt": "2026-12-07T04:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-home-and-living",
+          "name": "Home and Living",
+          "slug": "home-and-living"
+        }
+      ]
+    },
+    {
+      "id": "store-10",
+      "name": "Leaf House",
+      "slug": "leaf-house",
+      "description": "Potted greenery for desks, windows and balconies.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=leaf-house",
+      "bannerUrl": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T03:00:00.000Z",
+      "updatedAt": "2026-12-07T03:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-home-and-living",
+          "name": "Home and Living",
+          "slug": "home-and-living"
+        }
+      ]
+    },
+    {
+      "id": "store-11",
+      "name": "Paper Studio",
+      "slug": "paper-studio",
+      "description": "Notebooks and journals for sketching and planning.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=paper-studio",
+      "bannerUrl": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T02:00:00.000Z",
+      "updatedAt": "2026-12-07T02:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-arts-and-crafts",
+          "name": "Arts and Crafts",
+          "slug": "arts-and-crafts"
+        }
+      ]
+    },
+    {
+      "id": "store-12",
+      "name": "Motion Studio",
+      "slug": "motion-studio",
+      "description": "Breathable layers for light training and hiking.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=motion-studio",
+      "bannerUrl": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T01:00:00.000Z",
+      "updatedAt": "2026-12-07T01:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-fashion",
+          "name": "Fashion",
+          "slug": "fashion"
+        },
+        {
+          "id": "sc-sports",
+          "name": "Sports",
+          "slug": "sports"
+        }
+      ]
+    },
+    {
+      "id": "store-13",
+      "name": "Echo Sound Lab",
+      "slug": "echo-sound-lab",
+      "description": "Headphones and speakers for home listening and travel.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=echo-sound-lab",
+      "bannerUrl": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-07T00:00:00.000Z",
+      "updatedAt": "2026-12-07T00:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-electronics",
+          "name": "Electronics",
+          "slug": "electronics"
+        },
+        {
+          "id": "sc-travel",
+          "name": "Travel",
+          "slug": "travel"
+        }
+      ]
+    },
+    {
+      "id": "store-14",
+      "name": "North Dial",
+      "slug": "north-dial",
+      "description": "Simple timepieces with interchangeable straps.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=north-dial",
+      "bannerUrl": "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T23:00:00.000Z",
+      "updatedAt": "2026-12-06T23:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-fashion",
+          "name": "Fashion",
+          "slug": "fashion"
+        }
+      ]
+    },
+    {
+      "id": "store-15",
+      "name": "Pace Studio",
+      "slug": "pace-studio",
+      "description": "Sneakers for morning runs and everyday walks.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=pace-studio",
+      "bannerUrl": "https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T22:00:00.000Z",
+      "updatedAt": "2026-12-06T22:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-fashion",
+          "name": "Fashion",
+          "slug": "fashion"
+        },
+        {
+          "id": "sc-sports",
+          "name": "Sports",
+          "slug": "sports"
+        }
+      ]
+    },
+    {
+      "id": "store-16",
+      "name": "Lightbox Studio",
+      "slug": "lightbox-studio",
+      "description": "Compact cameras and gear for street photography.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=lightbox-studio",
+      "bannerUrl": "https://images.unsplash.com/photo-1495707902641-75cac588d2e9?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T21:00:00.000Z",
+      "updatedAt": "2026-12-06T21:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-electronics",
+          "name": "Electronics",
+          "slug": "electronics"
+        },
+        {
+          "id": "sc-travel",
+          "name": "Travel",
+          "slug": "travel"
+        }
+      ]
+    },
+    {
+      "id": "store-17",
+      "name": "Clear Day Supply",
+      "slug": "clear-day-supply",
+      "description": "Sunglasses and lightweight frames for sunny days.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=clear-day-supply",
+      "bannerUrl": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T20:00:00.000Z",
+      "updatedAt": "2026-12-06T20:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-fashion",
+          "name": "Fashion",
+          "slug": "fashion"
+        },
+        {
+          "id": "sc-travel",
+          "name": "Travel",
+          "slug": "travel"
+        }
+      ]
+    },
+    {
+      "id": "store-18",
+      "name": "Canvas House",
+      "slug": "canvas-house",
+      "description": "Daypacks and bags for work and weekend trips.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=canvas-house",
+      "bannerUrl": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T19:00:00.000Z",
+      "updatedAt": "2026-12-06T19:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-fashion",
+          "name": "Fashion",
+          "slug": "fashion"
+        },
+        {
+          "id": "sc-travel",
+          "name": "Travel",
+          "slug": "travel"
+        }
+      ]
+    },
+    {
+      "id": "store-19",
+      "name": "Peak Coffee Supply",
+      "slug": "peak-coffee-supply",
+      "description": "Small batch coffee roasted for filter and espresso.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=peak-coffee-supply",
+      "bannerUrl": "https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T18:00:00.000Z",
+      "updatedAt": "2026-12-06T18:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-food-and-drink",
+          "name": "Food and Drink",
+          "slug": "food-and-drink"
+        }
+      ]
+    },
+    {
+      "id": "store-20",
+      "name": "Petal Studio",
+      "slug": "petal-studio",
+      "description": "Simple cleansing and moisturizing routines.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=petal-studio",
+      "bannerUrl": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T17:00:00.000Z",
+      "updatedAt": "2026-12-06T17:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-beauty",
+          "name": "Beauty",
+          "slug": "beauty"
+        }
+      ]
+    },
+    {
+      "id": "store-21",
+      "name": "Quiet House",
+      "slug": "quiet-house",
+      "description": "Warm lights for reading corners and workspaces.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=quiet-house",
+      "bannerUrl": "https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T16:00:00.000Z",
+      "updatedAt": "2026-12-06T16:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-home-and-living",
+          "name": "Home and Living",
+          "slug": "home-and-living"
+        }
+      ]
+    },
+    {
+      "id": "store-22",
+      "name": "Fern Studio",
+      "slug": "fern-studio",
+      "description": "Potted greenery for desks, windows and balconies.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=fern-studio",
+      "bannerUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T15:00:00.000Z",
+      "updatedAt": "2026-12-06T15:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-home-and-living",
+          "name": "Home and Living",
+          "slug": "home-and-living"
+        }
+      ]
+    },
+    {
+      "id": "store-23",
+      "name": "Ink Supply",
+      "slug": "ink-supply",
+      "description": "Notebooks and journals for sketching and planning.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=ink-supply",
+      "bannerUrl": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T14:00:00.000Z",
+      "updatedAt": "2026-12-06T14:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-arts-and-crafts",
+          "name": "Arts and Crafts",
+          "slug": "arts-and-crafts"
+        }
+      ]
+    },
+    {
+      "id": "store-24",
+      "name": "Trail Supply",
+      "slug": "trail-supply",
+      "description": "Breathable layers for light training and hiking.",
+      "logoUrl": "https://api.dicebear.com/9.x/shapes/svg?seed=trail-supply",
+      "bannerUrl": "https://images.unsplash.com/photo-1583743814966-8936f37f4678?w=960&h=400&fit=crop&auto=format&q=80",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T13:00:00.000Z",
+      "updatedAt": "2026-12-06T13:00:00.000Z",
+      "categories": [
+        {
+          "id": "sc-fashion",
+          "name": "Fashion",
+          "slug": "fashion"
+        },
+        {
+          "id": "sc-sports",
+          "name": "Sports",
+          "slug": "sports"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 24,
+    "total": 24,
+    "totalPages": 1
+  }
+}

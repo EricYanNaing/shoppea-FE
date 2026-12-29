@@ -1,0 +1,12 @@
+.section {
+  scroll-margin-top: 14px;
+  background: #f4f1ff;
+  box-shadow: 0 0 0 100vmax #f4f1ff;
+  clip-path: inset(0 -100vmax);
+  padding-block: 28px;
+}
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 340px;
+}

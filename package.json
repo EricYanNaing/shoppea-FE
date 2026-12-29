@@ -4,7 +4,7 @@
   "description": "Mobile-first Shoppea marketplace frontend",
   "scripts": {
     "test": "vitest run",
-    "dev": "vite",
+    "dev": "vite --open",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint src",

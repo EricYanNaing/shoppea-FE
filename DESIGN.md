@@ -158,7 +158,7 @@ Adapted from the supplied Vibrant Marketplace design system. The token table abo
 
 ## Visual identity
 
-Use the violet shopping bag and the Shoppea wordmark together in navigation. Keep the wordmark in Latin script in every locale. Use soft violet backgrounds and white surfaces. Reserve apricot for illustration details. The temporary home illustration pairs two shopping bags to introduce the shopper and merchant paths. Once catalog data is available, let product photography lead.
+Use the violet shopping bag and the Shoppea wordmark together in navigation. Keep the wordmark in Latin script in every locale. Use soft violet backgrounds and white surfaces. Reserve apricot for illustration details. The home illustration introduces product discovery. Lead with public browsing and new arrivals. Guest profile and cart actions open login.
 
 | Use | Color |
 | --- | --- |
@@ -181,20 +181,32 @@ Translate navigation, actions, validation and notifications. Preserve merchant t
 
 Start at 320px. Use an 8px spacing rhythm with 4px adjustments. Use 12–16px side margins on small screens, 24px on tablets and up to 32px on desktop. Cap the main container at 1360px. Navigation is at least 64px on phones and 72px on desktop. Allow wrapping before clipping controls.
 
-Stack the welcome message, actions and illustration on phones. Switch to a split layout at 800px. Use a 24px radius for the welcome panel. Place login and registration in a single centered white card up to 460px wide, with a soft shadow, 20px radius and 16–36px padding.
+Keep the browse action beside a compact illustration on phones. Switch to a split layout at 800px. Use a 24px radius for the welcome panel. Place login and registration in a single centered white card up to 460px wide, with a soft shadow, 20px radius and 16–36px padding.
 
 ## Authentication and feedback
 
-- Keep language selection and a route home available before login. Replace the login link with the account name and logout control after login.
+- Keep language selection and a route home available before login. Replace the profile icon with the account name and logout control after login.
 - Give Shopper and Merchant equal weight in one radio group. Support keyboard selection and a visible focus outline. Never offer admin registration.
 - Keep labels visible above 48px inputs. Use 8px input radii, 12px action radii and a minimum 44px touch target. Include independent password visibility controls.
 - Place errors next to their field. Announce submission errors and preserve entered values. Disable submission during requests. Use short top-center Sonner notifications for completion.
 - Label demo forms clearly. Live merchant registration requires explicit server support. Account registration does not imply shop approval.
 
-## Catalog guidance for later phases
+## Catalog and navigation
 
 Use independent category controls for products and shops. Aim for two product columns on phones, three on tablets and four to five on desktop. Square product images, two-line names, variant-aware prices and stock status take priority. Use 8px white product cards and 12px shop cards with banner and logo. Keep shadows subtle and borders thin.
 
-Use touch scrolling for categories and Swiper with accessible controls for product and shop rails. Disable autoplay for browsing lists. Respect reduced motion. Reserve image space during loading, provide useful alt text, and separate empty, loading and retry states. Keep future bottom controls clear of phone safe areas.
+Use horizontal scroll snapping for category rows and the shop slider. Allow touch swipes and mouse dragging. Show arrow controls only above 800px on devices with a fine pointer. Disable autoplay for browsing lists. Respect reduced motion. Reserve image space during loading, provide useful alt text, and separate empty, loading and retry states. At 800px and below, show Home, Categories, Shops, Cart and Profile in a fixed bottom bar. Reserve space for the bar and the phone safe area.
 
 Avoid unsupported ratings, promotional sections, popularity rankings and verification claims. Public browsing remains available to guests. Require a session for future cart and purchase actions.
+
+## Motion and custom dropdowns
+
+Use the language picker as the visual reference for dropdowns. A rounded trigger opens a white floating panel with a subtle border and shadow. Give each option at least 52px of height. Show the selection with a violet badge and checkmark. Keep the highlighted option distinct from the saved selection. Arrow keys move the highlight, Enter or Space confirms, and Escape or an outside tap dismisses the panel.
+
+Use short transitions for color, focus, and press feedback. On fine pointers, lift product cards by 4px and zoom the photo inside its frame. Stagger only the first six cards by 35ms each. Keep motion optional and disable transitions, entrance animations and smooth scrolling when reduced motion is requested.
+
+## Catalog cards and paging
+
+On wide screens, show four shops across the lavender section and five products per row below. Shop cards combine a wide cover, category label, overlapping logo, public product count, short description, three square previews and a full-width View Store action. Product cards use square images, a muted shop label, a two-line name, prominent pricing and a compact violet cart action. Only show a sale price and discount when the API confirms an active sale for the displayed variant.
+
+Fetch the next product page near the bottom and the next shop page near the slider end. Keep existing cards visible, show progress while fetching, and offer a retry if a request fails.
