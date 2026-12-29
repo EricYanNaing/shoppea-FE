@@ -1,0 +1,182 @@
+.page {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 0 55px;
+}
+.top,
+.notice,
+.sections h2,
+.panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top h1 {
+  font-size: 27px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.top > a {
+  width: 40px;
+  color: var(--ink);
+}
+.sections h2 b,
+.avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--link);
+  color: white;
+  font-size: 14px;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+}
+.notice {
+  margin: 20px 0 24px;
+  background: #efebff;
+  border-radius: 15px;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--text);
+}
+.notice svg,
+.panel svg {
+  color: var(--link);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(310px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.sections,
+.sections section {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sections section {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  border: 1px solid var(--edge);
+  gap: 14px;
+}
+.sections h2 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.sections h2 a {
+  margin-left: auto;
+  font-size: 14px;
+  min-width: 40px;
+}
+.panel {
+  background: #f4f1ff;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.panel p {
+  margin: 2px 0;
+  color: var(--text);
+  font-size: 14px;
+}
+.avatar {
+  background: #e2dafe;
+  color: var(--link);
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  font-weight: 650;
+}
+.notes {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.notes input {
+  border: 1px solid var(--edge);
+  background: #f9f7ff;
+  min-width: 0;
+  font-size: 16px;
+  padding: 12px;
+  border-radius: 10px;
+}
+.side {
+  position: sticky;
+  top: 16px;
+}
+.success {
+  margin: 10vh auto;
+  max-width: 540px;
+  border-radius: 22px;
+  background: white;
+  text-align: center;
+  padding: 36px 20px;
+}
+.success svg {
+  color: #087649;
+}
+.success p {
+  color: var(--text);
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    position: static;
+  }
+  .page {
+    padding-bottom: 94px;
+  }
+}
+@media (max-width: 800px) {
+  .page {
+    padding-top: 0;
+  }
+  .top {
+    flex-wrap: wrap;
+    background: white;
+    margin: 0 calc(-1 * clamp(12px, 4vw, 32px));
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  .top h1 {
+    font-size: 20px;
+    margin: auto;
+    padding-right: 44px;
+  }
+  .notice {
+    padding: 12px;
+    font-size: 13px;
+    margin: 14px 0;
+  }
+  .sections section {
+    padding: 14px;
+    gap: 10px;
+  }
+  .sections h2 {
+    font-size: 16px;
+  }
+  .sections h2 b {
+    display: none;
+  }
+  .sections .shipments {
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  .panel {
+    padding: 12px;
+  }
+  .avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+}

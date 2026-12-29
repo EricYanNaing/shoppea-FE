@@ -1,0 +1,257 @@
+.card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+}
+.head,
+.sub,
+.meta,
+.meta span,
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.head {
+  background: #f2efff;
+  padding: 10px 20px;
+  gap: 14px;
+}
+.head a {
+  color: var(--ink);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+}
+.head svg {
+  background: white;
+  padding: 10px;
+  border-radius: 50%;
+  color: var(--link);
+  width: 40px;
+  height: 40px;
+}
+.row {
+  display: grid;
+  grid-template-columns: auto 110px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin: 0 20px;
+  padding: 22px 0;
+}
+.row + .row {
+  border-top: 1px solid var(--edge);
+}
+.row img {
+  background: #f5f2ff;
+  width: 100%;
+  aspect-ratio: 0.88;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.details {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 6px 12px;
+}
+.details a {
+  justify-self: start;
+  min-height: 0;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.35;
+}
+.details a:hover,
+.head a:hover {
+  color: var(--link);
+}
+.meta {
+  grid-column: 1;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 5px;
+}
+.meta span:first-child {
+  background: #f1eeff;
+  border-radius: 6px;
+  padding: 3px 8px;
+  overflow-wrap: anywhere;
+}
+.meta span + span {
+  color: #087348;
+  gap: 3px;
+}
+.details strong {
+  grid-area: 1/2/3/3;
+  font-size: 19px;
+  justify-self: end;
+}
+.stepper {
+  grid-area: 3/1;
+  background: #f5f2ff;
+  border-radius: 10px;
+  justify-content: space-between;
+  justify-self: start;
+  margin-top: 12px;
+  font-size: 14px;
+  gap: 0;
+}
+.stepper button {
+  width: 42px;
+  color: var(--ink);
+}
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.stepper output {
+  min-width: 22px;
+  text-align: center;
+}
+.remove {
+  grid-area: 3/2;
+  align-self: end;
+  justify-self: end;
+  font-size: 13px;
+  color: var(--text);
+}
+.remove:hover {
+  color: #b12038;
+}
+.sub {
+  justify-content: space-between;
+  background: #f9f7ff;
+  padding: 14px 20px;
+  color: var(--text);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.sub span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sub b {
+  font-size: 16px;
+  color: var(--ink);
+}
+@media (max-width: 700px) {
+  .head {
+    padding: 6px 12px;
+    gap: 9px;
+  }
+  .head a {
+    font-size: 15px;
+  }
+  .head svg {
+    padding: 6px;
+    width: 30px;
+    height: 30px;
+  }
+  .row {
+    grid-template-columns: auto 22% minmax(0, 1fr);
+    margin: 0 12px;
+    gap: 9px;
+    padding: 16px 0;
+  }
+  .row img {
+    aspect-ratio: 0.8;
+  }
+  .details {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 2px;
+    position: relative;
+  }
+  .details a {
+    font-size: 14px;
+    grid-column: 1/-1;
+    padding-right: 27px;
+  }
+  .remove {
+    position: absolute;
+    right: -11px;
+    top: -12px;
+    width: 42px;
+    grid-area: auto;
+  }
+  .remove span,
+  .meta span + span,
+  .sub span:first-child {
+    display: none;
+  }
+  .meta {
+    grid-column: 1/-1;
+  }
+  .details strong {
+    grid-area: 3/1;
+    justify-self: start;
+    align-self: center;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  .stepper {
+    grid-area: 3/2;
+    margin: 0;
+  }
+  .stepper button {
+    width: 32px;
+    min-height: 36px;
+  }
+  .stepper output {
+    min-width: 16px;
+  }
+  .sub {
+    justify-content: flex-end;
+    padding: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .details strong {
+    grid-area: 3/1/4/3;
+  }
+  .stepper {
+    grid-area: 4/1/5/3;
+  }
+}
+.picker {
+  background: #f1eeff;
+  border-radius: 6px;
+  padding: 4px 8px;
+  min-height: 32px;
+  color: var(--ink);
+  gap: 5px;
+}
+.meta .picker + span {
+  color: #087348;
+  gap: 3px;
+}
+.options {
+  display: flex;
+  gap: 8px;
+  grid-column: 2/-1;
+  flex-wrap: wrap;
+}
+.options button {
+  font-size: 13px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+.options button[aria-pressed='true'] {
+  background: var(--link);
+  color: white;
+}
+.options button:disabled {
+  cursor: default;
+  text-decoration: line-through;
+}
+@media (max-width: 700px) {
+  .meta .picker + span {
+    display: none;
+  }
+}

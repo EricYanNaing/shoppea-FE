@@ -1,8 +1,10 @@
+import { HeroSlider } from '../../components/hero-slider'
+import { shopPath } from '@/views/shop-detail/constants/shop-detail'
+import { useEffect } from 'react'
 import { PageBoundary } from '../../components/PageBoundary'
-import { ArrowDown, CircleCheck, X } from 'lucide-react'
+import { CircleCheck, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useSearchParams } from 'react-router-dom'
-import { toast } from 'sonner'
+import { useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { useSession } from '@/views/login/queries/useLogin'
 import { useCatalogProducts, useShops, useCategories, useShop } from '../../queries/useHome'
 import { ProductCard } from '@/components/product-card'
@@ -29,9 +31,14 @@ export function HomePage() {
     !awaitingShop,
   )
   const directory = useShops({ limit: 100 })
-  const names = new Map(directory.data?.data.map((store) => [store.id, store.name] as const))
-  if (shop.data) names.set(shop.data.data.id, shop.data.data.name)
+  const stores = new Map(directory.data?.data.map((store) => [store.id, store] as const))
+  if (shop.data) stores.set(shop.data.data.id, shop.data.data)
   const items = products.data?.pages.flatMap((p) => p.data) ?? []
+  const { hash } = useLocation()
+  const ready = !products.isPending && !awaitingShop
+  useEffect(() => {
+    if (ready && hash) document.getElementById(hash.slice(1))?.scrollIntoView?.()
+  }, [hash, ready])
   function update(changes: Record<string, string>, toProducts = false) {
     const next = new URLSearchParams(params)
     for (const [key, value] of Object.entries(changes)) {
@@ -41,13 +48,6 @@ export function HomePage() {
     setParams(next)
     if (toProducts)
       requestAnimationFrame(() => document.getElementById('products')?.scrollIntoView?.())
-  }
-  function addToCart() {
-    if (!session.data) {
-      navigate('/login')
-      return
-    }
-    toast.info(t('cartLater'))
   }
   const filters = {
     q: keyword,
@@ -64,21 +64,7 @@ export function HomePage() {
   return (
     <>
       <div className={s.home}>
-        {!keyword && (
-          <section className={s.hero}>
-            <div>
-              <h1>
-                {t('title')}
-                <br />
-                <em>{t('accent')}</em>
-              </h1>
-              <a className="primary" href="#products">
-                {t('browse')} <ArrowDown size={18} />
-              </a>
-            </div>
-            <img src="/market.svg" alt="" />
-          </section>
-        )}
+        {!keyword && <HeroSlider />}
         <ProductCategories
           value={category}
           onSelect={(value) => update({ category: value }, true)}
@@ -88,7 +74,7 @@ export function HomePage() {
           category={storeCategory}
           selected={slug}
           onCategory={(value) => update({ storeCategory: value, shop: '' })}
-          onShop={(value) => update({ shop: value, q: '', category: '' }, true)}
+          onShop={(value) => navigate(shopPath(value))}
           onReset={() => update({ storeCategory: '', q: '', shop: '' })}
         />
         <section id="products" className={s.catalog}>
@@ -139,9 +125,8 @@ export function HomePage() {
                 <ProductCard
                   key={product.id}
                   product={product}
-                  shopName={names.get(product.storeId)}
+                  shop={stores.get(product.storeId)}
                   disabled={session.isPending}
-                  onAdd={addToCart}
                 />
               ))}
             </div>
@@ -161,7 +146,7 @@ export function HomePage() {
           )}
         </section>
       </div>
-      <MobileMenu onCart={addToCart} />
+      <MobileMenu />
     </>
   )
 }

@@ -9,10 +9,12 @@ export function Slider({
   label,
   children,
   compact = false,
+  headerControls = false,
 }: {
   label: string
   children: ReactNode
   compact?: boolean
+  headerControls?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const drag = useSliderDrag()
@@ -45,7 +47,7 @@ export function Slider({
     rail.scrollBy({ left: direction * Math.max(step, rail.clientWidth * 0.8) })
   }
   return (
-    <div className={s.slider} data-compact={compact}>
+    <div className={s.slider} data-compact={compact} data-header={headerControls}>
       <div
         className={s.track}
         role="group"
@@ -56,20 +58,22 @@ export function Slider({
       >
         {children}
       </div>
-      {!edges.start && (
+      {(!edges.start || (headerControls && !edges.end)) && (
         <button
           type="button"
           className={s.prev}
+          disabled={edges.start}
           aria-label={t('previous') + ' · ' + label}
           onClick={() => move(-1)}
         >
           <ChevronLeft size={19} />
         </button>
       )}
-      {!edges.end && (
+      {(!edges.end || (headerControls && !edges.start)) && (
         <button
           type="button"
           className={s.next}
+          disabled={edges.end}
           aria-label={t('next') + ' · ' + label}
           onClick={() => move(1)}
         >

@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "message": "Product retrieved successfully",
+  "data": {
+    "id": "0",
+    "storeId": "store-1",
+    "name": "Studio Headphones",
+    "slug": "studio-headphones",
+    "description": "Over-ear headphones with softly padded ear cups and an adjustable headband. The closed-back design helps keep outside noise down while you listen at your desk or on the move.",
+    "priceMinor": 189000,
+    "currency": "THB",
+    "mainImageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=640&h=640&fit=crop&auto=format&q=80",
+    "galleryImageUrls": [
+      "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=1000&fit=crop&q=85",
+      "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=1000&fit=crop&q=85",
+      "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=1000&fit=crop&q=85"
+    ],
+    "discountPercent": null,
+    "saleStartsAt": null,
+    "saleEndsAt": null,
+    "status": "ACTIVE",
+    "createdAt": "2026-12-20T00:00:00.000Z",
+    "updatedAt": "2026-12-20T00:00:00.000Z",
+    "categories": [
+      {
+        "id": "pc-audio",
+        "name": "Audio",
+        "slug": "audio"
+      },
+      {
+        "id": "pc-headphones",
+        "name": "Headphones",
+        "slug": "headphones"
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant-1-1",
+        "label": "Black",
+        "options": {
+          "Color": "Black"
+        },
+        "sku": "SP-1-1",
+        "priceMinor": null,
+        "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=640&h=640&fit=crop&auto=format&q=80",
+        "isActive": true,
+        "regularPriceMinor": 189000,
+        "isOnSale": false,
+        "salePriceMinor": null,
+        "availableQuantity": 7
+      },
+      {
+        "id": "variant-1-2",
+        "label": "Silver",
+        "options": {
+          "Color": "Silver"
+        },
+        "sku": "SP-1-2",
+        "priceMinor": 194000,
+        "imageUrl": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=1000&fit=crop&q=85",
+        "isActive": true,
+        "regularPriceMinor": 194000,
+        "isOnSale": false,
+        "salePriceMinor": null,
+        "availableQuantity": 4
+      }
+    ],
+    "isOnSale": false
+  }
+}

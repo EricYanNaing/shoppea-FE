@@ -1,0 +1,86 @@
+.section {
+  margin: 22px 0;
+  scroll-margin: 16px;
+}
+.title,
+.tile strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.title h2 {
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.04em;
+  margin: 0;
+  font-weight: 620;
+}
+.title button {
+  font-size: 14px;
+}
+.tile {
+  position: relative;
+  display: block;
+  text-align: left;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0;
+  color: var(--ink);
+  width: calc((100% - 32px) / 3);
+}
+.tile img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2.25;
+  object-fit: cover;
+  transition: scale 320ms var(--ease);
+}
+.tile span {
+  position: absolute;
+  left: 12px;
+  bottom: 68px;
+  background: #fffffff2;
+  border-radius: 40px;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+.tile strong {
+  position: relative;
+  background: white;
+  padding: 0 16px;
+  height: 56px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.tile:hover img {
+  scale: 1.04;
+}
+.tile:hover strong {
+  color: var(--link);
+}
+@media (max-width: 800px) {
+  .section {
+    margin: 14px 0;
+  }
+  .tile {
+    width: clamp(133px, 39vw, 205px);
+  }
+  .tile img {
+    aspect-ratio: 1.24;
+  }
+  .tile strong {
+    font-size: 13px;
+    padding: 0 9px;
+    height: 46px;
+  }
+  .tile strong svg {
+    display: none;
+  }
+  .tile span {
+    bottom: 52px;
+    left: 6px;
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+}

@@ -4,7 +4,7 @@ React, TypeScript and Vite. Use Node 24 and npm. Run `npm ci` then `npm run dev`
 
 ## Try the demo
 
-Development and tests use mock auth. Open /register for Shopper or /register?role=merchant for Merchant. Register with test details and log in using the same credentials. A built-in shopper is alex@example.com with password shoppea. Demo accounts live in memory until reload. Only the signed-in profile survives a reload in sessionStorage. Never enter real credentials in demo mode.
+Development and tests use mock auth. Open /register for Shopper or /register?role=merchant for Merchant. Register with test details and log in using the same credentials. A built-in shopper is alex@example.com with password shoppea. Demo accounts live in memory until reload. The active session and built-in demo profile survive a tab reload. Never enter real credentials in demo mode.
 
 ## API configuration
 
@@ -14,7 +14,7 @@ The cookie client supports login, session lookup, refresh, logout and customer r
 
 ## Structure
 
-Each view owns api, components, constants, fake-responses, pages, queries, utils, types.ts and index.ts. Keep requests in api, hooks in queries and response fixtures in fake-responses. Home lists shops and products publicly. Submit a search with Enter or the search icon to match names in both lists. Product and shop categories filter independently. Selecting a shop opens its complete inventory on Home. Remove the shop filter to return to all products. Home keeps filters in the URL and automatically loads 12 more products within 520px of the bottom. Shop cards load in batches of 12 near the end of the horizontal slider. Each visible shop previews up to three products. Product cards use the first 100 public shops to resolve shop names, falling back to the category if the shop is outside this directory. Guest profile and cart clicks open login. Signed-in cart clicks show a coming-soon message. For live API development, include the actual frontend origin in the server CORS_ORIGIN list. See DESIGN.md for visual rules.
+Each view owns api, components, constants, fake-responses, pages, queries, utils, types.ts and index.ts. Keep requests in api, hooks in queries and response fixtures in fake-responses. Home lists shops and products publicly. Submit a search with Enter or the search icon to match names in both lists. Product and shop categories filter independently. Selecting a shop opens its storefront. Home keeps filters in the URL and automatically loads 12 more products within 520px of the bottom. Shop cards load in batches of 12 near the end of the horizontal slider. Each visible shop previews up to three products. Product cards use the first 100 public shops to resolve shop names, falling back to the category if the shop is outside this directory. Guest profile and cart clicks open login. Signed-in cart actions update the current tab’s cart. For live API development, include the actual frontend origin in the server CORS_ORIGIN list. See DESIGN.md for visual rules.
 
 ## Public catalog API
 
@@ -40,3 +40,25 @@ const product = await getProduct('wave-audio-studio', 'studio-headphones')
 ```
 
 Reset the page to 1 when changing filters. Product categories and shop categories use different slug sets. Use a shop's ID for product filters and its slug for detail lookups. Invalid list parameters and missing detail records reject with Axios-style errors. Empty searches return a successful page with zero results.
+
+## Product detail
+
+Open a product card or visit `/products/wave-audio-studio/studio-headphones` in mock mode. The public route uses the shop and product slugs. If Home has only a store ID, the detail view resolves the slug through paginated public shop results. The catalog fixture supplies both lists and details. The example under `src/views/product-detail/fake-responses` is a contract test sample.
+
+Guest cart actions on the detail page return to the selected variant and quantity after login. Press Add to cart again after signing in to confirm the selected options.
+
+## Shop details
+
+Shop cards and View Store open `/shops/:storeSlug`. Try `/shops/wave-audio-studio?category=headphones&keyword=studio`. The store slug resolves through `GET /stores/:slug`. Product requests always include the returned store ID, with optional keyword and product category filters.
+
+The image tiles group products by category. For shops with more than one page, a sample of up to 100 items helps populate the filters. Larger shops also use the public category directory for filters until all pages have loaded. Only complete inventories show category counts.
+
+## Marketplace directories
+
+The landing carousel links to `/products`, `/shops` and `/register?role=merchant`. Both directories use the existing catalog endpoints with `keyword` and `category` URL parameters. The shop spotlight displays a sample of the first page. Recently joined shops follow the server's newest-first order. Merchant registration remains available in demo mode.
+
+## Profile, cart and checkout
+
+Use test details only. The authenticated routes are `/profile`, `/cart` and `/checkout`. Live name and email changes use `PATCH /users/me`. Changing the email requires the current password and a new login. Phone, one replaceable address and cart data use per-user session storage in the current tab.
+
+Demo checkout groups selected lines by store. Standard delivery is free and express adds ฿80 per store in the THB fixture. The simulated cash-on-delivery confirmation rechecks catalog prices and stock, then removes selected lines from the local cart. It never charges, sends or persists an order. Live order submission is disabled.

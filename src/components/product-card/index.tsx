@@ -1,34 +1,35 @@
-import { ShoppingCart } from 'lucide-react'
+import { useAddToCart } from '@/views/cart/queries/useCart'
+import { Plus, ShoppingCart } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import type { Product } from '@/views/home/types'
+import { Link } from 'react-router-dom'
+import {
+  productPath,
+  formatPrice,
+  initialVariant,
+  priceOf,
+} from '@/views/product-detail/utils/product-helper'
+import type { Product, Shop } from '@/views/home/types'
 import s from './ProductCard.module.scss'
 
 export function ProductCard({
+  storefront = false,
   product,
-  shopName,
+  shop,
   disabled,
-  onAdd,
 }: {
+  storefront?: boolean
   product: Product
-  shopName?: string
+  shop?: Shop
   disabled: boolean
-  onAdd: () => void
 }) {
   const { t, i18n } = useTranslation()
-  const available = product.variants.filter((v) => v.availableQuantity > 0)
-  const cheapest = available.sort(
-    (a, b) => (a.salePriceMinor ?? a.regularPriceMinor) - (b.salePriceMinor ?? b.regularPriceMinor),
-  )[0]
+  const add = useAddToCart()
+  const cheapest = initialVariant(product)
   const sale = cheapest?.isOnSale ? cheapest.salePriceMinor : null
-  const price = sale ?? cheapest?.regularPriceMinor ?? product.priceMinor
-  const formatter = new Intl.NumberFormat(i18n.language, {
-    style: 'currency',
-    currency: product.currency,
-    currencyDisplay: 'narrowSymbol',
-  })
-  const divisor = 10 ** (formatter.resolvedOptions().maximumFractionDigits ?? 2)
+  const price = cheapest ? priceOf(cheapest) : product.priceMinor
+  const money = formatPrice(i18n.language, product.currency)
   return (
-    <article className={s.card}>
+    <article data-storefront={storefront} className={s.card}>
       <div className={s.photo}>
         <img
           src={product.mainImageUrl || '/market.svg'}
@@ -44,23 +45,32 @@ export function ProductCard({
         )}
       </div>
       <div className={s.body}>
-        <span className={s.vendor}>{shopName ?? product.categories[0]?.name}</span>
-        <h3>{product.name}</h3>
+        <span className={s.vendor}>{shop?.name ?? product.categories[0]?.name}</span>
+        <h3>
+          <Link
+            className={s.link}
+            state={{ fromCatalog: true }}
+            to={productPath(product, shop?.slug)}
+          >
+            {product.name}
+          </Link>
+        </h3>
         <div className={s.footer}>
           <div className={s.prices}>
-            <strong>{formatter.format(price / divisor)}</strong>
-            {sale != null && <del>{formatter.format(cheapest.regularPriceMinor / divisor)}</del>}
+            <strong>{money(price)}</strong>
+            {sale != null && <del>{money(cheapest.regularPriceMinor)}</del>}
           </div>
-          {!available.length ? (
+          {!cheapest?.availableQuantity ? (
             <span className={s.sold}>{t('outOfStock')}</span>
           ) : (
             <button
               aria-label={t('add') + ' · ' + product.name}
               title={t('add')}
               disabled={disabled}
-              onClick={onAdd}
+              onClick={() => void add(product, shop)}
             >
               <ShoppingCart size={19} />
+              {storefront && <Plus size={20} />}
             </button>
           )}
         </div>

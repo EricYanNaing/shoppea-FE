@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import s from './Footer.module.scss'
@@ -12,9 +13,9 @@ export function Footer() {
           Shoppea
         </a>
         <div className={s.links}>
-          <a href="#categories">{t('categories')}</a>
-          <a href="#shops">{t('shops')}</a>
-          <a href="#products">{t('results')}</a>
+          <Link to="/#categories">{t('categories')}</Link>
+          <Link to="/shops">{t('shops')}</Link>
+          <Link to="/products">{t('results')}</Link>
         </div>
         <a className={s.top} href="#home">
           {t('backToTop')}

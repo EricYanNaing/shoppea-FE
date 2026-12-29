@@ -1,0 +1,139 @@
+.summary {
+  background: white;
+  border: 1px solid var(--edge);
+  padding: 22px;
+  border-radius: 16px;
+  position: sticky;
+  top: 18px;
+  align-self: start;
+}
+.summary h2,
+.prices > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.summary h2 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+.summary h2 span {
+  border-radius: 30px;
+  background: var(--primary);
+  color: white;
+  padding: 3px 10px;
+  font-size: 13px;
+}
+.thumbs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px;
+  margin-top: 14px;
+  background: #f5f2ff;
+  border-radius: 12px;
+}
+.thumbs div {
+  position: relative;
+}
+.thumbs b {
+  position: absolute;
+  bottom: 0;
+  right: -4px;
+  background: var(--ink);
+  color: white;
+  padding: 1px 5px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+.thumbs img {
+  display: block;
+  border-radius: 8px;
+  object-fit: cover;
+  width: 52px;
+  height: 52px;
+}
+.prices {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--text);
+}
+.prices span {
+  text-align: right;
+}
+.prices .total {
+  padding-top: 16px;
+  border-top: 1px solid #e2def3;
+  font-weight: 650;
+  font-size: 18px;
+  color: var(--ink);
+  flex-wrap: wrap;
+}
+.total strong {
+  font-size: clamp(22px, 2.2vw, 30px);
+  letter-spacing: -0.045em;
+  color: var(--link);
+}
+.summary p {
+  border-radius: 10px;
+  padding: 12px;
+  background: #f5f2ff;
+  color: var(--text);
+  font-size: 13px;
+  margin: 18px 0;
+}
+.bar button {
+  width: 100%;
+  background: linear-gradient(105deg, #5228dc, #795bfa);
+}
+.bar > div {
+  display: none;
+}
+@media (max-width: 900px) {
+  .summary {
+    position: static;
+    padding: 16px;
+  }
+  .summary p {
+    margin-bottom: 0;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: fixed;
+    z-index: 8;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: white;
+    box-shadow: 0 -5px 18px #2d1f6010;
+    padding: 12px 4vw calc(12px + env(safe-area-inset-bottom));
+  }
+  .bar > div {
+    display: grid;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .bar strong {
+    font-size: clamp(16px, 5vw, 21px);
+    color: var(--ink);
+    letter-spacing: -0.04em;
+  }
+  .bar button {
+    flex: 1;
+    border-radius: 32px;
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+@media (max-width: 800px) {
+  .summary[data-checkout='false'] .bar {
+    bottom: calc(65px + env(safe-area-inset-bottom));
+    padding-bottom: 12px;
+  }
+}

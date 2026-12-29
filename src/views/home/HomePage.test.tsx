@@ -19,7 +19,7 @@ async function openHome() {
   )
   await screen.findByText('Studio Headphones')
 }
-test('name search filters both lists, shop selection opens its products and can be cleared', async () => {
+test('name search filters both lists, shop selection opens its products on the storefront', async () => {
   await openHome()
   fireEvent.change(screen.getByRole('textbox'), { target: { value: 'coffee' } })
   fireEvent.submit(screen.getByRole('search'))
@@ -29,8 +29,7 @@ test('name search filters both lists, shop selection opens its products and can 
   await screen.findByRole('heading', { name: 'Products 4' })
   expect(screen.getAllByRole('article')).toHaveLength(4)
   expect(screen.queryByText('Studio Headphones')).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: 'Remove filter · River Coffee House' }))
-  await screen.findByText('Studio Headphones')
+  expect(window.location.pathname).toBe('/shops/river-coffee-house')
 })
 function mockBoundaries() {
   const callbacks = new Map<string, () => void>()

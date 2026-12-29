@@ -1,3 +1,4 @@
+import { formatPrice, initialVariant, priceOf } from '@/views/product-detail/utils/product-helper'
 import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useNearView } from '@/hooks/useNearView'
@@ -9,17 +10,27 @@ export function ShopCard({
   shop,
   onSelect,
   selected,
+  variant = 'home',
 }: {
   shop: Shop
   onSelect: () => void
-  selected: boolean
+  selected?: boolean
+  variant?: 'home' | 'spotlight' | 'listing' | 'recent'
 }) {
-  const { t } = useTranslation()
-  const { ref, near } = useNearView<HTMLButtonElement>(true)
+  const { t, i18n } = useTranslation()
+  const { ref, near } = useNearView<HTMLButtonElement>(
+    variant === 'home' || variant === 'spotlight',
+  )
   const previews = useProducts({ storeId: shop.id, limit: 3 }, near)
   const items = previews.data?.data ?? []
   return (
-    <button ref={ref} className={s.card} onClick={onSelect} aria-pressed={selected}>
+    <button
+      ref={ref}
+      data-variant={variant}
+      className={s.card}
+      onClick={onSelect}
+      aria-pressed={selected}
+    >
       <span className={s.banner}>
         <img
           className={s.cover}
@@ -55,18 +66,31 @@ export function ShopCard({
       <span className={s.description} title={shop.description ?? undefined}>
         {shop.description || shop.categories.map((c) => c.name).join(' · ')}
       </span>
+      {variant === 'spotlight' && <span className={s.label}>{t('products')}</span>}
       <span className={s.previews} aria-hidden="true">
-        {items.map((product) => (
-          <img
-            key={product.id}
-            loading="lazy"
-            alt=""
-            src={product.mainImageUrl}
-            onError={(e) => {
-              e.currentTarget.hidden = true
-            }}
-          />
-        ))}
+        {items.map((product) => {
+          const choice = initialVariant(product)
+          return (
+            <span key={product.id}>
+              <img
+                loading="lazy"
+                alt=""
+                src={product.mainImageUrl}
+                onError={(e) => {
+                  e.currentTarget.hidden = true
+                }}
+              />
+              {variant === 'spotlight' && (
+                <span>
+                  {formatPrice(
+                    i18n.language,
+                    product.currency,
+                  )(choice ? priceOf(choice) : product.priceMinor)}
+                </span>
+              )}
+            </span>
+          )
+        })}
         {previews.isPending && [0, 1, 2].map((n) => <span key={n} />)}
       </span>
       <span className={s.action}>

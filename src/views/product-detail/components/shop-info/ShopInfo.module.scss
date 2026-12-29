@@ -1,0 +1,52 @@
+.shop {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.shop img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.shop h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.shop p {
+  font-size: 14px;
+  color: var(--text);
+  margin: 3px 0 0;
+}
+.shop a {
+  padding: 10px 18px;
+  border-radius: 9px;
+  background: #f2eeff;
+  font-size: 14px;
+}
+.shop a:hover {
+  background: #e7dfff;
+}
+@media (max-width: 800px) {
+  .shop {
+    grid-template-columns: auto 1fr;
+    padding: 16px;
+    gap: 12px;
+  }
+  .shop img {
+    width: 48px;
+    height: 48px;
+  }
+  .shop a {
+    grid-column: 1/-1;
+  }
+  .shop p {
+    font-size: 13px;
+  }
+}

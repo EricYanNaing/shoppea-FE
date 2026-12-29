@@ -24,14 +24,6 @@ export function useShop(storeSlug: string) {
     enabled: !!storeSlug,
   })
 }
-export function useProduct(storeSlug: string, productSlug: string) {
-  return useQuery({
-    queryKey: ['products', 'detail', storeSlug, productSlug],
-    queryFn: () => getProduct(storeSlug, productSlug),
-    enabled: !!storeSlug && !!productSlug,
-  })
-}
-
 export function useCatalogProducts(
   params: Omit<ProductListParams, 'page' | 'limit'>,
   enabled = true,
@@ -54,4 +46,12 @@ export function useCatalogShops(params: Omit<ShopListParams, 'page' | 'limit'>) 
 }
 function nextPage({ meta }: { meta: { page: number; totalPages: number } }) {
   return meta.page < meta.totalPages ? meta.page + 1 : undefined
+}
+
+export function useProduct(storeSlug: string, productSlug: string) {
+  return useQuery({
+    queryKey: ['products', 'detail', storeSlug, productSlug],
+    queryFn: () => getProduct(storeSlug, productSlug),
+    enabled: !!storeSlug && !!productSlug,
+  })
 }

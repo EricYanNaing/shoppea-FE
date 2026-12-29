@@ -1,7 +1,8 @@
+import { useCart } from '@/views/cart/queries/useCart'
 import { House, LayoutGrid, Store, ShoppingCart, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useSession } from '@/views/login/queries/useLogin'
 import s from './MobileMenu.module.scss'
 const sections = [
@@ -9,12 +10,16 @@ const sections = [
   ['categories', LayoutGrid],
   ['shops', Store],
 ] as const
-export function MobileMenu({ onCart }: { onCart: () => void }) {
+export function MobileMenu() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
+  const { count } = useCart()
+  const awayFromHome = pathname !== '/'
   const [active, setActive] = useState('home')
   const session = useSession()
   const navigate = useNavigate()
   useEffect(() => {
+    if (awayFromHome) return
     function update() {
       const current = sections
         .filter(
@@ -29,28 +34,51 @@ export function MobileMenu({ onCart }: { onCart: () => void }) {
     update()
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)
-  }, [])
+  }, [awayFromHome])
   return (
     <nav className={s.menu} aria-label={t('home')}>
       {sections.map(([id, Icon]) => (
         <button
           key={id}
-          aria-current={active === id ? 'location' : undefined}
-          onClick={() => document.getElementById(id)?.scrollIntoView?.()}
+          aria-current={
+            (pathname === '/cart' || pathname === '/profile'
+              ? null
+              : awayFromHome
+                ? pathname === '/products'
+                  ? 'categories'
+                  : 'shops'
+                : active) === id
+              ? 'location'
+              : undefined
+          }
+          onClick={() => {
+            if (id === 'shops')
+              return pathname === '/shops'
+                ? document.getElementById('home')?.scrollIntoView?.()
+                : navigate('/shops')
+            if (id === 'categories' && pathname === '/products')
+              return document.getElementById('home')?.scrollIntoView?.()
+            if (awayFromHome) return navigate(id === 'home' ? '/' : '/#categories')
+            document.getElementById(id)?.scrollIntoView?.()
+          }}
         >
           <Icon />
           {t(id)}
         </button>
       ))}
-      <button disabled={session.isPending} onClick={onCart}>
+      <button
+        disabled={session.isPending}
+        aria-current={pathname === '/cart' ? 'location' : undefined}
+        onClick={() => navigate('/cart')}
+      >
         <ShoppingCart />
+        {count > 0 && <b className={s.badge}>{count}</b>}
         {t('cart')}
       </button>
       <button
         disabled={session.isPending}
-        onClick={() =>
-          session.data ? document.getElementById('home')?.scrollIntoView?.() : navigate('/login')
-        }
+        aria-current={pathname === '/profile' ? 'location' : undefined}
+        onClick={() => navigate('/profile')}
       >
         <UserRound />
         <span>{session.data?.name ?? t('profile')}</span>

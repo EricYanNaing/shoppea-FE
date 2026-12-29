@@ -1,0 +1,243 @@
+.panel {
+  background: white;
+  align-self: start;
+  min-width: 0;
+  border-radius: 17px;
+  padding: clamp(20px, 2.4vw, 38px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  border: 1px solid var(--edge);
+}
+.seller,
+.price,
+.stepper,
+.controls,
+.purchase,
+.quantity {
+  display: flex;
+  align-items: center;
+}
+.seller {
+  justify-content: space-between;
+  font-size: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.seller a {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.seller a:first-child {
+  color: var(--ink);
+}
+.seller img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.panel h1 {
+  font-size: clamp(27px, 2.45vw, 38px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.price {
+  background: #f5f2ff;
+  padding: 20px;
+  gap: 12px;
+  border-radius: 14px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.price strong {
+  font-size: clamp(28px, 2.65vw, 42px);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+.price del {
+  color: #726b81;
+}
+.price span {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 14px;
+  color: #8e3d09;
+  background: #ffe4c5;
+}
+.stock {
+  font-size: 14px;
+  color: #11633f;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.stock::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.stock[data-empty='true'] {
+  color: #ba1a1a;
+}
+.controls {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.quantity {
+  gap: 10px;
+  justify-content: space-between;
+}
+.quantity > span,
+.total {
+  display: none;
+}
+.stepper {
+  border-radius: 10px;
+  background: #f3efff;
+  gap: 2px;
+  padding: 3px;
+}
+.stepper output {
+  min-width: 30px;
+  text-align: center;
+  font-weight: 600;
+}
+.stepper button,
+.share {
+  width: 44px;
+  border-radius: 9px;
+  color: var(--ink);
+}
+.stepper button:enabled:hover,
+.share:hover {
+  background: #e4dcff;
+}
+.stepper button:disabled,
+.add:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.purchase {
+  flex: 1;
+  gap: 10px;
+}
+.add {
+  flex: 1;
+  min-height: 50px;
+  white-space: nowrap;
+  background: var(--primary);
+  color: white;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  box-shadow: 0 4px 10px #532cd81f;
+}
+.add:enabled:hover {
+  background: var(--link);
+}
+.share {
+  min-height: 50px;
+  background: #f3efff;
+}
+@media (max-width: 1100px) {
+  .quantity {
+    width: 100%;
+  }
+  .quantity > span {
+    display: block;
+  }
+  .add {
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 800px) {
+  .panel {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    gap: 18px;
+  }
+  .seller {
+    font-size: 13px;
+    background: white;
+    margin-inline: calc(-1 * clamp(12px, 4vw, 32px));
+    padding: 5px clamp(12px, 4vw, 32px);
+  }
+  .panel h1 {
+    font-size: 23px;
+  }
+  .panel h1:lang(my),
+  .panel h1:lang(th) {
+    line-height: 1.65;
+  }
+  .price {
+    background: #f0ebff;
+    padding: 18px 14px;
+  }
+  .stepper {
+    border-radius: 40px;
+    background: #ebe6ff;
+  }
+  .stepper button {
+    background: white;
+    border-radius: 50%;
+  }
+  .purchase {
+    position: fixed;
+    z-index: 12;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px clamp(12px, 4vw, 32px) calc(12px + env(safe-area-inset-bottom));
+    background: white;
+    box-shadow: 0 -5px 25px #241b500d;
+    border-top: 1px solid var(--edge);
+    gap: 8px;
+  }
+  .total {
+    display: grid;
+    color: var(--text);
+    font-size: 12px;
+    max-width: 40%;
+    overflow-wrap: anywhere;
+  }
+  .total strong {
+    font-size: 18px;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .share {
+    order: 1;
+    border-radius: 50%;
+    min-height: 44px;
+    color: var(--link);
+  }
+  .add {
+    order: 2;
+    min-width: 0;
+    padding: 10px 8px;
+    border-radius: 28px;
+    gap: 5px;
+  }
+  .add span {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .share {
+    display: none;
+  }
+}
+
+.panel h1:lang(my),
+.panel h1:lang(th) {
+  line-height: 1.65;
+}

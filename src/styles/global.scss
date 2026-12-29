@@ -344,3 +344,137 @@ fieldset label:active {
     rotate: none;
   }
 }
+.detail-back,
+.detail-search {
+  display: none;
+}
+@media (max-width: 800px) {
+  header[data-detail='true'] nav {
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-height: 62px;
+    padding-block: 4px;
+  }
+  header[data-detail='true'] .brand,
+  header[data-detail='true'] form[role='search'] {
+    display: none;
+  }
+  .detail-back,
+  .detail-search {
+    display: flex;
+    color: var(--ink);
+  }
+  .detail-back {
+    margin-right: auto;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    padding: 0;
+  }
+  .detail-search {
+    min-width: 40px;
+  }
+  header[data-detail='true'] .account span {
+    display: none;
+  }
+  #root:has(header[data-detail='true']) footer {
+    display: none;
+  }
+  html:has(header[data-detail='true']) {
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 800px) {
+  header[data-store='true'] {
+    nav {
+      gap: 4px;
+      min-height: 62px;
+      padding-block: 4px;
+      flex-wrap: nowrap;
+    }
+    form[role='search'] {
+      display: none;
+    }
+    .brand {
+      font-size: 19px;
+      gap: 4px;
+    }
+    .brand img {
+      width: 28px;
+    }
+    .account span {
+      display: none;
+    }
+    .account {
+      gap: 0;
+    }
+  }
+}
+.signout {
+  width: 44px;
+  border-radius: 50%;
+  color: var(--text);
+}
+.signout:hover {
+  background: #f1edff;
+  color: var(--link);
+}
+@media (max-width: 800px) {
+  .signout {
+    display: none;
+  }
+  header:has(+ main [data-account]) .signout {
+    display: flex;
+  }
+  .account span {
+    display: none;
+  }
+  .account {
+    gap: 0;
+    min-width: 42px;
+  }
+}
+.cart-link {
+  position: relative;
+  color: var(--ink);
+  width: 42px;
+}
+.cart-link b {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 11px;
+  background: var(--link);
+  border-radius: 20px;
+  min-width: 18px;
+  text-align: center;
+  color: white;
+  padding: 1px 4px;
+}
+@media (max-width: 800px) {
+  header:not([data-detail='true']) .cart-link {
+    display: none;
+  }
+  header[data-page='/cart'],
+  header[data-page='/checkout'] {
+    display: none;
+  }
+  header[data-detail='true'] .detail-search {
+    display: none;
+  }
+  header[data-detail='true'] .detail-back {
+    font-size: 12px;
+  }
+}
+@media (max-width: 900px) {
+  #root:has(header[data-page='/cart']) footer,
+  #root:has(header[data-page='/checkout']) footer {
+    display: none;
+  }
+  html:has(header[data-page='/cart']) {
+    scroll-padding-bottom: calc(158px + env(safe-area-inset-bottom));
+  }
+  html:has(header[data-page='/checkout']) {
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}

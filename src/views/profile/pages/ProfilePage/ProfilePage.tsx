@@ -1,0 +1,52 @@
+import { MobileMenu } from '@/views/home/components/mobile-menu'
+import { Link, useOutletContext } from 'react-router-dom'
+import { ArrowLeft, MapPin, UserRound } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import type { User } from '@/views/login/types'
+import { useDelivery } from '../../queries/useProfile'
+import { formatAddress } from '../../utils/profile-helper'
+import { ProfileForm } from '../../components/profile-form'
+import s from './ProfilePage.module.scss'
+export function ProfilePage() {
+  const user = useOutletContext<User>()
+  const { t } = useTranslation()
+  const { data: delivery } = useDelivery(user.id)
+  return (
+    <div data-account className={s.page}>
+      <Link to="/" className="back">
+        <ArrowLeft size={17} />
+        {t('home')}
+      </Link>
+      <h1>{t('myProfile')}</h1>
+      <div className={s.layout}>
+        <aside>
+          <div className={s.cover}>
+            <div>
+              {user.name
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map((word) => Array.from(word)[0])
+                .join('')
+                .toUpperCase()}
+            </div>
+          </div>
+          <div className={s.info}>
+            <h2>{user.name}</h2>
+            <p>{user.email}</p>
+            <div>
+              <UserRound size={18} />
+              {delivery.phone || t('noPhone')}
+            </div>
+            <div>
+              <MapPin size={18} />
+              {delivery.address ? formatAddress(delivery.address) : t('noAddress')}
+            </div>
+          </div>
+        </aside>
+        <ProfileForm user={user} delivery={delivery} />
+      </div>
+      <MobileMenu />
+    </div>
+  )
+}

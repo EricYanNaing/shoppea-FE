@@ -92,14 +92,14 @@ test.each(['profile', 'cart'])(
 )
 test('signed-in cart click stays on Home without claiming a purchase', async () => {
   window.history.pushState({}, '', '/')
-  queryClient.setQueryData(['auth', 'me'], { name: 'Alex', role: 'CUSTOMER' })
+  queryClient.setQueryData(['auth', 'me'], { id: 'demo', name: 'Alex', role: 'CUSTOMER' })
   render(
     <AppProviders>
       <App />
     </AppProviders>,
   )
   fireEvent.click(await screen.findByRole('button', { name: /Add to cart · Studio/ }))
-  await screen.findByText('Cart is coming soon.')
+  await screen.findByText('Added to cart.')
   expect(window.location.pathname).toBe('/')
 })
 

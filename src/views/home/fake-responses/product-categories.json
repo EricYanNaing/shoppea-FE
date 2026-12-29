@@ -13,9 +13,24 @@
       "slug": "activewear"
     },
     {
+      "id": "pc-analog-watches",
+      "name": "Analog Watches",
+      "slug": "analog-watches"
+    },
+    {
       "id": "pc-audio",
       "name": "Audio",
       "slug": "audio"
+    },
+    {
+      "id": "pc-aviators",
+      "name": "Aviators",
+      "slug": "aviators"
+    },
+    {
+      "id": "pc-backpacks",
+      "name": "Backpacks",
+      "slug": "backpacks"
     },
     {
       "id": "pc-bags",
@@ -23,9 +38,34 @@
       "slug": "bags"
     },
     {
+      "id": "pc-bedside-lamps",
+      "name": "Bedside Lamps",
+      "slug": "bedside-lamps"
+    },
+    {
+      "id": "pc-blends",
+      "name": "Blends",
+      "slug": "blends"
+    },
+    {
       "id": "pc-cameras",
       "name": "Cameras",
       "slug": "cameras"
+    },
+    {
+      "id": "pc-casual-shoes",
+      "name": "Casual Shoes",
+      "slug": "casual-shoes"
+    },
+    {
+      "id": "pc-classic-frames",
+      "name": "Classic Frames",
+      "slug": "classic-frames"
+    },
+    {
+      "id": "pc-cleansers",
+      "name": "Cleansers",
+      "slug": "cleansers"
     },
     {
       "id": "pc-coffee",
@@ -33,9 +73,84 @@
       "slug": "coffee"
     },
     {
+      "id": "pc-compact-cameras",
+      "name": "Compact Cameras",
+      "slug": "compact-cameras"
+    },
+    {
+      "id": "pc-court-shoes",
+      "name": "Court Shoes",
+      "slug": "court-shoes"
+    },
+    {
+      "id": "pc-dark-roasts",
+      "name": "Dark Roasts",
+      "slug": "dark-roasts"
+    },
+    {
+      "id": "pc-desk-lamps",
+      "name": "Desk Lamps",
+      "slug": "desk-lamps"
+    },
+    {
+      "id": "pc-earbuds",
+      "name": "Earbuds",
+      "slug": "earbuds"
+    },
+    {
+      "id": "pc-espresso",
+      "name": "Espresso",
+      "slug": "espresso"
+    },
+    {
       "id": "pc-eyewear",
       "name": "Eyewear",
       "slug": "eyewear"
+    },
+    {
+      "id": "pc-face-oils",
+      "name": "Face Oils",
+      "slug": "face-oils"
+    },
+    {
+      "id": "pc-ferns",
+      "name": "Ferns",
+      "slug": "ferns"
+    },
+    {
+      "id": "pc-field-watches",
+      "name": "Field Watches",
+      "slug": "field-watches"
+    },
+    {
+      "id": "pc-film-cameras",
+      "name": "Film Cameras",
+      "slug": "film-cameras"
+    },
+    {
+      "id": "pc-foliage",
+      "name": "Foliage",
+      "slug": "foliage"
+    },
+    {
+      "id": "pc-headphones",
+      "name": "Headphones",
+      "slug": "headphones"
+    },
+    {
+      "id": "pc-hoodies",
+      "name": "Hoodies",
+      "slug": "hoodies"
+    },
+    {
+      "id": "pc-jackets",
+      "name": "Jackets",
+      "slug": "jackets"
+    },
+    {
+      "id": "pc-journals",
+      "name": "Journals",
+      "slug": "journals"
     },
     {
       "id": "pc-lighting",
@@ -43,9 +158,59 @@
       "slug": "lighting"
     },
     {
+      "id": "pc-mirrorless-cameras",
+      "name": "Mirrorless Cameras",
+      "slug": "mirrorless-cameras"
+    },
+    {
+      "id": "pc-moisturizers",
+      "name": "Moisturizers",
+      "slug": "moisturizers"
+    },
+    {
+      "id": "pc-notebooks",
+      "name": "Notebooks",
+      "slug": "notebooks"
+    },
+    {
+      "id": "pc-pendant-lights",
+      "name": "Pendant Lights",
+      "slug": "pendant-lights"
+    },
+    {
+      "id": "pc-planners",
+      "name": "Planners",
+      "slug": "planners"
+    },
+    {
       "id": "pc-plants",
       "name": "Plants",
       "slug": "plants"
+    },
+    {
+      "id": "pc-round-frames",
+      "name": "Round Frames",
+      "slug": "round-frames"
+    },
+    {
+      "id": "pc-running-shoes",
+      "name": "Running Shoes",
+      "slug": "running-shoes"
+    },
+    {
+      "id": "pc-serums",
+      "name": "Serums",
+      "slug": "serums"
+    },
+    {
+      "id": "pc-shoulder-bags",
+      "name": "Shoulder Bags",
+      "slug": "shoulder-bags"
+    },
+    {
+      "id": "pc-single-origin",
+      "name": "Single Origin",
+      "slug": "single-origin"
     },
     {
       "id": "pc-skincare",
@@ -58,9 +223,39 @@
       "slug": "sneakers"
     },
     {
+      "id": "pc-speakers",
+      "name": "Speakers",
+      "slug": "speakers"
+    },
+    {
+      "id": "pc-square-frames",
+      "name": "Square Frames",
+      "slug": "square-frames"
+    },
+    {
       "id": "pc-stationery",
       "name": "Stationery",
       "slug": "stationery"
+    },
+    {
+      "id": "pc-succulents",
+      "name": "Succulents",
+      "slug": "succulents"
+    },
+    {
+      "id": "pc-t-shirts",
+      "name": "T-Shirts",
+      "slug": "t-shirts"
+    },
+    {
+      "id": "pc-totes",
+      "name": "Totes",
+      "slug": "totes"
+    },
+    {
+      "id": "pc-wristwatches",
+      "name": "Wristwatches",
+      "slug": "wristwatches"
     }
   ]
 }

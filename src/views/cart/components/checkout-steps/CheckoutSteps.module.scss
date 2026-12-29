@@ -1,0 +1,51 @@
+.steps,
+.steps span {
+  display: flex;
+  align-items: center;
+}
+.steps {
+  margin-left: auto;
+  background: white;
+  padding: 9px 18px;
+  border-radius: 35px;
+  gap: 22px;
+}
+.steps span {
+  font-size: 13px;
+  color: var(--text);
+  gap: 6px;
+}
+.steps b {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  font-size: 12px;
+  background: #f0edff;
+  color: var(--text);
+  border-radius: 50%;
+}
+.steps [data-done='true'] b {
+  background: #087649;
+  color: white;
+}
+.steps [aria-current] b {
+  background: var(--link);
+  color: white;
+}
+@media (max-width: 800px) {
+  .steps[data-checkout='false'] {
+    display: none;
+  }
+  .steps {
+    width: 100%;
+    margin: 0;
+    justify-content: space-around;
+    padding: 6px;
+    gap: 6px;
+  }
+  .steps span {
+    flex-direction: column;
+    font-size: 12px;
+  }
+}

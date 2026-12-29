@@ -1,0 +1,72 @@
+.section {
+  margin: clamp(28px, 4vw, 54px) 0;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  flex-wrap: wrap;
+}
+.heading h2 {
+  letter-spacing: -0.035em;
+  font-size: clamp(20px, 2vw, 26px);
+  margin: 0;
+  line-height: 1.26;
+}
+.heading:before {
+  content: '';
+  width: 8px;
+  height: 28px;
+  background: var(--primary);
+  border-radius: 10px;
+}
+.heading[data-recent]:before {
+  background: #148859;
+}
+.heading span {
+  color: var(--text);
+  font-size: 13px;
+  margin-left: auto;
+}
+.heading button {
+  font-size: 14px;
+}
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text);
+  margin: 26px 0;
+}
+.status svg {
+  color: var(--primary);
+}
+.section progress {
+  display: block;
+  margin: 28px auto;
+  accent-color: var(--primary);
+}
+@media (max-width: 800px) {
+  .section {
+    margin: 22px 0 30px;
+  }
+  .heading {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .heading:before {
+    width: 5px;
+    height: 21px;
+  }
+  .heading span {
+    font-size: 12px;
+  }
+}
+@media (min-width: 801px) {
+  .heading[data-controls] {
+    padding-right: 100px;
+  }
+}

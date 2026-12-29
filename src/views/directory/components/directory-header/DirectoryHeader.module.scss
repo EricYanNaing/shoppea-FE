@@ -1,0 +1,111 @@
+.crumb,
+.badge,
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.crumb {
+  font-size: 13px;
+  color: var(--link);
+  margin: 6px 0 12px;
+}
+.crumb a {
+  color: var(--text);
+}
+.badge {
+  display: inline-flex;
+  color: var(--link);
+  background: #ece7ff;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 22px;
+}
+.badge strong {
+  color: #126044;
+}
+.intro h1 {
+  font-size: clamp(28px, 3vw, 42px);
+  margin: 10px 0 6px;
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+}
+.intro p {
+  font-size: 17px;
+  color: var(--text);
+  max-width: 66ch;
+  margin: 0 0 24px;
+}
+.panel {
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--edge);
+  padding: 16px 16px 4px;
+}
+.search {
+  padding: 0 14px;
+  height: 48px;
+  background: #f5f2ff;
+  border-radius: 10px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.search:focus-within {
+  outline: 2px solid var(--primary);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+}
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+.search button {
+  width: 44px;
+  margin-right: -12px;
+}
+.chip {
+  padding: 0 18px;
+  color: var(--text);
+  background: #f1edff;
+  border-radius: 30px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+}
+.chip:hover {
+  background: #e4ddff;
+}
+.chip[aria-pressed='true'] {
+  color: white;
+  background: var(--link);
+}
+@media (max-width: 800px) {
+  .intro {
+    padding-top: 16px;
+  }
+  .crumb {
+    display: none;
+  }
+  .intro p {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .panel {
+    background: transparent;
+    padding: 0;
+    border: none;
+  }
+  .search {
+    background: white;
+    border-radius: 32px;
+    border: 1px solid var(--edge);
+  }
+  .chip {
+    font-size: 13px;
+    padding: 0 16px;
+    min-height: 40px;
+  }
+}

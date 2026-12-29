@@ -197,7 +197,7 @@ Use independent category controls for products and shops. Aim for two product co
 
 Use horizontal scroll snapping for category rows and the shop slider. Allow touch swipes and mouse dragging. Show arrow controls only above 800px on devices with a fine pointer. Disable autoplay for browsing lists. Respect reduced motion. Reserve image space during loading, provide useful alt text, and separate empty, loading and retry states. At 800px and below, show Home, Categories, Shops, Cart and Profile in a fixed bottom bar. Reserve space for the bar and the phone safe area.
 
-Avoid unsupported ratings, promotional sections, popularity rankings and verification claims. Public browsing remains available to guests. Require a session for future cart and purchase actions.
+Avoid unsupported ratings, promotional sections, popularity rankings and verification claims. Public browsing remains available to guests. Require a session for cart and purchase actions.
 
 ## Motion and custom dropdowns
 
@@ -210,3 +210,21 @@ Use short transitions for color, focus, and press feedback. On fine pointers, li
 On wide screens, show four shops across the lavender section and five products per row below. Shop cards combine a wide cover, category label, overlapping logo, public product count, short description, three square previews and a full-width View Store action. Product cards use square images, a muted shop label, a two-line name, prominent pricing and a compact violet cart action. Only show a sale price and discount when the API confirms an active sale for the displayed variant.
 
 Fetch the next product page near the bottom and the next shop page near the slider end. Keep existing cards visible, show progress while fetching, and offer a retry if a request fails.
+
+## Product details
+
+Use a vertical thumbnail rail and large main image beside a white purchase panel above 800px. Place the shop profile, description, specifications and more products from that shop below. On phones, use an edge-to-edge swipe gallery with an image counter, a compact header and a fixed total and cart bar above the safe area. Keep the selected color or option visible as text. Show the current variant’s price, availability and SKU. Only display sale pricing when the active variant has a lower sale price. Omit reviews, shipping promises, social counts and live payments until those services exist.
+
+## Shop details
+
+Overlap a square shop logo and profile with the cover. Use a white profile panel on desktop and a full-width cover on phones. Show the shop description and its shop categories. Use product categories for the swipeable image tiles and filters. Keep local search separate from marketplace search. Display four products across on desktop and two on phones, with a round add button above the fixed navigation.
+
+## Landing carousel and directories
+
+Rotate the product, shop and merchant slides every 5 seconds. Provide swipe gestures, manual selection and pause controls. Start paused for reduced motion. Keep category and listing rails under manual control.
+
+Use a searchable directory with horizontal category filters for each catalog. Show three featured shop cards across on desktop and a touch-scrollable row on phones. Use a three-column shop grid with compact single-column cards on phones. Keep shop previews and new arrivals tied to the public catalog. Show a merchant invitation below the shop list.
+
+## Account, cart and checkout
+
+Keep a single editable delivery address beside the contact details. Group cart lines and delivery choices by shop. On desktop, put the order summary beside the items. On mobile, stack the sections and fix the total and checkout action above the safe area and navigation. Identify demo checkout before confirmation. Avoid unsupported payment forms, guarantees, vouchers and loyalty balances.

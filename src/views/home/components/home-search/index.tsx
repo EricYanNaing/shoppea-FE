@@ -1,11 +1,13 @@
 import { Search, X } from 'lucide-react'
 import { useState, useRef } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import s from './HomeSearch.module.scss'
 
 export function HomeSearch() {
   const { t } = useTranslation()
+  const { pathname, state } = useLocation()
+  const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const query = params.get('q') ?? ''
   const [draft, setDraft] = useState({ query, value: query })
@@ -13,11 +15,12 @@ export function HomeSearch() {
   if (draft.query !== query) setDraft({ query, value: query })
   const input = useRef<HTMLInputElement>(null)
   function search(term: string) {
-    const query = new URLSearchParams(params)
+    const query = new URLSearchParams(pathname === '/' ? params : undefined)
     query.delete('shop')
     if (term) query.set('q', term)
     else query.delete('q')
-    setParams(query)
+    if (pathname === '/') setParams(query)
+    else navigate('/?' + query.toString())
   }
   return (
     <form
@@ -31,6 +34,7 @@ export function HomeSearch() {
     >
       <input
         ref={input}
+        autoFocus={!!state?.focusSearch}
         aria-label={t('search')}
         placeholder={t('search')}
         value={value}

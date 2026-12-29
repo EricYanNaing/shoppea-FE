@@ -1,4 +1,5 @@
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border-radius: 13px;
@@ -55,7 +56,12 @@
   overflow-wrap: anywhere;
   line-height: 1.36;
   min-height: 2.72em;
+}
+.link {
   display: -webkit-box;
+  color: inherit;
+  font: inherit;
+  min-height: 0;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
@@ -91,6 +97,8 @@
   color: #ba1a1a;
 }
 .footer button {
+  position: relative;
+  z-index: 1;
   width: 44px;
   border-radius: 9px;
   background: #f1edff;
@@ -139,5 +147,38 @@
 @media (prefers-reduced-motion: no-preference) {
   .footer button:enabled:active {
     scale: 0.9;
+  }
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.link:active {
+  scale: none;
+}
+.card:has(.link:focus-visible) {
+  outline: 3px solid var(--primary);
+}
+.card[data-storefront='true'] {
+  .footer button svg + svg {
+    display: none;
+  }
+  @media (max-width: 800px) {
+    .vendor {
+      display: none;
+    }
+    .footer button {
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+    }
+    .footer button svg:first-child {
+      display: none;
+    }
+    .footer button svg + svg {
+      display: block;
+    }
   }
 }

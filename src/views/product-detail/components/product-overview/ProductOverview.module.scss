@@ -1,0 +1,92 @@
+.overview {
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--edge);
+  padding: 0 28px;
+  overflow-wrap: anywhere;
+}
+.overview summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--link);
+  cursor: pointer;
+  padding: 19px 0;
+  font-weight: 600;
+  list-style: none;
+}
+.overview summary::-webkit-details-marker {
+  display: none;
+}
+.overview summary svg:last-child {
+  margin-left: auto;
+  transition: rotate var(--duration);
+}
+.overview[open] summary svg:last-child {
+  rotate: 180deg;
+}
+.overview > div {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 36px;
+  padding: 26px 0;
+  border-top: 1px solid var(--edge);
+}
+.overview h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+  letter-spacing: -0.025em;
+}
+.overview p {
+  white-space: pre-line;
+  color: var(--text);
+  line-height: 1.8;
+  margin: 0;
+}
+.specs {
+  border-radius: 12px;
+  background: #f7f5ff;
+  padding: 20px;
+}
+.specs h2 {
+  font-size: 17px;
+}
+.specs dl {
+  margin: 0;
+  font-size: 14px;
+}
+.specs dl div {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+  padding: 10px 0;
+}
+.specs dl div + div {
+  border-top: 1px solid #e5e0f3;
+}
+.specs dd {
+  margin: 0;
+  font-weight: 550;
+}
+.specs dt {
+  color: var(--text);
+}
+@media (max-width: 800px) {
+  .overview {
+    padding-inline: 16px;
+  }
+  .overview > div {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px 0;
+  }
+  .overview h2 {
+    font-size: 16px;
+  }
+  .overview p {
+    font-size: 14px;
+  }
+  .specs {
+    padding: 14px;
+  }
+}

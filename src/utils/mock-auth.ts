@@ -3,12 +3,14 @@ import type { Registration } from '@/views/register/types'
 import login from '@/views/login/fake-responses/login-success.json'
 import registration from '@/views/register/fake-responses/register-success.json'
 const accounts = new Map<string, { user: User; password: string }>()
-accounts.set(login.data.user.email, { user: login.data.user as User, password: 'shoppea' })
+const seed: User =
+  JSON.parse(sessionStorage.getItem('shoppea.demo.seed') || 'null') ?? login.data.user
+accounts.set(seed.email, { user: seed, password: 'shoppea' })
 const session = 'shoppea.demo.user'
 export function registerDemo({ name, email, password, role }: Registration) {
   const key = email.toLowerCase()
   if (accounts.has(key)) throw new Error('badRegister')
-  const user = { id: 'demo-' + accounts.size, name, email, role }
+  const user = { id: 'demo-' + crypto.randomUUID(), name, email, role }
   accounts.set(key, { user, password })
   return { ...registration, data: user }
 }
@@ -23,4 +25,23 @@ export function currentDemo(): User | null {
 }
 export function logoutDemo() {
   sessionStorage.removeItem(session)
+}
+
+export function updateDemo(id: string, name: string, email: string, password: string) {
+  const current = currentDemo()
+  if (!current || current.id !== id) throw new Error('failed')
+  const key = current.email.toLowerCase()
+  const account = accounts.get(key)
+  if (email !== key) {
+    if (!account || account.user.id !== id || account.password !== password)
+      throw new Error('wrongPassword')
+    if (accounts.has(email)) throw new Error('emailTaken')
+    accounts.delete(key)
+  }
+  const user = { ...current, name, email }
+  if (account?.user.id === id) accounts.set(email, { user, password: account.password })
+  if (id === login.data.user.id) sessionStorage.setItem('shoppea.demo.seed', JSON.stringify(user))
+  if (email !== key) logoutDemo()
+  else sessionStorage.setItem(session, JSON.stringify(user))
+  return user
 }

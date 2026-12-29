@@ -1,0 +1,107 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #f0edff, #eae4ff 65%, #ffe8d8);
+  border-radius: 24px;
+}
+.hero[data-slide='store'] {
+  background: linear-gradient(115deg, #e4f9f2, #e7f7ff 60%, #ece4ff);
+}
+.hero[data-slide='merchant'] {
+  background: linear-gradient(115deg, #ffe9d7, #fff1e6 54%, #eee1ff);
+}
+.slide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  color: var(--ink);
+  padding: clamp(24px, 2.4vw, 36px) clamp(18px, 4vw, 54px);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  min-height: clamp(215px, 21vw, 286px);
+}
+.slide:focus-visible {
+  outline-offset: -4px;
+  border-radius: inherit;
+}
+.slide h1 {
+  font-size: clamp(2rem, 4vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.slide em {
+  font-style: normal;
+  color: var(--link);
+}
+.slide span {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.slide:hover span {
+  background: var(--link);
+}
+.slide img {
+  width: 100%;
+  max-height: 214px;
+  pointer-events: none;
+}
+.slide div,
+.slide img {
+  animation: enter 0.48s var(--ease) both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+.controls {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+}
+.controls button {
+  padding: 0;
+  width: 30px;
+}
+.controls span {
+  background: #b3a3dc;
+  border-radius: 10px;
+  width: 8px;
+  height: 8px;
+  transition: width 0.2s;
+}
+.controls [aria-pressed='true'] span {
+  background: var(--link);
+  width: 24px;
+}
+.slide h1:lang(my),
+.slide h1:lang(th) {
+  line-height: 1.55;
+  font-size: clamp(1.2rem, 3vw, 3rem);
+}
+@media (max-width: 800px) {
+  .hero {
+    border-radius: 16px;
+  }
+  .slide {
+    padding: 20px 16px 40px;
+    min-height: 206px;
+  }
+  .slide h1 {
+    font-size: clamp(1.32rem, 5.9vw, 2rem);
+  }
+  .slide span {
+    margin-top: 14px;
+    font-size: 13px;
+    padding: 8px 10px;
+    min-height: 44px;
+  }
+  .slide img {
+    max-height: 155px;
+  }
+}
