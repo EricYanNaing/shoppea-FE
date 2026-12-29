@@ -2,7 +2,7 @@
   background: white;
   border: 1px solid var(--edge);
   padding: 22px;
-  border-radius: 16px;
+  border-radius: 4px;
   position: sticky;
   top: 18px;
   align-self: start;
@@ -20,7 +20,7 @@
   letter-spacing: -0.035em;
 }
 .summary h2 span {
-  border-radius: 30px;
+  border-radius: 4px;
   background: var(--primary);
   color: white;
   padding: 3px 10px;
@@ -32,8 +32,8 @@
   flex-wrap: wrap;
   padding: 14px;
   margin-top: 14px;
-  background: #f5f2ff;
-  border-radius: 12px;
+  background: var(--sand);
+  border-radius: 4px;
 }
 .thumbs div {
   position: relative;
@@ -50,7 +50,7 @@
 }
 .thumbs img {
   display: block;
-  border-radius: 8px;
+  border-radius: 4px;
   object-fit: cover;
   width: 52px;
   height: 52px;
@@ -67,7 +67,7 @@
 }
 .prices .total {
   padding-top: 16px;
-  border-top: 1px solid #e2def3;
+  border-top: 1px solid var(--sand);
   font-weight: 650;
   font-size: 18px;
   color: var(--ink);
@@ -79,16 +79,16 @@
   color: var(--link);
 }
 .summary p {
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 12px;
-  background: #f5f2ff;
+  background: var(--sand);
   color: var(--text);
   font-size: 13px;
   margin: 18px 0;
 }
 .bar button {
   width: 100%;
-  background: linear-gradient(105deg, #5228dc, #795bfa);
+  background: var(--primary);
 }
 .bar > div {
   display: none;
@@ -111,7 +111,7 @@
     right: 0;
     bottom: 0;
     background: white;
-    box-shadow: 0 -5px 18px #2d1f6010;
+    box-shadow: 0 -5px 18px #30241610;
     padding: 12px 4vw calc(12px + env(safe-area-inset-bottom));
   }
   .bar > div {
@@ -126,7 +126,7 @@
   }
   .bar button {
     flex: 1;
-    border-radius: 32px;
+    border-radius: 4px;
     font-size: 14px;
     padding: 10px;
   }

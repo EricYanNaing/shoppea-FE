@@ -5,11 +5,14 @@ import { App } from './App'
 import { AppProviders } from './providers/AppProviders'
 import { queryClient } from './configs/query-client'
 import { currentUser } from './views/login/api/loginApi'
+import { loginSchema } from './views/login/utils/login-validation'
 import { registerSchema } from './views/register/utils/register-validation'
 afterEach(() => {
   cleanup()
   queryClient.clear()
   sessionStorage.clear()
+  document.cookie = 'shoppea_consent=; Max-Age=0; Path=/'
+  localStorage.clear()
 })
 test.each(['CUSTOMER', 'MERCHANT'])('register, sign in and sign out as %s', async (role) => {
   window.history.pushState({}, '', '/register')
@@ -53,6 +56,27 @@ test.each(['CUSTOMER', 'MERCHANT'])('register, sign in and sign out as %s', asyn
   await screen.findByRole('link', { name: 'Profile' })
   expect(await currentUser()).toBeNull()
 })
+test.each([
+  ['', 'passwordRequired'],
+  ['short', 'invalidPassword'],
+  ['ก'.repeat(25), 'passwordTooLong'],
+  ['က'.repeat(25), 'passwordTooLong'],
+  ['abcdef', undefined],
+  ['က'.repeat(24), undefined],
+] as const)('validates password length for login and registration (%s)', (password, error) => {
+  const input = {
+    email: 'a@example.com',
+    password,
+    confirmPassword: password,
+    name: 'Alex',
+    role: 'CUSTOMER',
+  }
+  for (const schema of [loginSchema, registerSchema]) {
+    const result = schema.safeParse(input)
+    expect(result.success).toBe(error === undefined)
+    expect(result.error?.issues[0]?.message).toBe(error)
+  }
+})
 test('rejects mismatched passwords and unsupported roles', () => {
   const input = {
     name: 'Alex',
@@ -64,7 +88,8 @@ test('rejects mismatched passwords and unsupported roles', () => {
   expect(registerSchema.safeParse({ ...input, confirmPassword: 'different' }).success).toBe(false)
   expect(registerSchema.safeParse({ ...input, role: 'ADMIN' }).success).toBe(false)
 })
-test('switches auth labels and keeps the selected language', async () => {
+test('switches auth labels and keeps the selected language with consent', async () => {
+  document.cookie = 'shoppea_consent=all; Path=/'
   window.history.pushState({}, '', '/login')
   render(
     <AppProviders>
@@ -148,4 +173,29 @@ test('language picker supports keyboard selection, cancellation and outside taps
   fireEvent.click(trigger)
   fireEvent.pointerDown(document.body, { pointerType: 'touch' })
   expect(trigger.getAttribute('aria-expanded')).toBe('false')
+})
+
+test('optional language storage can be enabled and revoked from the footer', async () => {
+  window.history.pushState({}, '', '/')
+  const view = render(
+    <AppProviders>
+      <App />
+    </AppProviders>,
+  )
+  const footer = within(await screen.findByRole('contentinfo'))
+  expect(localStorage.getItem('language')).toBeNull()
+  fireEvent.click(screen.getByText('Accept all'))
+  expect(localStorage.getItem('language')).toBe('en')
+  expect(screen.queryByText('Essential only')).toBeNull()
+  fireEvent.click(footer.getByRole('button', { name: 'Cookie preferences' }))
+  fireEvent.click(screen.getByText('Essential only'))
+  expect(localStorage.getItem('language')).toBeNull()
+  view.unmount()
+  render(
+    <AppProviders>
+      <App />
+    </AppProviders>,
+  )
+  await screen.findByRole('contentinfo')
+  expect(screen.queryByText('Accept all')).toBeNull()
 })

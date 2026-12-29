@@ -34,8 +34,8 @@
 }
 .notice {
   margin: 20px 0 24px;
-  background: #efebff;
-  border-radius: 15px;
+  background: var(--sand);
+  border-radius: 4px;
   padding: 16px 20px;
   font-size: 14px;
   color: var(--text);
@@ -58,7 +58,7 @@
 }
 .sections section {
   background: white;
-  border-radius: 16px;
+  border-radius: 4px;
   padding: 22px;
   border: 1px solid var(--edge);
   gap: 14px;
@@ -74,9 +74,9 @@
   min-width: 40px;
 }
 .panel {
-  background: #f4f1ff;
+  background: var(--sand);
   padding: 16px;
-  border-radius: 12px;
+  border-radius: 4px;
   font-size: 15px;
   overflow-wrap: anywhere;
 }
@@ -86,7 +86,7 @@
   font-size: 14px;
 }
 .avatar {
-  background: #e2dafe;
+  background: var(--sand);
   color: var(--link);
   width: 48px;
   height: 48px;
@@ -100,11 +100,11 @@
 }
 .notes input {
   border: 1px solid var(--edge);
-  background: #f9f7ff;
+  background: var(--sand);
   min-width: 0;
   font-size: 16px;
   padding: 12px;
-  border-radius: 10px;
+  border-radius: 4px;
 }
 .side {
   position: sticky;
@@ -113,7 +113,7 @@
 .success {
   margin: 10vh auto;
   max-width: 540px;
-  border-radius: 22px;
+  border-radius: 4px;
   background: white;
   text-align: center;
   padding: 36px 20px;

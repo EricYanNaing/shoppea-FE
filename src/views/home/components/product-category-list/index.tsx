@@ -1,39 +1,12 @@
-import {
-  Watch,
-  Shirt,
-  Headphones,
-  Backpack,
-  Camera,
-  Coffee,
-  Glasses,
-  Lamp,
-  Leaf,
-  Droplets,
-  Footprints,
-  NotebookPen,
-  LayoutGrid,
-  Tag,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Slider } from '@/components/slider'
 import { useCategories } from '../../queries/useHome'
+
 import s from './ProductCategoryList.module.scss'
 
-const icons: Record<string, LucideIcon> = {
-  accessories: Watch,
-  activewear: Shirt,
-  audio: Headphones,
-  bags: Backpack,
-  cameras: Camera,
-  coffee: Coffee,
-  eyewear: Glasses,
-  lighting: Lamp,
-  plants: Leaf,
-  skincare: Droplets,
-  sneakers: Footprints,
-  stationery: NotebookPen,
-}
+const featured = ['accessories', 'activewear', 'audio', 'bags']
+
 export function ProductCategories({
   value,
   onSelect,
@@ -43,15 +16,25 @@ export function ProductCategories({
 }) {
   const { t } = useTranslation()
   const categories = useCategories('products')
+  const list = categories.data ?? []
+  const ordered = [
+    ...list.filter((c) => featured.includes(c.slug)),
+    ...list.filter((c) => !featured.includes(c.slug)),
+  ]
   return (
     <section id="categories" className={s.categories}>
-      <h2>{t('categories')}</h2>
+      <div className="collection-heading">
+        <h2>{t('shopByCategory')}</h2>
+        <button onClick={() => onSelect('')}>
+          {t('all')} <ArrowUpRight size={16} />
+        </button>
+      </div>
       {categories.isError ? (
         <button onClick={() => void categories.refetch()}>{t('retry')}</button>
       ) : (
-        <Slider label={t('productCategories')} compact>
-          {[{ slug: '', name: t('all') }, ...(categories.data ?? [])].map(({ name, slug }) => {
-            const Icon = slug ? (icons[slug] ?? Tag) : LayoutGrid
+        <Slider label={t('productCategories')}>
+          {ordered.map(({ slug, name, cover }) => {
+            const image = featured.includes(slug) ? '/images/campaign/' + slug + '.webp' : cover
             return (
               <button
                 key={slug}
@@ -59,10 +42,18 @@ export function ProductCategories({
                 aria-pressed={value === slug}
                 onClick={() => onSelect(slug)}
               >
-                <span>
-                  <Icon size={23} />
-                </span>
-                {name}
+                {image && (
+                  <img
+                    src={image}
+                    loading="lazy"
+                    alt=""
+                    onError={(e) => {
+                      e.currentTarget.hidden = true
+                    }}
+                  />
+                )}
+                <span>{name}</span>
+                <ArrowUpRight size={22} />
               </button>
             )
           })}

@@ -1,5 +1,5 @@
 import { useCart } from '@/views/cart/queries/useCart'
-import { House, LayoutGrid, Store, ShoppingCart, UserRound } from 'lucide-react'
+import { House, LayoutGrid, Store, ShoppingBag, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -71,7 +71,7 @@ export function MobileMenu() {
         aria-current={pathname === '/cart' ? 'location' : undefined}
         onClick={() => navigate('/cart')}
       >
-        <ShoppingCart />
+        <ShoppingBag />
         {count > 0 && <b className={s.badge}>{count}</b>}
         {t('cart')}
       </button>

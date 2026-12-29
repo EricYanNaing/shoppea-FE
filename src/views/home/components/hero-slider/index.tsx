@@ -8,7 +8,7 @@ import s from './HeroSlider.module.scss'
 
 const slides = [
   ['title', 'accent', 'browse', '/products', 'market'],
-  ['findShops', 'shopAccent', 'exploreShops', '/shops', 'store'],
+  ['findShops', 'shopAccent', 'browseShops', '/shops', 'store'],
   ['openShop', 'merchantAccent', 'becomeMerchant', merchantUrl, 'merchant'],
 ] as const
 
@@ -74,22 +74,28 @@ export function HeroSlider() {
       >
         {slides.map(([title, accent, cta, , image], i) => (
           <div className={s.panel} key={image} data-slide={image} aria-hidden={i !== index}>
-            <div>
+            <div className={s.copy}>
+              <b>{t(image + 'Edit')}</b>
               <h1>
                 {t(title)}
                 <br />
                 <em>{t(accent)}</em>
               </h1>
-              <span className="primary">
+              <span className={s.action}>
                 {t(cta)}
                 <ArrowRight size={18} />
               </span>
             </div>
-            <img src={'/' + image + '.svg'} alt="" />
+            <img
+              fetchPriority={i === 0 ? 'high' : 'low'}
+              src={'/images/campaign/' + image + '.webp'}
+              alt=""
+            />
           </div>
         ))}
       </Link>
       <div className={s.controls}>
+        <span aria-hidden="true">0{index + 1}</span>
         {slides.map((slide, i) => (
           <button
             key={slide[4]}
@@ -100,6 +106,7 @@ export function HeroSlider() {
             <span />
           </button>
         ))}
+        <span aria-hidden="true">0{slides.length}</span>
       </div>
     </section>
   )

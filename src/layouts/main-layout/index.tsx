@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { CookiePreferences } from '@/components/cookie-preferences'
+import { cookieChoice } from '@/utils/preferences'
 import { LogoutButton } from '@/components/logout-button'
 import { useCart } from '@/views/cart/queries/useCart'
 import { Footer } from '@/components/footer'
@@ -7,7 +10,7 @@ import { LanguageSwitcher } from '@/components/language-switcher'
 import { useSession, useLogout } from '@/views/login/queries/useLogin'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
-import { ShoppingCart, UserRound, ArrowLeft, Search } from 'lucide-react'
+import { ShoppingBag, UserRound, ArrowLeft, Search } from 'lucide-react'
 export function MainLayout() {
   const { data: user, isPending } = useSession()
   const { t } = useTranslation()
@@ -15,6 +18,7 @@ export function MainLayout() {
   const logout = useLogout()
   const { pathname, state } = useLocation()
   const navigate = useNavigate()
+  const [showCookies, setShowCookies] = useState(() => !cookieChoice())
   const store = pathname.startsWith('/shops/') || pathname === '/shops' || pathname === '/products'
   const account = pathname === '/profile' || pathname === '/cart' || pathname === '/checkout'
   const detail = pathname.startsWith('/products/')
@@ -33,9 +37,13 @@ export function MainLayout() {
             </button>
           )}
           <Link className="brand" to="/">
-            <img src="/bag.svg" width="36" alt="" />
             Shoppea
           </Link>
+          <div className="destinations">
+            <Link to="/products">{t('results')}</Link>
+            <Link to="/shops">{t('shops')}</Link>
+            <Link to="/#categories">{t('categories')}</Link>
+          </div>
           {(pathname === '/' || detail || store) && <HomeSearch />}
           {(detail || store) && (
             <Link
@@ -50,7 +58,7 @@ export function MainLayout() {
           <LanguageSwitcher />
           {(pathname === '/' || detail || store || account) && (
             <Link to="/cart" aria-label={t('cart')} className="cart-link">
-              <ShoppingCart size={20} />
+              <ShoppingBag size={20} />
               {count > 0 && <b>{count}</b>}
             </Link>
           )}
@@ -94,7 +102,10 @@ export function MainLayout() {
       <main key={pathname}>
         <Outlet />
       </main>
-      {(pathname === '/' || detail || store || account) && <Footer />}
+      {(pathname === '/' || detail || store || account) && (
+        <Footer onCookies={() => setShowCookies(true)} />
+      )}
+      {showCookies && <CookiePreferences onDismiss={() => setShowCookies(false)} />}
     </>
   )
 }

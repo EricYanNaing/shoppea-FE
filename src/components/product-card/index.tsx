@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useCardEntrance } from '@/hooks/useCardEntrance'
 import { useAddToCart } from '@/views/cart/queries/useCart'
-import { Plus, ShoppingCart } from 'lucide-react'
+import { Plus, ShoppingBag } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import {
@@ -73,7 +73,7 @@ export function ProductCard({
               disabled={disabled}
               onClick={() => void add(product, shop)}
             >
-              <ShoppingCart size={19} />
+              <ShoppingBag size={19} />
               {storefront && <Plus size={20} />}
             </button>
           )}

@@ -62,6 +62,14 @@ const products: Product[] = productFixture.data.filter(
   (product) => product.status === 'ACTIVE' && activeStores.has(product.storeId),
 )
 
+// Presentation metadata stays separate from the category API response.
+export const categoryCovers = new Map<string, string>()
+for (const product of products) {
+  for (const { slug } of product.categories) {
+    if (!categoryCovers.has(slug)) categoryCovers.set(slug, product.mainImageUrl)
+  }
+}
+
 function list<T extends Shop | Product>(
   rows: T[],
   params: z.output<typeof productSchema>,

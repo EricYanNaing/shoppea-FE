@@ -16,11 +16,11 @@
 .badge {
   display: inline-flex;
   color: var(--link);
-  background: #ece7ff;
+  background: var(--sand);
   font-weight: 600;
   font-size: 12px;
   padding: 4px 10px;
-  border-radius: 22px;
+  border-radius: 4px;
 }
 .badge strong {
   color: #126044;
@@ -38,7 +38,7 @@
   margin: 0 0 24px;
 }
 .panel {
-  border-radius: 16px;
+  border-radius: 4px;
   background: white;
   border: 1px solid var(--edge);
   padding: 16px 16px 4px;
@@ -46,8 +46,8 @@
 .search {
   padding: 0 14px;
   height: 48px;
-  background: #f5f2ff;
-  border-radius: 10px;
+  background: var(--sand);
+  border-radius: 4px;
   color: var(--text);
   margin-bottom: 8px;
 }
@@ -69,14 +69,14 @@
 .chip {
   padding: 0 18px;
   color: var(--text);
-  background: #f1edff;
-  border-radius: 30px;
+  background: var(--sand);
+  border-radius: 4px;
   white-space: nowrap;
   font-size: 14px;
   font-weight: 500;
 }
 .chip:hover {
-  background: #e4ddff;
+  background: var(--sand);
 }
 .chip[aria-pressed='true'] {
   color: white;
@@ -100,7 +100,7 @@
   }
   .search {
     background: white;
-    border-radius: 32px;
+    border-radius: 4px;
     border: 1px solid var(--edge);
   }
   .chip {

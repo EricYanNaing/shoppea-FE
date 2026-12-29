@@ -27,7 +27,9 @@
   "signedOut": "You’re logged out.",
   "invalidName": "Enter at least 3 characters.",
   "invalidEmail": "Enter a valid email address.",
-  "invalidPassword": "Use at least 6 characters and at most 72 bytes.",
+  "invalidPassword": "Your password must be at least 6 characters long.",
+  "passwordRequired": "Enter your password.",
+  "passwordTooLong": "This password is too long. Try a shorter one.",
   "mismatch": "Passwords don’t match.",
   "failed": "Couldn’t complete the request. Try again.",
   "badLogin": "Check your email and password.",
@@ -46,6 +48,7 @@
   "shopCategories": "Shop categories",
   "shops": "Shops",
   "exploreShops": "Explore shops",
+  "browseShops": "Explore shops",
   "cart": "Cart",
   "search": "Search products and shops",
   "submitSearch": "Search",
@@ -181,5 +184,13 @@
   "removeTitle": "Remove from cart?",
   "emptyCartTitle": "Empty your cart?",
   "confirmRemoveItem": "Remove {{name}} ({{variant}}) × {{count}} from your cart?",
-  "confirmEmptyCart": "This will remove all {{count}} items from your cart."
+  "confirmEmptyCart": "This will remove all {{count}} items from your cart.",
+  "cookieSettings": "Cookie preferences",
+  "cookieInfo": "We use essential cookies and browser storage for your sign-in, cart and cookie choice. Allow optional storage to remember your language on future visits.",
+  "essential": "Essential only",
+  "acceptAll": "Accept all",
+  "marketEdit": "The everyday edit",
+  "storeEdit": "Independent stores",
+  "merchantEdit": "For makers",
+  "seeEverything": "View all"
 }

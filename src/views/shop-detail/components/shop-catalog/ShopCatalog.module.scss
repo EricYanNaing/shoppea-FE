@@ -2,7 +2,7 @@
 .panel {
   background: white;
   border: 1px solid var(--edge);
-  border-radius: 15px;
+  border-radius: 4px;
 }
 .tabs {
   margin: 28px 0 20px;
@@ -41,7 +41,7 @@
 .chip {
   display: flex;
   align-items: center;
-  background: #f5f2ff;
+  background: var(--sand);
   color: var(--text);
   border-radius: 50px;
   height: 44px;
@@ -71,7 +71,7 @@
   font-weight: 500;
 }
 .chip:hover {
-  background: #ebe5ff;
+  background: var(--sand);
 }
 .chip[aria-pressed='true'] {
   background: var(--link);

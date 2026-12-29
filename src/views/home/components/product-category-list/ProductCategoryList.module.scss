@@ -1,64 +1,55 @@
 .categories {
-  scroll-margin-top: 14px;
+  scroll-margin-top: 20px;
 }
 .tile {
-  flex-direction: column;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 550;
-  min-width: calc((100% - 108px) / 13);
-  padding: 4px 6px;
-  gap: 7px;
-}
-.tile span {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 54px;
-  background: #ebe6ff;
-  color: #572cce;
-  border-radius: 16px;
-  transition:
-    background var(--duration),
-    translate var(--duration),
-    box-shadow var(--duration);
-}
-.tile:nth-child(4n + 2) span {
-  background: #ffead7;
-  color: #a45213;
-}
-.tile:nth-child(4n + 3) span {
-  background: #d9f7e7;
-  color: #13744c;
-}
-.tile:nth-child(4n + 4) span {
-  background: #e3ecff;
-  color: #31559d;
-}
-.tile[aria-pressed='true'] {
-  color: var(--link);
-  font-weight: 700;
-}
-.tile[aria-pressed='true'] span {
-  background: var(--primary);
+  position: relative;
+  isolation: isolate;
+  width: calc((100% - 48px) / 4);
+  aspect-ratio: 1.15;
+  overflow: hidden;
+  padding: clamp(14px, 1.7vw, 30px);
+  align-items: end;
+  text-align: left;
+  overflow-wrap: anywhere;
+  justify-content: space-between;
+  font: 400 clamp(21px, 2vw, 34px)/1.1 var(--display);
   color: white;
-  box-shadow: 0 4px 10px #532cd827;
-}
-@media (hover: hover) {
-  .tile:hover span {
-    translate: 0 -3px;
-    box-shadow: 0 4px 12px #31195818;
+  background: #746152;
+  &:nth-child(even) {
+    background: #514c46;
+  }
+  img,
+  &::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform 0.6s var(--ease);
+  }
+  &::after {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(transparent 30%, #100c09a3);
+  }
+  &[aria-pressed='true'] {
+    outline: 2px solid white;
+    outline-offset: -7px;
+  }
+  @media (hover: hover) {
+    &:hover img {
+      transform: scale(1.055);
+    }
   }
 }
 @media (max-width: 800px) {
   .tile {
-    min-width: 60px;
-    font-size: 12px;
-    padding-inline: 2px;
-  }
-  .tile span {
-    width: 52px;
-    height: 48px;
-    border-radius: 14px;
+    width: max(43%, 150px);
+    aspect-ratio: 0.82;
+    font-size: 19px;
+    svg {
+      width: 16px;
+    }
   }
 }

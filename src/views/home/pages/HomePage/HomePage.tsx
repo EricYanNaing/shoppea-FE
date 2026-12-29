@@ -2,9 +2,9 @@ import { HeroSlider } from '../../components/hero-slider'
 import { shopPath } from '@/views/shop-detail/constants/shop-detail'
 import { useEffect } from 'react'
 import { PageBoundary } from '../../components/PageBoundary'
-import { CircleCheck, X } from 'lucide-react'
+import { ArrowUpRight, CircleCheck, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useSearchParams, useLocation } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { useSession } from '@/views/login/queries/useLogin'
 import { useCatalogProducts, useShops, useCategories, useShop } from '../../queries/useHome'
 import { ProductCard } from '@/components/product-card'
@@ -78,10 +78,16 @@ export function HomePage() {
           onReset={() => update({ storeCategory: '', q: '', shop: '' })}
         />
         <section id="products" className={s.catalog}>
-          <h2 aria-live="polite">
-            {t(filtered ? 'results' : 'products')}{' '}
-            <span>{!awaitingShop && products.data?.pages[0].meta.total}</span>
-          </h2>
+          <div className="collection-heading">
+            <h2 aria-live="polite">
+              {t(filtered ? 'results' : 'products')}{' '}
+              <span>{!awaitingShop && products.data?.pages[0].meta.total}</span>
+            </h2>
+            <Link to="/products">
+              {t('seeEverything')}
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
           {filtered && (
             <div className={s.filters}>
               {Object.entries(filters).map(

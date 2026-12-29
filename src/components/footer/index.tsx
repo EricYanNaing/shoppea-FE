@@ -3,13 +3,12 @@ import { ArrowUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import s from './Footer.module.scss'
 
-export function Footer() {
+export function Footer({ onCookies }: { onCookies: () => void }) {
   const { t } = useTranslation()
   return (
     <footer className={s.footer}>
       <div className={s.inner}>
         <a className="brand" href="#home">
-          <img src="/bag.svg" width="30" alt="" />
           Shoppea
         </a>
         <div className={s.links}>
@@ -21,7 +20,10 @@ export function Footer() {
           {t('backToTop')}
           <ArrowUp size={16} />
         </a>
-        <small>© {new Date().getFullYear()} Shoppea</small>
+        <small>
+          © {new Date().getFullYear()} Shoppea
+          <button onClick={onCookies}>{t('cookieSettings')}</button>
+        </small>
       </div>
     </footer>
   )

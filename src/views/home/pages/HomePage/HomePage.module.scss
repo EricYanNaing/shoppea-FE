@@ -18,14 +18,14 @@
   }
 }
 .home {
-  padding-top: 22px;
+  padding-top: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 26px;
+  gap: clamp(32px, 4vw, 76px);
 }
 .home h2 {
-  font-size: clamp(20px, 1.35vw, 20px);
-  margin: 0 0 10px;
+  font: 400 clamp(28px, 3vw, 56px)/1.2 var(--display);
+  margin: 0;
   letter-spacing: -0.035em;
 }
 .home h2 span {
@@ -42,9 +42,9 @@
 }
 .filters button {
   font-size: 14px;
-  background: #ede8ff;
+  background: var(--sand);
   color: var(--link);
-  border-radius: 28px;
+  border-radius: 4px;
   padding: 0 16px;
   overflow-wrap: anywhere;
 }
@@ -75,7 +75,7 @@
 .end::after {
   content: '';
   flex: 1;
-  border-top: 1px solid #ded9ee;
+  border-top: 1px solid var(--edge);
 }
 .end span {
   display: flex;
@@ -88,8 +88,7 @@
 
 @media (max-width: 800px) {
   .home {
-    padding-top: 14px;
-    gap: 18px;
+    gap: 28px;
   }
   .grid {
     gap: 12px;

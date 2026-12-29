@@ -1,7 +1,7 @@
 .form section {
   border: 1px solid var(--edge);
   background: white;
-  border-radius: 18px;
+  border-radius: 4px;
   padding: clamp(16px, 3vw, 28px);
 }
 .form h2 {
@@ -14,8 +14,8 @@
 }
 .form h2 svg {
   color: var(--link);
-  background: #f2eeff;
-  border-radius: 12px;
+  background: var(--sand);
+  border-radius: 4px;
   padding: 8px;
   width: 38px;
   height: 38px;
@@ -51,10 +51,10 @@
   width: 100%;
   font-size: 16px;
   font-weight: 400;
-  border: 1px solid #dcd7ea;
-  background: #f9f8ff;
+  border: 1px solid var(--edge);
+  background: var(--sand);
   color: var(--ink);
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 12px;
 }
 .field input:focus {

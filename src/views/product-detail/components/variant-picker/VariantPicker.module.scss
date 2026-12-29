@@ -15,8 +15,8 @@
 .choice {
   min-width: 66px;
   padding: 8px 16px;
-  border-radius: 9px;
-  background: #f1edff;
+  border-radius: 4px;
+  background: var(--sand);
   color: var(--ink);
   font-size: 14px;
   font-weight: 550;
@@ -27,7 +27,7 @@
   color: white;
 }
 .choice:hover {
-  box-shadow: 0 0 0 2px #9b83ff;
+  box-shadow: 0 0 0 2px #876447;
 }
 .swatch {
   width: 44px;

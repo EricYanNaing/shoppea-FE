@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 import { PageBoundary } from '../PageBoundary'
 import { useTranslation } from 'react-i18next'
 import { Slider } from '@/components/slider'
@@ -19,9 +21,15 @@ export function ShopSlider({ keyword, category, selected, onCategory, onShop, on
   const data = shops.data?.pages.flatMap((p) => p.data) ?? []
   return (
     <section id="shops" className={s.section}>
-      <h2>
-        {t('exploreShops')} <span>{shops.data?.pages[0].meta.total}</span>
-      </h2>
+      <div className="collection-heading">
+        <h2>
+          {t('exploreShops')} <span>{shops.data?.pages[0].meta.total}</span>
+        </h2>
+        <Link to="/shops">
+          {t('seeEverything')}
+          <ArrowUpRight size={16} />
+        </Link>
+      </div>
       <ShopCategories value={category} onSelect={onCategory} />
       {shops.isPending ? (
         <div className={s.loading}>

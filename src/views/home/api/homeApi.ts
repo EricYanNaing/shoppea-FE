@@ -32,7 +32,10 @@ export async function getCategoryList(kind: CategoryKind): Promise<CatalogRespon
   return (await client.get<CatalogResponse<Category[]>>('/' + kind + '/categories')).data
 }
 export async function getCategories(kind: CategoryKind) {
-  return (await getCategoryList(kind)).data
+  const categories = (await getCategoryList(kind)).data
+  const covers =
+    mock && kind === 'products' ? (await import('./mockCatalog')).categoryCovers : undefined
+  return categories.map((category) => ({ ...category, cover: covers?.get(category.slug) }))
 }
 export async function getShop(storeSlug: string): Promise<CatalogResponse<Shop>> {
   if (mock) return (await catalog()).getShop(storeSlug)

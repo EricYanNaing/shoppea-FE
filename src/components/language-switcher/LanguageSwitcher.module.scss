@@ -5,7 +5,7 @@
 .trigger {
   color: var(--text);
   padding: 0 12px;
-  border-radius: 24px;
+  border-radius: 4px;
   font-weight: 550;
   gap: 7px;
   svg:last-child {
@@ -13,7 +13,7 @@
   }
   &[aria-expanded='true'] {
     color: var(--link);
-    background: #f1edff;
+    background: var(--sand);
   }
   &[aria-expanded='true'] svg:last-child {
     rotate: 180deg;
@@ -26,12 +26,12 @@
   z-index: 5;
   width: min(232px, calc(100vw - 24px));
   padding: 8px;
-  border-radius: 18px;
+  border-radius: 4px;
   background: white;
   border: 1px solid var(--edge);
   box-shadow:
-    0 14px 40px #2318501a,
-    0 3px 9px #2318500d;
+    0 14px 40px #3024161a,
+    0 3px 9px #3024160d;
   transform-origin: top right;
 }
 .heading {
@@ -47,7 +47,7 @@
   min-height: 52px;
   padding: 6px 10px;
   cursor: pointer;
-  border-radius: 11px;
+  border-radius: 4px;
   font-weight: 500;
   transition:
     color var(--duration),
@@ -62,7 +62,7 @@
   }
   &[data-active='true'],
   &:active {
-    background: #f3efff;
+    background: var(--sand);
   }
 }
 .flag {
@@ -73,7 +73,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .trigger:hover {
-    background: #f1edff;
+    background: var(--sand);
     color: var(--link);
   }
 }

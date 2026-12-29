@@ -2,7 +2,7 @@
   background: white;
   align-self: start;
   min-width: 0;
-  border-radius: 17px;
+  border-radius: 4px;
   padding: clamp(20px, 2.4vw, 38px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -45,10 +45,10 @@
   overflow-wrap: anywhere;
 }
 .price {
-  background: #f5f2ff;
+  background: var(--sand);
   padding: 20px;
   gap: 12px;
-  border-radius: 14px;
+  border-radius: 4px;
   flex-wrap: wrap;
   overflow-wrap: anywhere;
 }
@@ -58,13 +58,13 @@
   line-height: 1.2;
 }
 .price del {
-  color: #726b81;
+  color: var(--text);
 }
 .price span {
   font-size: 13px;
   font-weight: 600;
   padding: 4px 8px;
-  border-radius: 14px;
+  border-radius: 4px;
   color: #8e3d09;
   background: #ffe4c5;
 }
@@ -98,8 +98,8 @@
   display: none;
 }
 .stepper {
-  border-radius: 10px;
-  background: #f3efff;
+  border-radius: 4px;
+  background: var(--sand);
   gap: 2px;
   padding: 3px;
 }
@@ -111,12 +111,12 @@
 .stepper button,
 .share {
   width: 44px;
-  border-radius: 9px;
+  border-radius: 4px;
   color: var(--ink);
 }
 .stepper button:enabled:hover,
 .share:hover {
-  background: #e4dcff;
+  background: var(--sand);
 }
 .stepper button:disabled,
 .add:disabled {
@@ -133,18 +133,18 @@
   white-space: nowrap;
   background: var(--primary);
   color: white;
-  border-radius: 10px;
+  border-radius: 4px;
   font-size: 14px;
   font-weight: 600;
   padding: 10px 16px;
-  box-shadow: 0 4px 10px #532cd81f;
+  box-shadow: 0 4px 10px #3024161f;
 }
 .add:enabled:hover {
   background: var(--link);
 }
 .share {
   min-height: 50px;
-  background: #f3efff;
+  background: var(--sand);
 }
 @media (max-width: 1100px) {
   .quantity {
@@ -179,12 +179,12 @@
     line-height: 1.65;
   }
   .price {
-    background: #f0ebff;
+    background: var(--sand);
     padding: 18px 14px;
   }
   .stepper {
     border-radius: 40px;
-    background: #ebe6ff;
+    background: var(--sand);
   }
   .stepper button {
     background: white;
@@ -198,7 +198,7 @@
     right: 0;
     padding: 12px clamp(12px, 4vw, 32px) calc(12px + env(safe-area-inset-bottom));
     background: white;
-    box-shadow: 0 -5px 25px #241b500d;
+    box-shadow: 0 -5px 25px #3024160d;
     border-top: 1px solid var(--edge);
     gap: 8px;
   }
@@ -224,7 +224,7 @@
     order: 2;
     min-width: 0;
     padding: 10px 8px;
-    border-radius: 28px;
+    border-radius: 4px;
     gap: 5px;
   }
   .add span {
