@@ -1,10 +1,5 @@
 .banner {
   margin: 50px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
   background:
     linear-gradient(90deg, #1e140cc9, #10090559),
     url('/images/campaign/merchant.webp') center/cover;
@@ -13,8 +8,7 @@
   border-radius: 4px;
   padding: clamp(20px, 3vw, 44px);
 }
-.banner span,
-.banner a {
+.banner span {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -32,13 +26,4 @@
 .banner p {
   margin: 0;
   max-width: 55ch;
-}
-.banner a {
-  padding: 14px 24px;
-  background: white;
-  border-radius: 4px;
-  font-size: 15px;
-}
-.banner a:hover {
-  translate: 0 -2px;
 }

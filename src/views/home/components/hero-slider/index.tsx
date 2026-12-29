@@ -2,19 +2,16 @@ import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { merchantUrl } from '@/views/directory/constants/directory'
-import { useMerchantAction } from '@/views/directory/queries/useMerchantAction'
 import s from './HeroSlider.module.scss'
 
 const slides = [
   ['title', 'accent', 'browse', '/products', 'market'],
   ['findShops', 'shopAccent', 'browseShops', '/shops', 'store'],
-  ['openShop', 'merchantAccent', 'becomeMerchant', merchantUrl, 'merchant'],
+  ['openShop', 'merchantAccent', 'becomeMerchant', null, 'merchant'],
 ] as const
 
 export function HeroSlider() {
   const { t } = useTranslation()
-  const merchantAction = useMerchantAction()
   const [index, select] = useState(0)
   const [focused, focus] = useState(false)
   const start = useRef<number | null>(null)
@@ -38,18 +35,16 @@ export function HeroSlider() {
   }, [index, focused])
   return (
     <section className={s.hero} aria-label={t('highlights')}>
-      <Link
-        to={url}
+      <div
         className={s.slide}
-        draggable={false}
-        aria-label={t(action)}
-        onFocus={(e) => focus(e.currentTarget.matches(':focus-visible'))}
+        data-linked={!!url}
+        onFocus={(e) => focus(e.target.matches(':focus-visible'))}
         onBlur={() => focus(false)}
         onPointerDown={(e) => {
           if (e.isPrimary) {
             start.current = e.clientX
             swiped.current = false
-            e.currentTarget.setPointerCapture?.(e.pointerId)
+            if (e.target instanceof Element) e.target.setPointerCapture?.(e.pointerId)
           }
         }}
         onPointerCancel={() => {
@@ -64,15 +59,8 @@ export function HeroSlider() {
             select((index + (dx < 0 ? 1 : -1) + slides.length) % slides.length)
           }
         }}
-        onClick={(e) => {
-          if (swiped.current && e.detail) {
-            e.preventDefault()
-            return
-          }
-          if (url === merchantUrl) merchantAction(e)
-        }}
       >
-        {slides.map(([title, accent, cta, , image], i) => (
+        {slides.map(([title, accent, cta, destination, image], i) => (
           <div className={s.panel} key={image} data-slide={image} aria-hidden={i !== index}>
             <div className={s.copy}>
               <b>{t(image + 'Edit')}</b>
@@ -81,9 +69,9 @@ export function HeroSlider() {
                 <br />
                 <em>{t(accent)}</em>
               </h1>
-              <span className={s.action}>
+              <span className={destination ? s.action : s.invitation}>
                 {t(cta)}
-                <ArrowRight size={18} />
+                {destination && <ArrowRight size={18} />}
               </span>
             </div>
             <img
@@ -93,7 +81,9 @@ export function HeroSlider() {
             />
           </div>
         ))}
-      </Link>
+        {url && <Link className={s.target} to={url} draggable={false} aria-label={t(action)}
+        onClick={(e)=>{if(swiped.current && e.detail) e.preventDefault()}}/>}
+      </div>
       <div className={s.controls}>
         <span aria-hidden="true">0{index + 1}</span>
         {slides.map((slide, i) => (

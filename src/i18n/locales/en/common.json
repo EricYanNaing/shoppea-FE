@@ -7,9 +7,7 @@
   "register": "Create account",
   "guest": "Continue as guest",
   "back": "Back to home",
-  "shopper": "Shopper",
   "merchant": "Merchant",
-  "role": "Account type",
   "welcome": "Welcome back",
   "join": "Join Shoppea",
   "new": "New to Shoppea?",
@@ -21,7 +19,6 @@
   "show": "Show password",
   "hide": "Hide password",
   "demo": "Demo mode · Use test details only",
-  "unavailable": "Merchant registration is unavailable on the live server.",
   "created": "Account created. Log in to continue.",
   "signedIn": "You’re logged in.",
   "signedOut": "You’re logged out.",
@@ -103,8 +100,6 @@
   "becomeMerchant": "Become a merchant",
   "highlights": "Explore Shoppea",
   "slide": "Slide {{number}}",
-  "alreadyMerchant": "You already have a merchant account.",
-  "merchantSignOut": "Sign out to register a separate merchant account.",
   "searchShops": "Search shops by name",
   "searchProducts": "Search products by name",
   "shopDirectory": "Shop directory",
@@ -192,5 +187,6 @@
   "marketEdit": "The everyday edit",
   "storeEdit": "Independent stores",
   "merchantEdit": "For makers",
-  "seeEverything": "View all"
+  "seeEverything": "View all",
+  "customerOnly": "Please sign in with a shopper account."
 }

@@ -12,6 +12,10 @@
   color: inherit;
   touch-action: pan-y pinch-zoom;
   user-select: none;
+}
+.target {
+  position:absolute;
+  inset:0;
   &:active {
     scale: none;
   }
@@ -71,6 +75,13 @@
 .copy em:not(:lang(en)) {
   font-style: normal;
 }
+.invitation {
+  display:inline-flex;
+  align-items:center;
+  min-height:48px;
+  font-size:16px;
+  font-weight:500;
+}
 .action {
   display: inline-flex;
   align-items: center;
@@ -88,11 +99,11 @@
   }
 }
 @media (hover: hover) {
-  .slide:hover .action {
+  .slide[data-linked='true']:hover .action {
     background: var(--ink);
     color: white;
   }
-  .slide:hover svg {
+  .slide[data-linked='true']:hover svg {
     transform: translateX(4px);
   }
 }

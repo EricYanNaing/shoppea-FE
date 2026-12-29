@@ -7,10 +7,10 @@ const seed: User =
   JSON.parse(sessionStorage.getItem('shoppea.demo.seed') || 'null') ?? login.data.user
 accounts.set(seed.email, { user: seed, password: 'shoppea' })
 const session = 'shoppea.demo.user'
-export function registerDemo({ name, email, password, role }: Registration) {
+export function registerDemo({ name, email, password }: Registration) {
   const key = email.toLowerCase()
   if (accounts.has(key)) throw new Error('badRegister')
-  const user = { id: 'demo-' + crypto.randomUUID(), name, email, role }
+  const user: User = { id: 'demo-' + crypto.randomUUID(), name, email, role: 'CUSTOMER' }
   accounts.set(key, { user, password })
   return { ...registration, data: user }
 }
