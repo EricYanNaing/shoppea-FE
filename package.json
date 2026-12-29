@@ -1,0 +1,50 @@
+{
+  "name": "shoppea-fe",
+  "version": "1.0.0",
+  "description": "Mobile-first Shoppea marketplace frontend",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "format": "prettier --write src"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/noto-sans-myanmar": "^6.0.0",
+    "@fontsource-variable/noto-sans-thai": "^6.0.0",
+    "@hookform/resolvers": "^7.0.38",
+    "@tanstack/react-query": "^5.109.0",
+    "axios": "^1.23.0",
+    "i18next": "^27.2.17",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
+    "react-i18next": "^18.0.5",
+    "react-router-dom": "^7.18.8",
+    "sonner": "^2.0.8",
+    "swiper": "^14.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "sass": "^1.109.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

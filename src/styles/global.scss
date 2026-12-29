@@ -1,0 +1,273 @@
+:root {
+  --primary: #6c4cf1;
+  --ink: #191927;
+  --text: #484555;
+  --edge: #eaeaf0;
+  --link: #532cd8;
+  font:
+    16px/1.5 'Inter Variable',
+    'Noto Sans Myanmar Variable',
+    'Noto Sans Thai Variable',
+    sans-serif;
+  color: var(--ink);
+  background: #fcf8ff;
+}
+:lang(my) {
+  line-height: 1.9;
+  letter-spacing: normal !important;
+}
+:lang(th) {
+  line-height: 1.6;
+  letter-spacing: normal !important;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at top right, #efeaff, transparent 60%);
+}
+a,
+button,
+select {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: 0;
+  background: none;
+}
+button,
+a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid #8e76ff;
+  outline-offset: 3px;
+}
+svg {
+  flex-shrink: 0;
+  stroke-width: 1.75;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--edge);
+}
+nav,
+main {
+  max-width: 1360px;
+  margin: auto;
+  padding: 0 clamp(12px, 4vw, 32px);
+}
+nav,
+.brand,
+.language {
+  display: flex;
+  align-items: center;
+}
+nav {
+  min-height: 72px;
+  gap: clamp(8px, 2vw, 24px);
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  color: var(--ink);
+  margin-right: auto;
+}
+.language {
+  position: relative;
+  color: var(--text);
+  font-size: 14px;
+}
+.language svg {
+  position: absolute;
+  pointer-events: none;
+}
+.language svg:last-child {
+  right: 0;
+}
+select {
+  appearance: none;
+  padding: 0 18px 0 24px;
+  min-height: 44px;
+  color: inherit;
+}
+.login,
+.account {
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 12px;
+  background: #f1edff;
+  border-radius: 24px;
+}
+.account span {
+  max-width: 18ch;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.primary,
+.secondary {
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 600;
+  min-height: 48px;
+}
+.primary {
+  color: white;
+  background: var(--primary);
+}
+.primary:hover {
+  background: #5838d9;
+}
+.secondary {
+  background: white;
+  border: 1px solid var(--edge);
+}
+.secondary:hover,
+.login:hover,
+.account:hover {
+  background: #e5deff;
+}
+.auth {
+  background: white;
+  max-width: 460px;
+  margin: clamp(16px, 4vw, 64px) auto;
+  padding: clamp(16px, 4vw, 36px);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  box-shadow: 0 12px 40px #3123580c;
+}
+.auth p,
+small {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text);
+  margin: 12px 0 0;
+}
+small {
+  display: block;
+  font-size: 12px;
+}
+.back {
+  font-size: 14px;
+}
+form,
+.field {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.field {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.control {
+  position: relative;
+}
+.control input {
+  border-radius: 8px;
+  border: 1px solid #c9c4d8;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 44px 8px 12px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.control button {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  color: var(--text);
+}
+[role='alert'] {
+  color: #ba1a1a;
+  font-size: 14px;
+}
+fieldset {
+  border: 0;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+fieldset label {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #c9c4d8;
+  border-radius: 10px;
+  min-height: 50px;
+  cursor: pointer;
+}
+fieldset input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+fieldset label:has(:checked) {
+  background: #f1edff;
+  border-color: var(--primary);
+  color: var(--link);
+}
+fieldset label:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  nav {
+    min-height: 64px;
+    gap: 6px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .brand img {
+    width: 28px;
+  }
+  .account span {
+    max-width: 7ch;
+  }
+  .login,
+  .account {
+    padding: 0 8px;
+  }
+  .language svg:first-child {
+    display: none;
+  }
+  select {
+    padding-left: 0;
+  }
+  .auth {
+    margin-top: 12px;
+  }
+}

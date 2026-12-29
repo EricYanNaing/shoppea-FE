@@ -1,0 +1,7 @@
+{
+  "success": true,
+  "message": "Login successfully",
+  "data": {
+    "user": { "id": "demo", "name": "Alex", "email": "alex@example.com", "role": "CUSTOMER" }
+  }
+}

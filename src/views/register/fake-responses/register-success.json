@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "message": "Register successfully",
+  "data": { "id": "sample", "name": "Ari", "email": "ari@example.com", "role": "MERCHANT" }
+}
