@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Pause, Play } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { merchantUrl } from '@/views/directory/constants/directory'
 import { useMerchantAction } from '@/views/directory/queries/useMerchantAction'
@@ -16,20 +16,28 @@ export function HeroSlider() {
   const { t } = useTranslation()
   const merchantAction = useMerchantAction()
   const [index, select] = useState(0)
-  const [paused, pause] = useState(
-    () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
-  )
   const [focused, focus] = useState(false)
   const start = useRef<number | null>(null)
   const swiped = useRef(false)
-  const [title, accent, action, url, image] = slides[index]
+  const [, , action, url] = slides[index]
   useEffect(() => {
-    if (paused || focused) return
-    const timer = window.setTimeout(() => select((index + 1) % slides.length), 5000)
-    return () => window.clearTimeout(timer)
-  }, [index, paused, focused])
+    if (focused) return
+    const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    let timer: number | undefined
+    function schedule() {
+      window.clearTimeout(timer)
+      if (!motion?.matches)
+        timer = window.setTimeout(() => select((index + 1) % slides.length), 5000)
+    }
+    schedule()
+    motion?.addEventListener('change', schedule)
+    return () => {
+      window.clearTimeout(timer)
+      motion?.removeEventListener('change', schedule)
+    }
+  }, [index, focused])
   return (
-    <section className={s.hero} data-slide={image} aria-label={t('highlights')}>
+    <section className={s.hero} aria-label={t('highlights')}>
       <Link
         to={url}
         className={s.slide}
@@ -64,18 +72,22 @@ export function HeroSlider() {
           if (url === merchantUrl) merchantAction(e)
         }}
       >
-        <div key={title}>
-          <h1>
-            {t(title)}
-            <br />
-            <em>{t(accent)}</em>
-          </h1>
-          <span className="primary">
-            {t(action)}
-            <ArrowRight size={18} />
-          </span>
-        </div>
-        <img key={image} src={'/' + image + '.svg'} alt="" />
+        {slides.map(([title, accent, cta, , image], i) => (
+          <div className={s.panel} key={image} data-slide={image} aria-hidden={i !== index}>
+            <div>
+              <h1>
+                {t(title)}
+                <br />
+                <em>{t(accent)}</em>
+              </h1>
+              <span className="primary">
+                {t(cta)}
+                <ArrowRight size={18} />
+              </span>
+            </div>
+            <img src={'/' + image + '.svg'} alt="" />
+          </div>
+        ))}
       </Link>
       <div className={s.controls}>
         {slides.map((slide, i) => (
@@ -88,12 +100,6 @@ export function HeroSlider() {
             <span />
           </button>
         ))}
-        <button
-          aria-label={t(paused ? 'playSlides' : 'pauseSlides')}
-          onClick={() => pause(!paused)}
-        >
-          {paused ? <Play size={15} /> : <Pause size={15} />}
-        </button>
       </div>
     </section>
   )

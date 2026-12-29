@@ -1,3 +1,5 @@
+import { useRef, useState, useLayoutEffect } from 'react'
+import { ConfirmDialog } from '@/components/confirm-dialog'
 import { CheckoutSteps } from '../../components/checkout-steps'
 import { Recommendations } from '../../components/recommendations'
 import { Link, useNavigate } from 'react-router-dom'
@@ -6,7 +8,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { MobileMenu } from '@/views/home/components/mobile-menu'
 import { useCart } from '../../queries/useCart'
-import { addLine, groupByShop } from '../../utils/cart-helper'
+import { addLine, groupByShop, units } from '../../utils/cart-helper'
 import { CartGroup } from '../../components/cart-group'
 import { OrderSummary } from '../../components/order-summary'
 import type { CartLine } from '../../types'
@@ -39,14 +41,21 @@ export function CartPage() {
       toast.error(t('stockLimit'))
     }
   }
-  function remove(items: CartLine[]) {
-    if (window.confirm(t('confirmRemove', { count: items.length }))) {
-      save((current) =>
-        current.filter((line) => !items.some((i) => i.variant.id === line.variant.id)),
-      )
-      toast.success(t('removed'))
-    }
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [removal, setRemoval] = useState<{ items: CartLine[]; all: boolean } | null>(null)
+  useLayoutEffect(() => {
+    if (removal) dialog.current?.showModal()
+  }, [removal])
+  function remove(items: CartLine[], all = false) {
+    if (items.length) setRemoval({ items, all })
   }
+  function confirmRemoval() {
+    if (!removal) return
+    const ids = new Set(removal.items.map((item) => item.variant.id))
+    if (save((current) => current.filter((line) => !ids.has(line.variant.id))))
+      toast.success(t('removed'))
+  }
+  const first = removal?.items[0]
   return (
     <div className={s.page}>
       <div className={s.heading}>
@@ -58,7 +67,11 @@ export function CartPage() {
         </h1>
         <CheckoutSteps />
         {count > 0 && (
-          <button aria-label={t('clearCart')} onClick={() => remove(lines)}>
+          <button
+            aria-label={t('clearCart')}
+            aria-haspopup="dialog"
+            onClick={() => remove(lines, true)}
+          >
             <Trash2 size={20} />
           </button>
         )}
@@ -83,7 +96,11 @@ export function CartPage() {
                 />
                 {t('selectAll')}
               </label>
-              <button disabled={!selected.length} onClick={() => remove(selected)}>
+              <button
+                aria-haspopup="dialog"
+                disabled={!selected.length}
+                onClick={() => remove(selected)}
+              >
                 <Trash2 size={16} />
                 {t('clearSelected')}
               </button>
@@ -107,6 +124,28 @@ export function CartPage() {
           />
         </div>
       )}
+      <ConfirmDialog
+        ref={dialog}
+        icon={Trash2}
+        danger
+        title={t(removal?.all ? 'emptyCartTitle' : 'removeTitle')}
+        description={
+          removal && first
+            ? removal.items.length === 1
+              ? t('confirmRemoveItem', {
+                  name: first.product.name,
+                  variant: first.variant.label,
+                  count: first.quantity,
+                })
+              : t(removal.all ? 'confirmEmptyCart' : 'confirmRemove', {
+                  count: units(removal.items),
+                })
+            : ''
+        }
+        confirmLabel={t(removal?.all ? 'clearCart' : 'removeItem')}
+        onConfirm={confirmRemoval}
+        onClose={() => setRemoval(null)}
+      />
       <MobileMenu />
     </div>
   )

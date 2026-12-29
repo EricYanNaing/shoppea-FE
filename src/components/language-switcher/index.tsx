@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { languages } from '@/i18n'
 import s from './LanguageSwitcher.module.scss'
 
-const options = Object.entries(languages)
+const flags = { en: 'gb', my: 'mm', th: 'th' } satisfies Record<keyof typeof languages, string>
+const options = Object.entries(languages) as [keyof typeof languages, string][]
 
 export function LanguageSwitcher() {
   const { t, i18n } = useTranslation()
@@ -106,9 +107,13 @@ export function LanguageSwitcher() {
             }}
             onClick={() => choose(index)}
           >
-            <span className={s.badge} aria-hidden="true">
-              {code.toUpperCase()}
-            </span>
+            <img
+              className={s.flag}
+              src={`/images/flags/${flags[code]}.svg`}
+              alt=""
+              width="32"
+              height="21"
+            />
             <span lang={code}>{name}</span>
             {index === selected && <Check size={18} aria-hidden="true" />}
           </div>

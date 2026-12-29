@@ -96,6 +96,7 @@ export function CartGroup({
               <strong>{money(priceOf(variant) * quantity)}</strong>
               <button
                 className={s.remove}
+                aria-haspopup="dialog"
                 aria-label={t('removeItem') + ' · ' + product.name}
                 onClick={() => remove([line])}
               >

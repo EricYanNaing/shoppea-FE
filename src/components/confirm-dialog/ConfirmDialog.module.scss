@@ -1,0 +1,66 @@
+.dialog {
+  width: min(400px, calc(100% - 32px));
+  border: 0;
+  border-radius: 20px;
+  padding: 0;
+  color: var(--ink);
+  box-shadow: 0 24px 80px #20134035;
+}
+.dialog::backdrop {
+  background: #17132e73;
+  backdrop-filter: blur(3px);
+}
+.dialog[open] {
+  animation: enter 180ms var(--ease);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+.panel {
+  padding: clamp(18px, 5vw, 28px);
+  text-align: center;
+  background: white;
+}
+.icon {
+  width: 52px;
+  height: 52px;
+  padding: 13px;
+  border-radius: 50%;
+  color: var(--link);
+  background: #f1edff;
+}
+.panel h2 {
+  margin: 12px 0 6px;
+  letter-spacing: -0.03em;
+  font-size: 23px;
+}
+.panel p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: var(--text);
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.actions button {
+  padding-inline: 8px;
+}
+.panel p {
+  overflow-wrap: anywhere;
+}
+.danger .icon {
+  background: #ffeded;
+  color: #b8233d;
+}
+.danger .actions button:last-child {
+  background: #bb2441;
+}
+.danger .actions button:last-child:hover {
+  background: #a21d36;
+  box-shadow: 0 6px 16px #bb244125;
+}

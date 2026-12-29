@@ -1,6 +1,8 @@
 {
   "language": "Language",
   "login": "Log in",
+  "logoutTitle": "Log out of Shoppea?",
+  "logoutDescription": "You’ll need to log in again to access your profile and cart.",
   "logout": "Log out",
   "register": "Create account",
   "guest": "Continue as guest",
@@ -98,8 +100,6 @@
   "becomeMerchant": "Become a merchant",
   "highlights": "Explore Shoppea",
   "slide": "Slide {{number}}",
-  "playSlides": "Play slides",
-  "pauseSlides": "Pause slides",
   "alreadyMerchant": "You already have a merchant account.",
   "merchantSignOut": "Sign out to register a separate merchant account.",
   "searchShops": "Search shops by name",
@@ -154,7 +154,7 @@
   "atCheckout": "At checkout",
   "grandTotal": "Grand total",
   "orderDemo": "Demo only. No payment or delivery will be made.",
-  "confirmRemove": "Remove the selected items from your cart ({{count}})?",
+  "confirmRemove": "This will remove {{count}} selected items from your cart.",
   "removed": "Removed from cart.",
   "shoppingCart": "Shopping cart",
   "clearCart": "Empty cart",
@@ -177,5 +177,9 @@
   "cartChanged": "Stock or price changed. Remove the affected item and add it again.",
   "checkoutUnavailable": "Live ordering is unavailable.",
   "placeOrder": "Place demo order",
-  "completeProfile": "Add delivery details"
+  "completeProfile": "Add delivery details",
+  "removeTitle": "Remove from cart?",
+  "emptyCartTitle": "Empty your cart?",
+  "confirmRemoveItem": "Remove {{name}} ({{variant}}) × {{count}} from your cart?",
+  "confirmEmptyCart": "This will remove all {{count}} items from your cart."
 }

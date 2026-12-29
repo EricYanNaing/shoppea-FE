@@ -1,3 +1,4 @@
+import { useCardEntrance } from '@/hooks/useCardEntrance'
 import { formatPrice, initialVariant, priceOf } from '@/views/product-detail/utils/product-helper'
 import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -21,6 +22,7 @@ export function ShopCard({
   const { ref, near } = useNearView<HTMLButtonElement>(
     variant === 'home' || variant === 'spotlight',
   )
+  useCardEntrance(ref)
   const previews = useProducts({ storeId: shop.id, limit: 3 }, near)
   const items = previews.data?.data ?? []
   return (

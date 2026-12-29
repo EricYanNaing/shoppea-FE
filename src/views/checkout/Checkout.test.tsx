@@ -1,5 +1,5 @@
 import { afterEach, test, expect, vi } from 'vitest'
-import { cleanup, render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { cleanup, render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import '@/i18n'
 import { App } from '@/App'
 import { AppProviders } from '@/providers/AppProviders'
@@ -84,8 +84,28 @@ test('cart merges repeated additions, switches variants and enforces stock limit
       }) as HTMLButtonElement
     ).disabled,
   ).toBe(true)
-  vi.spyOn(window, 'confirm').mockReturnValue(true)
+  // jsdom lacks native dialog methods.
+  const dialogs = document.querySelectorAll('dialog')
+  for (const dialog of dialogs) {
+    dialog.showModal = () => {
+      dialog.open = true
+    }
+    dialog.close = () => {
+      dialog.open = false
+      dialog.dispatchEvent(new Event('close'))
+    }
+  }
+  for (const label of ['Remove · Studio Headphones', 'Empty cart']) {
+    await click(label)
+    const modal = screen.getByRole('dialog', {
+      name: label === 'Empty cart' ? 'Empty your cart?' : 'Remove from cart?',
+    })
+    expect(modal.textContent).toContain('Studio Headphones (Silver) × 4')
+    fireEvent.click(within(modal).getByRole('button', { name: 'Cancel' }))
+    expect(readCart('demo')[0].quantity).toBe(4)
+  }
   await click('Clear selected')
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }))
   await screen.findByText('Your cart is empty')
 })
 test('profile checks phone and current password, then signs out when the email changes', async () => {

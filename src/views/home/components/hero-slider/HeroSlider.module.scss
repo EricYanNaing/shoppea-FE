@@ -1,23 +1,35 @@
 .hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(125deg, #f0edff, #eae4ff 65%, #ffe8d8);
   border-radius: 24px;
-}
-.hero[data-slide='store'] {
-  background: linear-gradient(115deg, #e4f9f2, #e7f7ff 60%, #ece4ff);
-}
-.hero[data-slide='merchant'] {
-  background: linear-gradient(115deg, #ffe9d7, #fff1e6 54%, #eee1ff);
 }
 .slide {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
   color: var(--ink);
-  padding: clamp(24px, 2.4vw, 36px) clamp(18px, 4vw, 54px);
   touch-action: pan-y pinch-zoom;
   user-select: none;
+}
+.panel {
+  grid-area: 1 / 1;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  padding: clamp(24px, 2.4vw, 36px) clamp(18px, 4vw, 54px);
   min-height: clamp(215px, 21vw, 286px);
+  transition: opacity 380ms ease-in-out;
+  background: linear-gradient(125deg, #f0edff, #eae4ff 65%, #ffe8d8);
+}
+.panel[aria-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+.panel[data-slide='store'] {
+  background: linear-gradient(115deg, #e4f9f2, #e7f7ff 60%, #ece4ff);
+}
+.panel[data-slide='merchant'] {
+  background: linear-gradient(115deg, #ffe9d7, #fff1e6 54%, #eee1ff);
 }
 .slide:focus-visible {
   outline-offset: -4px;
@@ -47,16 +59,6 @@
   max-height: 214px;
   pointer-events: none;
 }
-.slide div,
-.slide img {
-  animation: enter 0.48s var(--ease) both;
-}
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateX(18px);
-  }
-}
 .controls {
   position: absolute;
   bottom: 0;
@@ -71,13 +73,16 @@
 .controls span {
   background: #b3a3dc;
   border-radius: 10px;
-  width: 8px;
+  width: 24px;
   height: 8px;
-  transition: width 0.2s;
+  transform: scaleX(0.3333);
+  transition:
+    transform 240ms ease,
+    background-color 240ms ease;
 }
 .controls [aria-pressed='true'] span {
   background: var(--link);
-  width: 24px;
+  transform: scaleX(1);
 }
 .slide h1:lang(my),
 .slide h1:lang(th) {
@@ -88,7 +93,7 @@
   .hero {
     border-radius: 16px;
   }
-  .slide {
+  .panel {
     padding: 20px 16px 40px;
     min-height: 206px;
   }

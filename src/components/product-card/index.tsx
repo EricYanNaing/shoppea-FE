@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { useCardEntrance } from '@/hooks/useCardEntrance'
 import { useAddToCart } from '@/views/cart/queries/useCart'
 import { Plus, ShoppingCart } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -23,13 +25,15 @@ export function ProductCard({
   disabled: boolean
 }) {
   const { t, i18n } = useTranslation()
+  const ref = useRef<HTMLElement>(null)
+  useCardEntrance(ref)
   const add = useAddToCart()
   const cheapest = initialVariant(product)
   const sale = cheapest?.isOnSale ? cheapest.salePriceMinor : null
   const price = cheapest ? priceOf(cheapest) : product.priceMinor
   const money = formatPrice(i18n.language, product.currency)
   return (
-    <article data-storefront={storefront} className={s.card}>
+    <article ref={ref} data-storefront={storefront} className={s.card}>
       <div className={s.photo}>
         <img
           src={product.mainImageUrl || '/market.svg'}

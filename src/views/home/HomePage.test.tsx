@@ -46,6 +46,7 @@ function mockBoundaries() {
             this.callback([{ isIntersecting: true }]),
           )
       }
+      unobserve() {}
       disconnect() {}
     },
   )

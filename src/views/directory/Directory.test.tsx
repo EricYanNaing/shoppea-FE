@@ -20,7 +20,7 @@ function openHome() {
   )
   return within(screen.getByRole('region', { name: 'Explore Shoppea' }))
 }
-test('the landing banner loops every five seconds and pauses on request', () => {
+test('the landing banner loops every five seconds with only three slide selectors', () => {
   vi.useFakeTimers()
   render(
     <AppProviders>
@@ -40,12 +40,9 @@ test('the landing banner loops every five seconds and pauses on request', () => 
   expect(href()).toBe('/register?role=merchant')
   tick(5000)
   expect(href()).toBe('/products')
-  fireEvent.click(screen.getByRole('button', { name: 'Pause slides' }))
-  tick(15000)
-  expect(href()).toBe('/products')
-  fireEvent.click(screen.getByRole('button', { name: 'Play slides' }))
-  tick(5000)
-  expect(href()).toBe('/shops')
+  expect(screen.getAllByRole('button')).toHaveLength(3)
+  fireEvent.click(screen.getByRole('button', { name: 'Slide 3' }))
+  expect(href()).toBe('/register?role=merchant')
 })
 test('the first slide opens the product directory with combined filters and detail links', async () => {
   const hero = openHome()

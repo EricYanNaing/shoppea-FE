@@ -221,7 +221,7 @@ Overlap a square shop logo and profile with the cover. Use a white profile panel
 
 ## Landing carousel and directories
 
-Rotate the product, shop and merchant slides every 5 seconds. Provide swipe gestures, manual selection and pause controls. Start paused for reduced motion. Keep category and listing rails under manual control.
+Crossfade the product, shop and merchant slides every 5 seconds. Use swipe gestures and three slide indicators. Disable autoplay for reduced motion. Fade and lift product and shop cards once within 64px of the viewport, with a 40ms stagger capped at 160ms. Keep category and listing rails under manual control.
 
 Use a searchable directory with horizontal category filters for each catalog. Show three featured shop cards across on desktop and a touch-scrollable row on phones. Use a three-column shop grid with compact single-column cards on phones. Keep shop previews and new arrivals tied to the public catalog. Show a merchant invitation below the shop list.
 

@@ -1,5 +1,5 @@
 import { test, expect, afterEach } from 'vitest'
-import { cleanup, render, screen, fireEvent } from '@testing-library/react'
+import { cleanup, render, screen, fireEvent, within } from '@testing-library/react'
 import { languages } from './i18n'
 import { App } from './App'
 import { AppProviders } from './providers/AppProviders'
@@ -34,7 +34,22 @@ test.each(['CUSTOMER', 'MERCHANT'])('register, sign in and sign out as %s', asyn
   fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
   await screen.findByText('Test User')
   expect((await currentUser())?.role).toBe(role)
-  fireEvent.click(screen.getByRole('button', { name: 'Log out' }))
+  const trigger = screen.getByRole('button', { name: 'Log out' })
+  // jsdom does not implement the native dialog methods.
+  const dialog = document.querySelector('dialog')!
+  dialog.showModal = () => {
+    dialog.open = true
+  }
+  dialog.close = () => {
+    dialog.open = false
+  }
+  fireEvent.click(trigger)
+  const modal = screen.getByRole('dialog', { name: 'Log out of Shoppea?' })
+  fireEvent.click(within(modal).getByRole('button', { name: 'Cancel' }))
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect((await currentUser())?.role).toBe(role)
+  fireEvent.click(trigger)
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Log out' }))
   await screen.findByRole('link', { name: 'Profile' })
   expect(await currentUser()).toBeNull()
 })

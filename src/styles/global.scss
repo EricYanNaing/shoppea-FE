@@ -304,6 +304,15 @@ fieldset label:active {
   html {
     scroll-behavior: smooth;
   }
+  [data-entrance='waiting']:not(:focus-within) {
+    opacity: 0;
+  }
+  [data-entrance='visible'] {
+    animation: card-in 350ms cubic-bezier(0.22, 0.68, 0.25, 1) var(--entrance-delay, 0ms) backwards;
+  }
+  [data-entrance='visible']:focus-within {
+    animation-delay: -350ms;
+  }
   main {
     animation: appear 240ms var(--ease);
   }
@@ -324,10 +333,15 @@ fieldset label:active {
     animation: appear 160ms var(--ease);
   }
 }
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
 @keyframes appear {
   from {
     opacity: 0;
-    translate: 0 6px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
