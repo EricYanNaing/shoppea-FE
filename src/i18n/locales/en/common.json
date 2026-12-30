@@ -256,5 +256,21 @@
   "refreshOrders": "Refresh orders",
   "noOrders": "No orders yet",
   "qrHelp": "Send each shop its own QR code or order number to confirm your order and arrange payment.",
-  "tracking": "Order tracking"
+  "tracking": "Order tracking",
+  "forgotPassword": "Forgot password?",
+  "resetTitle": "Reset your password",
+  "resetAction": "Save new password",
+  "resetDone": "Password updated. Log in with your new password.",
+  "verificationCode": "Verification code",
+  "sendingCode": "Sending…",
+  "resendIn": "Resend in {{seconds}}s",
+  "resendCode": "Resend code",
+  "sendCode": "Send code",
+  "resetHint": "If {{email}} is registered, check your inbox for a six-digit code. It expires in 5 minutes.",
+  "codeHint": "Enter the six-digit code sent to {{email}} within 5 minutes.",
+  "invalidCode": "Check the six-digit code or request a new one.",
+  "requestFirst": "Request a code to verify your email first.",
+  "mailUnavailable": "We couldn’t send an email. Please try again later.",
+  "codeLimit": "Too many requests. Try again in 10 minutes.",
+  "codeCooldown": "Use your latest code or wait a minute to resend."
 }

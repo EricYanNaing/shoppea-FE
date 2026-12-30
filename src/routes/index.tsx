@@ -18,6 +18,7 @@ const Store = lazy(() => import('@/views/shop-detail').then((m) => ({ default: m
 const Detail = lazy(() =>
   import('@/views/product-detail').then((m) => ({ default: m.ProductDetailPage })),
 )
+const ForgotPasswordPage = lazy(() => import('@/views/verification'))
 const LoginPage = lazy(() => import('@/views/login').then((m) => ({ default: m.LoginPage })))
 const RegisterPage = lazy(() =>
   import('@/views/register').then((m) => ({ default: m.RegisterPage })),
@@ -81,6 +82,7 @@ export const routes = [
       {
         element: <AuthLayout />,
         children: [
+          { path: '/forgot-password', element: <ForgotPasswordPage /> },
           { path: '/login', element: <LoginPage /> },
           { path: '/register', element: <RegisterPage /> },
         ],

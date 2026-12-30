@@ -1,3 +1,6 @@
+import { CodeField } from '@/views/verification/components/code-field'
+import { useVerification } from '@/views/verification/queries/useVerification'
+import { verificationError } from '@/views/verification/utils/verification-helper'
 import { mock } from '@/configs/environment'
 import { useForm } from 'react-hook-form'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -50,6 +53,7 @@ export function ProfileForm({ user, delivery }: { user: User; delivery: Delivery
       ...delivery.address,
     },
   })
+  const verification = useVerification('change', watch('email'), watch('currentPassword'))
   const changed = watch('email').trim().toLowerCase() !== user.email.toLowerCase()
   const hasAddress = watch([...addressKeys]).some((value) => value.trim())
   function field(key: keyof ProfileValues, type = 'text') {
@@ -88,28 +92,32 @@ export function ProfileForm({ user, delivery }: { user: User; delivery: Delivery
     if (hasAddress || checkout)
       for (const key of ['street', 'city', 'country'] as const)
         if (!values[key]) return setError(key, { message: 'required' }, { shouldFocus: true })
-    mutation.mutate(values, {
-      onSuccess: ({ reauth }) => {
-        toast.success(t(reauth ? 'signInAgain' : 'profileSaved'))
-        if (reauth) {
-          navigate('/login', {
-            replace: true,
-            state: { email: values.email, returnTo: checkout ? '/checkout' : '/profile' },
-          })
-          return
-        }
-        reset({ ...values, currentPassword: '' })
-        if (checkout) navigate('/checkout', { replace: true })
+    if (changed && !mock && !verification.validate()) return
+    mutation.mutate(
+      { ...values, code: verification.code },
+      {
+        onSuccess: ({ reauth }) => {
+          toast.success(t(reauth ? 'signInAgain' : 'profileSaved'))
+          if (reauth) {
+            navigate('/login', {
+              replace: true,
+              state: { email: values.email, returnTo: checkout ? '/checkout' : '/profile' },
+            })
+            return
+          }
+          reset({ ...values, currentPassword: '' })
+          if (checkout) navigate('/checkout', { replace: true })
+        },
+        onError: (error) => {
+          const code = isAxiosError(error) ? error.response?.data?.error?.code : error.message
+          if (code === 'wrongPassword' || code === 'INVALID_CREDENTIALS')
+            setError('currentPassword', { message: 'wrongPassword' })
+          else if (code === 'emailTaken' || code === 'EMAIL_ALREADY_IN_USE')
+            setError('email', { message: 'emailTaken' })
+          else toast.error(t(verificationError(error)))
+        },
       },
-      onError: (error) => {
-        const code = isAxiosError(error) ? error.response?.data?.error?.code : error.message
-        if (code === 'wrongPassword' || code === 'INVALID_CREDENTIALS')
-          setError('currentPassword', { message: 'wrongPassword' })
-        else if (code === 'emailTaken' || code === 'EMAIL_ALREADY_IN_USE')
-          setError('email', { message: 'emailTaken' })
-        else toast.error(t('failed'))
-      },
-    })
+    )
   })
   return (
     <form noValidate onSubmit={submit} className={s.form}>
@@ -126,6 +134,7 @@ export function ProfileForm({ user, delivery }: { user: User; delivery: Delivery
             <div className={s.wide}>
               {field('currentPassword', 'password')}
               <p>{t('emailHint')}</p>
+              {!mock && <CodeField state={verification} busy={mutation.isPending} />}
             </div>
           )}
         </div>
@@ -160,7 +169,10 @@ export function ProfileForm({ user, delivery }: { user: User; delivery: Delivery
         >
           {t('cancel')}
         </button>
-        <button className="primary" disabled={(!isDirty && !checkout) || mutation.isPending}>
+        <button
+          className="primary"
+          disabled={(!isDirty && !checkout) || mutation.isPending || verification.pending}
+        >
           <Check size={18} />
           {t(checkout ? 'saveReturn' : 'saveProfile')}
         </button>

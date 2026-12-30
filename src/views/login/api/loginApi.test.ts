@@ -45,6 +45,7 @@ test('registration sends only shopper form fields', async () => {
     .mockResolvedValueOnce({ data: { data: { role: 'CUSTOMER' } } })
   const input = {
     ...credentials,
+    code: '123456',
     policy: {
       version: '1.0',
       language: 'en',

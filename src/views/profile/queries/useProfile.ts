@@ -17,7 +17,7 @@ export function useProfile(user: User) {
   const cache = useQueryClient()
   return useMutation({
     gcTime: 0,
-    mutationFn: async (values: ProfileValues) => {
+    mutationFn: async (values: ProfileValues & { code?: string }) => {
       const delivery = deliveryFrom(values)
       const updated = await updateContact(user, values, delivery)
       if (mock) saveDelivery(user.id, delivery)

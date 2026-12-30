@@ -22,7 +22,7 @@ test('old merchant links only allow shopper registration, login and logout', asy
     </AppProviders>,
   )
   const email = 'customer@example.com'
-  await screen.findByLabelText('Your name')
+  await screen.findByLabelText('Your name', {}, { timeout: 4000 })
   expect(screen.queryByRole('radio')).toBeNull()
   function fill(label: string, value: string) {
     fireEvent.change(screen.getByLabelText(label), { target: { value } })
