@@ -2,51 +2,42 @@ import { useQueryClient } from '@tanstack/react-query'
 import { CheckoutSteps } from '@/views/cart/components/checkout-steps'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate, useOutletContext } from 'react-router-dom'
-import { ArrowLeft, CheckCircle2, MapPin, Pencil, Truck, Wallet } from 'lucide-react'
+import { ArrowLeft, MapPin, Pencil, Truck, Wallet } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { mock } from '@/configs/environment'
 import type { User } from '@/views/login/types'
 import { useDelivery } from '@/views/profile/queries/useProfile'
 import { formatAddress } from '@/views/profile/utils/profile-helper'
-import { formatPrice } from '@/views/product-detail/utils/product-helper'
+import { isAxiosError } from 'axios'
 import { useCart } from '@/views/cart/queries/useCart'
 import { groupByShop } from '@/views/cart/utils/cart-helper'
 import { OrderSummary } from '@/views/cart/components/order-summary'
+import { readAttempt } from '../../api/checkoutApi'
 import { useCheckout } from '../../queries/useCheckout'
 import { shippingFee } from '../../utils/checkout-helper'
 import { Shipment } from '../../components/shipment'
 import type { Shipping } from '../../types'
 import s from './CheckoutPage.module.scss'
 export function CheckoutPage() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const user = useOutletContext<User>()
   const { data: delivery } = useDelivery(user.id)
-  const { lines, save } = useCart()
+  const { lines } = useCart()
   const items = lines.filter((item) => item.selected)
   const groups = groupByShop(items)
   const ready = !!(delivery.address && delivery.phone)
   const cache = useQueryClient()
   const key = ['checkoutDraft', user.id]
   const draft = cache.getQueryData<{ shipping: Shipping; notes: string }>(key)
-  const [shipping, setShipping] = useState<Shipping>(draft?.shipping ?? {})
-  const [notes, setNotes] = useState(draft?.notes ?? '')
+  const [attempt] = useState(() => (mock ? null : readAttempt(user.id)?.body))
+  const [shipping, setShipping] = useState<Shipping>(draft?.shipping ?? attempt?.shipping ?? {})
+  const [notes, setNotes] = useState(draft?.notes ?? attempt?.delivery.notes ?? '')
   const order = useCheckout()
   const navigate = useNavigate()
   const edit = '/profile?from=checkout'
   if (order.data)
-    return (
-      <section className={s.success}>
-        <CheckCircle2 size={52} />
-        <h1>{t('confirmed')}</h1>
-        <strong>
-          #{order.data.id} · {formatPrice(i18n.language, order.data.currency)(order.data.total)}
-        </strong>
-        <p>{t('demoDone')}</p>
-        <Link to="/products" className="primary">
-          {t('browse')}
-        </Link>
-      </section>
-    )
+    return <Navigate replace to={'/orders/confirmation/' + encodeURIComponent(order.data.id)} />
+  if (!items.length && order.isPending) return <progress aria-label={t('loading')} />
   if (!items.length) return <Navigate replace to="/cart" />
   function remember() {
     cache.setQueryData(key, { shipping, notes })
@@ -57,19 +48,9 @@ export function CheckoutPage() {
       navigate(edit)
       return
     }
-    if (!mock || order.isPending) return
-    order.mutate(
-      { lines: items, delivery, shipping, notes, email: user.email, name: user.name },
-      {
-        onSuccess: () => {
-          cache.removeQueries({ queryKey: key })
-          save((current) =>
-            current.filter((line) => !items.some((i) => i.variant.id === line.variant.id)),
-          )
-          document.documentElement.scrollTop = 0
-        },
-      },
-    )
+    if (order.isPending) return
+    remember()
+    order.mutate({ lines: items, delivery, shipping, notes, userId: user.id, name: user.name })
   }
   return (
     <div className={s.page}>
@@ -82,7 +63,7 @@ export function CheckoutPage() {
       </div>
       <div className={s.notice}>
         <Truck size={22} />
-        {t('orderDemo')}
+        {t(mock ? 'orderDemo' : 'splitNotice')}
       </div>
       <div className={s.layout}>
         <div className={s.sections} inert={order.isPending}>
@@ -144,24 +125,28 @@ export function CheckoutPage() {
             </h2>
             <div className={s.panel}>
               <Wallet size={22} />
-              {t('demoPayment')}
+              {t('directPayment')}
             </div>
           </section>
         </div>
         <div className={s.side}>
           {order.isError && (
             <p role="alert">
-              {t(order.error.message === 'cartChanged' ? 'cartChanged' : 'failed')}
+              {t(
+                order.error.message === 'cartChanged' ||
+                  (isAxiosError(order.error) && order.error.response?.status === 409)
+                  ? 'cartChanged'
+                  : 'failed',
+              )}
             </p>
           )}
-          {!mock && <p role="alert">{t('checkoutUnavailable')}</p>}
           <OrderSummary
             items={items}
             currency={items[0].product.currency}
             shipping={shippingFee(groups, shipping)}
-            action={ready ? 'placeOrder' : 'completeProfile'}
+            action={ready ? (mock ? 'placeOrder' : 'submitOrder') : 'completeProfile'}
             onAction={submit}
-            disabled={order.isPending || !mock}
+            disabled={order.isPending}
           />
         </div>
       </div>
