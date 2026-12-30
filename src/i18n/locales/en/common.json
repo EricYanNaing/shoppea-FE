@@ -267,6 +267,7 @@
   "resendCode": "Resend code",
   "sendCode": "Send code",
   "resetHint": "If {{email}} is registered, check your inbox for a six-digit code. It expires in 5 minutes.",
+  "spamHint": "No email yet? Check your spam or junk folder.",
   "codeHint": "Enter the six-digit code sent to {{email}} within 5 minutes.",
   "invalidCode": "Check the six-digit code or request a new one.",
   "requestFirst": "Request a code to verify your email first.",

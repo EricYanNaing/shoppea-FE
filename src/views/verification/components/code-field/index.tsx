@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useId } from 'react'
-import { Mail } from 'lucide-react'
+import { Mail, Inbox } from 'lucide-react'
 import type { useVerification } from '../../queries/useVerification'
 import s from './CodeField.module.scss'
 export function CodeField({
@@ -41,6 +41,10 @@ export function CodeField({
       {sent && (
         <span id={id + '-hint'} role="status">
           {t(purpose === 'reset' ? 'resetHint' : 'codeHint', { email })}
+          <span className={s.reminder}>
+            <Inbox size={16} aria-hidden="true" />
+            {t('spamHint')}
+          </span>
         </span>
       )}
       {error && <span role="alert">{t(error)}</span>}

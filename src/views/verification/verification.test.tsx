@@ -20,9 +20,13 @@ function fill(label: string, value: string) {
   fireEvent.change(screen.getByLabelText(label), { target: { value } })
 }
 async function send() {
+  expect(screen.queryByText(/spam or junk folder/)).toBeNull()
   fill('Email address', email)
   fireEvent.click(screen.getByRole('button', { name: 'Send code' }))
   const field = await screen.findByLabelText('Verification code')
+  expect(screen.getByText(/spam or junk folder/).closest('[role="status"]')?.id).toBe(
+    field.getAttribute('aria-describedby'),
+  )
   expect(field.getAttribute('autocomplete')).toBe('one-time-code')
   fill('Verification code', '012 345')
   expect(screen.getByRole('button', { name: /Resend in/ }).hasAttribute('disabled')).toBe(true)
@@ -59,6 +63,7 @@ test('registration cannot reuse a code after editing the address', async () => {
   expect(post).toHaveBeenCalledWith('/auth/registration-code', { email, language: 'en' })
   fill('Email address', 'other@example.com')
   expect(screen.queryByLabelText('Verification code')).toBeNull()
+  expect(screen.queryByText(/spam or junk folder/)).toBeNull()
 })
 test('profile verifies the destination with the current password before saving', async () => {
   const post = vi.spyOn(client, 'post').mockResolvedValue({ data: {} })

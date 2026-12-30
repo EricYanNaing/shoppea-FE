@@ -13,6 +13,18 @@
     font-size: 13px;
     color: var(--text);
   }
+  .reminder {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 6px;
+    font-weight: 500;
+    color: var(--ink);
+    svg {
+      flex: none;
+      margin-top: 2px;
+    }
+  }
   .row {
     display: flex;
     flex-wrap: wrap;
