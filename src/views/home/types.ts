@@ -1,3 +1,4 @@
+import type { StoreContact } from '@/types/store-contact'
 import type { categoryKinds } from './constants/home'
 
 export type CategoryKind = (typeof categoryKinds)[number]
@@ -14,7 +15,11 @@ type Listing = {
   categories: Category[]
 }
 
-export type Shop = Listing & { logoUrl: string | null; bannerUrl: string | null }
+export type Shop = Listing & {
+  contacts?: StoreContact[]
+  logoUrl: string | null
+  bannerUrl: string | null
+}
 
 export type ProductVariant = {
   id: string

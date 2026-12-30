@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Field } from '@/components/input'
-import { CustomerOnlyError } from '../../api/loginApi'
+import { loginErrorKey } from '../../api/loginApi'
 import { useLogin } from '../../queries/useLogin'
 import { loginSchema } from '../../utils/login-validation'
 import type { Credentials } from '../../types'
@@ -34,11 +34,7 @@ export function LoginForm() {
         error={errors.password?.message}
         autoComplete="current-password"
       />
-      {mutation.isError && (
-        <span role="alert">
-          {t(mutation.error instanceof CustomerOnlyError ? 'customerOnly' : 'badLogin')}
-        </span>
-      )}
+      {mutation.isError && <span role="alert">{t(loginErrorKey(mutation.error))}</span>}
       <button className="primary" disabled={mutation.isPending}>
         {t('login')}
       </button>{' '}

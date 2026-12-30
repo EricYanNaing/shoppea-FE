@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { client } from '@/configs/axios'
-import { login, currentUser, CustomerOnlyError } from './loginApi'
+import { login, currentUser, CustomerOnlyError, loginErrorKey } from './loginApi'
 import { registerAccount } from '@/views/register/api/registerApi'
 
 vi.mock('@/configs/environment', () => ({ mock: false, apiBase: '/api/v1' }))
@@ -8,6 +8,16 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+test('distinguishes origin errors from incorrect credentials', () => {
+  expect(loginErrorKey({ isAxiosError: true, response: { status: 403 } })).toBe('loginBlocked')
+  expect(
+    loginErrorKey({
+      isAxiosError: true,
+      response: { status: 401, data: { error: { code: 'INVALID_CREDENTIALS' } } },
+    }),
+  ).toBe('badLogin')
+  expect(loginErrorKey({ isAxiosError: true })).toBe('failed')
+})
 const credentials = { email: 'test@example.com', password: 'demo123' }
 const merchant = { role: 'MERCHANT' }
 test.each(['MERCHANT', 'ADMIN'])('rejects %s login and closes the issued session', async (role) => {

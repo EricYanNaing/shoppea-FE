@@ -116,6 +116,11 @@
     justify-self: end;
     align-self: end;
     gap: 5px;
+    flex-wrap: wrap;
+    justify-content: end;
+  }
+  .actions button:not(:first-child) span {
+    display: none;
   }
   .actions button {
     font-size: 13px;

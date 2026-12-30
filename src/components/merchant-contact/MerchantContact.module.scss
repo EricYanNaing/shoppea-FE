@@ -1,0 +1,135 @@
+.trigger {
+  background: var(--primary);
+  color: white;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.trigger:hover {
+  background: #453d34;
+}
+.dialog {
+  color: var(--ink);
+  width: min(440px, calc(100% - 32px));
+  max-height: 90dvh;
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+  overscroll-behavior: contain;
+  box-shadow: 0 24px 80px #30241635;
+}
+.dialog::backdrop {
+  background: #19181570;
+  backdrop-filter: blur(3px);
+}
+.panel {
+  padding: clamp(18px, 5vw, 28px);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.heading,
+.channel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.heading button {
+  width: 44px;
+  flex-shrink: 0;
+  background: var(--sand);
+  border-radius: 50%;
+}
+.heading h2 {
+  margin: 3px 0 0;
+  font-size: 25px;
+  line-height: 1.25;
+}
+.panel small,
+.hint,
+.notice,
+.panel output {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+}
+.panel small {
+  margin: 0;
+  text-align: left;
+}
+.channel small {
+  margin-top: 2px;
+}
+.channel b {
+  flex-shrink: 0;
+}
+.preview {
+  margin-top: 18px;
+  background: var(--sand);
+  padding: 16px;
+  border-radius: 4px;
+}
+.preview p {
+  white-space: pre-line;
+  user-select: text;
+  margin: 0 0 14px;
+}
+.preview button {
+  width: 100%;
+}
+.panel output:not(:empty) {
+  margin-top: 10px;
+  text-align: center;
+}
+.hint {
+  margin: 18px 0 10px;
+}
+.channel {
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  margin-top: 8px;
+  padding: 12px 14px;
+  min-height: 64px;
+}
+.channel span {
+  margin-right: auto;
+  min-width: 0;
+}
+.channel b {
+  font-weight: 550;
+  font-size: 12px;
+  background: var(--sand);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+.channel:hover {
+  background: var(--paper);
+  border-color: var(--ink);
+}
+.notice {
+  margin: 16px 0 0;
+}
+@media (max-width: 540px) {
+  .dialog {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 14px 14px 0 0;
+  }
+  .panel {
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: enter 200ms var(--ease);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

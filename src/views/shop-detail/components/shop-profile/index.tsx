@@ -1,3 +1,4 @@
+import { MerchantContact } from '@/components/merchant-contact'
 import { Link } from 'react-router-dom'
 import { ArrowDown, Share2, ChevronRight, Tag } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -49,9 +50,10 @@ export function ShopProfile({ shop, onBrowse }: { shop: Shop; onBrowse: () => vo
           )}
         </div>
         <div className={s.actions}>
-          <button onClick={onBrowse}>
+          <MerchantContact name={shop.name} contacts={shop.contacts} />
+          <button onClick={onBrowse} aria-label={t('browse')}>
             <ArrowDown size={16} />
-            {t('browse')}
+            <span>{t('browse')}</span>
           </button>
           <button onClick={share} aria-label={t('shareShop')} title={t('shareShop')}>
             <Share2 size={17} />

@@ -64,6 +64,7 @@ export async function submitDemo(
       expiresAt: new Date(Date.now() + 86400000).toISOString(),
       storeId: shop.id,
       storeName: shop.name,
+      store: {contacts: shop.contacts ?? []},
       status: 'PENDING',
       paymentStatus: 'UNPAID',
       currency: body.currency,

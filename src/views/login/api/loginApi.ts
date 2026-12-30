@@ -5,6 +5,16 @@ import type { User, Credentials, ResponseData } from '../types'
 type LoginResponse = ResponseData<{ user: User }>
 export class CustomerOnlyError extends Error {}
 
+export function loginErrorKey(error: unknown) {
+  if (error instanceof CustomerOnlyError) return 'customerOnly'
+  if (isAxiosError(error)) {
+    if (error.response?.status === 403) return 'loginBlocked'
+    const code = error.response?.data?.error?.code
+    if (code === 'INVALID_CREDENTIALS' || code === 'USER_NOT_FOUND') return 'badLogin'
+  }
+  return error instanceof Error && error.message === 'badLogin' ? 'badLogin' : 'failed'
+}
+
 export async function login(input: Credentials) {
   const user = mock
     ? (await import('@/utils/mock-auth')).loginDemo(input).data.user

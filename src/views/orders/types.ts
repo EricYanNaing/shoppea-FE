@@ -1,4 +1,6 @@
+import type { StoreContact } from '@/types/store-contact'
 export type OrderSummary = {
+  store?: { contacts: StoreContact[] }
   id: string
   storeName: string
   storeId: string

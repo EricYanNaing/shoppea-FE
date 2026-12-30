@@ -117,6 +117,15 @@
   width: 192px;
   height: 192px;
 }
+.contact:not(:empty) {
+  padding: var(--pad) var(--pad) 0;
+}
+@media (max-width: 660px) {
+  .contact button {
+    width: 100%;
+  }
+}
+.code button,
 .code a {
   justify-content: center;
   width: 100%;

@@ -22,6 +22,20 @@
         "name": "Travel",
         "slug": "travel"
       }
+    ],
+    "contacts": [
+      {
+        "id": "store-1-primary",
+        "url": "https://facebook.com/profile.php?id=61561107354788",
+        "isPrimary": true,
+        "platform": "FACEBOOK"
+      },
+      {
+        "id": "store-1-secondary",
+        "url": "https://facebook.com/profile.php?id=61582751379834",
+        "isPrimary": false,
+        "platform": "FACEBOOK"
+      }
     ]
   }
 }

@@ -9,6 +9,7 @@ import type {
   ShopListParams,
 } from '../types'
 import productFixture from '../fake-responses/products.json'
+import contacts from '../fake-responses/contacts.json'
 import shopFixture from '../fake-responses/shops.json'
 import productCategories from '../fake-responses/product-categories.json'
 import shopCategories from '../fake-responses/shop-categories.json'
@@ -56,7 +57,16 @@ function validate<T>(schema: z.ZodType<T>, input: unknown) {
   return result.data
 }
 
-const shops: Shop[] = shopFixture.data.filter((shop) => shop.status === 'ACTIVE')
+const shops: Shop[] = shopFixture.data
+  .filter((shop) => shop.status === 'ACTIVE')
+  .map((shop) => ({
+    ...shop,
+    contacts: contacts.map((c) => ({
+      ...c,
+      platform: 'FACEBOOK' as const,
+      id: shop.id + '-' + c.id,
+    })),
+  }))
 const activeStores = new Set(shops.map((shop) => shop.id))
 const products: Product[] = productFixture.data.filter(
   (product) => product.status === 'ACTIVE' && activeStores.has(product.storeId),

@@ -1,3 +1,5 @@
+import { MerchantContact } from '@/components/merchant-contact'
+import { ShareQr } from './ShareQr'
 import { useState } from 'react'
 import { ChevronDown, Copy, Download, Store } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -29,6 +31,7 @@ function OrderCode({ order }: { order: OrderDetail }) {
       {qr.data ? (
         <>
           <img src={qr.data} alt={t('orderQr', { shop: order.storeName })} />
+          <ShareQr id={order.id} src={qr.data} />
           <a className="secondary" href={qr.data} download={order.id + (mock ? '.svg' : '.png')}>
             <Download size={16} />
             {t('saveQr')}
@@ -89,6 +92,16 @@ export function OrderCard({ summary, receipt }: { summary: OrderSummary; receipt
   const order = receipt ?? (expanded ? detail.data : undefined)
   const current =
     order && Date.parse(order.updatedAt) > Date.parse(summary.updatedAt) ? order : summary
+  const pending = current.status === 'PENDING' && current.paymentStatus === 'UNPAID'
+  const confirmed = current.status === 'CONFIRMED' && current.paymentStatus === 'UNPAID'
+  const message =
+    t('orderMessage', {
+      shop: current.storeName,
+      id: current.id,
+      total: formatPrice(i18n.language, current.currency)(current.totalMinor),
+    }) +
+    '\n' +
+    t(pending ? 'askConfirmation' : confirmed ? 'askPayment' : 'askOrder')
   async function copy() {
     try {
       await navigator.clipboard.writeText(current.id)
@@ -115,6 +128,14 @@ export function OrderCard({ summary, receipt }: { summary: OrderSummary; receipt
           <b>{t('orderState.' + current.status)}</b>
           <small>{t('paymentState.' + current.paymentStatus)}</small>
         </div>
+      </div>
+      <div className={s.contact}>
+        <MerchantContact
+          name={current.storeName}
+          contacts={current.store?.contacts}
+          message={message}
+          pending={pending}
+        />
       </div>
       {order && current.status === 'PENDING' && (
         <p className={s.until}>
