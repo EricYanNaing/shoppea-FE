@@ -41,7 +41,7 @@ export function MobileMenu() {
         <button
           key={id}
           aria-current={
-            (pathname === '/cart' || pathname === '/profile'
+            (pathname === '/cart' || pathname === '/profile' || pathname.startsWith('/orders')
               ? null
               : awayFromHome
                 ? pathname === '/products'
@@ -77,7 +77,9 @@ export function MobileMenu() {
       </button>
       <button
         disabled={session.isPending}
-        aria-current={pathname === '/profile' ? 'location' : undefined}
+        aria-current={
+          pathname === '/profile' || pathname.startsWith('/orders') ? 'location' : undefined
+        }
         onClick={() => navigate('/profile')}
       >
         <UserRound />

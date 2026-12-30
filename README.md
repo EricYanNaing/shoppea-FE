@@ -59,6 +59,12 @@ The landing carousel links to `/products` and `/shops`. Both directories use the
 
 ## Profile, cart and checkout
 
-Use test details only. The authenticated routes are `/profile`, `/cart` and `/checkout`. Live name and email changes use `PATCH /users/me`. Changing the email requires the current password and a new login. Phone, one replaceable address and cart data use per-user session storage in the current tab.
+Use test details only. Profile, cart, checkout and order routes require a signed-in shopper. Live name and email changes use `PATCH /users/me`. Changing the email requires the current password and a new login. Phone, one replaceable address and cart data use per-user session storage in the current tab.
 
-Demo checkout groups selected lines by store. Standard delivery is free and express adds ฿80 per store in the THB fixture. The simulated cash-on-delivery confirmation rechecks catalog prices and stock, then removes selected lines from the local cart. It never charges, sends or persists an order. Live order submission is disabled.
+Checkout submits all selected variants once to `POST /orders/checkout` in live mode. Standard delivery is free and THB express adds ฿80 per shop. An interrupted attempt retains its request and retry key in this tab until success or replacement. Only purchased quantities are removed after success.
+
+Open **Profile → My orders** (`/orders`) for the paginated history. Each shop order has its own status, amount and downloadable QR. The confirmation route `/orders/confirmation/:checkoutId` reloads the full checkout. Share each QR or reference with its shop and arrange payment directly.
+
+Development uses demo data by default. Demo receipts stay in session storage for this tab and never reach merchants. To use the server, apply the order migrations described in `shoppea-server/user_guide/orders.md`, set `VITE_USE_MOCK_API=false` and `VITE_API_BASE_URL` to your server's API root including `/api/v1` in `.env.development.local`, then restart Vite. Sign in with a real customer account.
+
+In **Profile → My orders**, expand a shop order to view its dated status history. The visible list refreshes every minute and on demand. Tracking is read-only and reflects updates from the server. Demo orders remain pending until expiry.

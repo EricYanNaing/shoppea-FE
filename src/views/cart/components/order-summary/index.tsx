@@ -1,3 +1,4 @@
+import { mock } from '@/configs/environment'
 import { ShoppingBag, LockKeyhole } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { formatPrice } from '@/views/product-detail/utils/product-helper'
@@ -48,7 +49,7 @@ export function OrderSummary({ items, currency, shipping, action, onAction, disa
           <strong>{total}</strong>
         </div>
       </div>
-      <p>{t('orderDemo')}</p>
+      <p>{t(mock ? 'orderDemo' : 'directPayment')}</p>
       <div className={s.bar}>
         <div>
           {t('grandTotal')}

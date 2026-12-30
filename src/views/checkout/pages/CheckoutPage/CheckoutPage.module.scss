@@ -110,20 +110,6 @@
   position: sticky;
   top: 16px;
 }
-.success {
-  margin: 10vh auto;
-  max-width: 540px;
-  border-radius: 4px;
-  background: white;
-  text-align: center;
-  padding: 36px 20px;
-}
-.success svg {
-  color: #087649;
-}
-.success p {
-  color: var(--text);
-}
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);

@@ -20,7 +20,11 @@ export function MainLayout() {
   const navigate = useNavigate()
   const [showCookies, setShowCookies] = useState(() => !cookieChoice())
   const store = pathname.startsWith('/shops/') || pathname === '/shops' || pathname === '/products'
-  const account = pathname === '/profile' || pathname === '/cart' || pathname === '/checkout'
+  const account =
+    pathname.startsWith('/orders') ||
+    pathname === '/profile' ||
+    pathname === '/cart' ||
+    pathname === '/checkout'
   const detail = pathname.startsWith('/products/')
   return (
     <>

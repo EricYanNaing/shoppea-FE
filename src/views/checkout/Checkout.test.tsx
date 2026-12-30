@@ -108,6 +108,63 @@ test('cart merges repeated additions, switches variants and enforces stock limit
   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }))
   await screen.findByText('Your cart is empty')
 })
+test('each shop has a distinct receipt and QR, also accessible after reloading and from My orders', async () => {
+  open('/')
+  await click('Add to cart · Studio Headphones')
+  await click('Add to cart · Classic Wristwatch')
+  fireEvent.click(screen.getByRole('link', { name: 'Cart' }))
+  await click('Checkout (2)')
+  await click('Add delivery details')
+  await screen.findByLabelText('Phone number')
+  fill('Phone number', '+66 123456789')
+  fill('Street and house number', '2 Test Lane')
+  fill('City or township', 'Bangkok')
+  fill('Country', 'Thailand')
+  await click('Save and return to checkout')
+  await click('Place demo order')
+  await screen.findByText('Demo order confirmed')
+  const confirmation = window.location.pathname
+  expect(confirmation).toMatch(/^\/orders\/confirmation\//)
+  const codes = async () => {
+    await waitFor(() =>
+      expect(screen.getAllByRole('img', { name: /Order QR code/ })).toHaveLength(2),
+    )
+    return screen
+      .getAllByRole('img', { name: /Order QR code/ })
+      .map((img) => img.getAttribute('src'))
+  }
+  const images = await codes()
+  expect(new Set(images).size).toBe(2)
+  expect(screen.getAllByRole('link', { name: 'Save QR code' })).toHaveLength(2)
+  cleanup()
+  queryClient.clear()
+  open(confirmation)
+  expect(await codes()).toEqual(images)
+  fireEvent.click(screen.getByRole('link', { name: 'My orders' }))
+  await screen.findByRole('heading', { name: 'My orders' })
+  await waitFor(() =>
+    expect(screen.getAllByRole('button', { name: /Track order & QR/ })).toHaveLength(2),
+  )
+  for (const button of screen.getAllByRole('button', { name: /Track order & QR/ }))
+    fireEvent.click(button)
+  expect(await codes()).toEqual(images)
+  expect(readCart('demo')).toHaveLength(0)
+  const now = Date.now()
+  vi.spyOn(Date, 'now').mockReturnValue(now + 25 * 60 * 60 * 1000)
+  await click('Refresh orders')
+  await waitFor(() => {
+    const timelines = screen.getAllByRole('list', { name: 'Order tracking' })
+    expect(timelines).toHaveLength(2)
+    for (const timeline of timelines) {
+      expect(
+        within(timeline)
+          .getAllByRole('listitem')
+          .map((row) => row.querySelector('span')?.textContent),
+      ).toEqual(['Expired', 'Awaiting shop confirmation'])
+    }
+  })
+  expect(screen.queryByText(/Shop confirmation deadline/)).toBeNull()
+}, 15000)
 test('profile checks phone and current password, then signs out when the email changes', async () => {
   open('/profile')
   await screen.findByLabelText('Phone number', {}, { timeout: 3000 })

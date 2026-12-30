@@ -10,10 +10,10 @@ export function AuthLayout() {
   const { state } = useLocation()
   const destination =
     typeof state?.returnTo === 'string' &&
-    /^\/(products|shops|profile|cart|checkout)(?:[/?]|$)/.test(state.returnTo)
+    /^\/(products|shops|profile|cart|checkout|orders)(?:[/?]|$)/.test(state.returnTo)
       ? state.returnTo
       : '/'
-  const back = /^\/(profile|cart|checkout)/.test(destination) ? '/' : destination
+  const back = /^\/(profile|cart|checkout|orders)/.test(destination) ? '/' : destination
   if (user) return <Navigate to={destination} state={{ selection: state?.selection }} replace />
   return (
     <section className="auth">

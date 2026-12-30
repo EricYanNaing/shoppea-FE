@@ -1,3 +1,4 @@
+import { mock } from '@/configs/environment'
 import { useForm } from 'react-hook-form'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { MapPin, UserRound, Check, Trash2 } from 'lucide-react'
@@ -149,7 +150,7 @@ export function ProfileForm({ user, delivery }: { user: User; delivery: Delivery
           </button>
         )}
       </section>
-      <p>{t('deliveryDemo')}</p>
+      <p>{t(mock ? 'deliveryDemo' : 'deliveryLocal')}</p>
       <div className={s.actions}>
         <button
           type="button"

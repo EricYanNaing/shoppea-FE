@@ -1,33 +1,46 @@
+import { attemptKey } from '../constants/checkout'
+import { client } from '@/configs/axios'
 import { mock } from '@/configs/environment'
-import { getProduct } from '@/views/home/api/homeApi'
 import { priceOf } from '@/views/product-detail/utils/product-helper'
-import { groupByShop, subtotal } from '@/views/cart/utils/cart-helper'
-import { shippingFee } from '../utils/checkout-helper'
-import type { DemoOrder } from '../types'
-import rates from '../fake-responses/shipping.json'
+import type { Checkout } from '@/views/orders/types'
+import type { ResponseData } from '@/views/login/types'
+import type { CheckoutDraft } from '../types'
 
-export async function placeDemoOrder(order: DemoOrder) {
-  const { lines, delivery, shipping } = order
-  if (!mock || !lines.length || !delivery.address || !delivery.phone) throw new Error('failed')
-  await Promise.all(
-    lines.map(async ({ product, shop, variant, quantity }) => {
-      const { data } = await getProduct(shop.slug, product.slug)
-      const current = data.variants.find((v) => v.id === variant.id)
-      if (
-        data.currency !== rates.currency ||
-        data.id !== product.id ||
-        !current?.isActive ||
-        !Number.isSafeInteger(quantity) ||
-        quantity < 1 ||
-        quantity > current.availableQuantity ||
-        priceOf(current) !== priceOf(variant)
-      )
-        throw new Error('cartChanged')
-    }),
-  )
+export function checkoutBody({ lines, delivery, shipping, notes, name }: CheckoutDraft) {
+  if (!lines.length || !delivery.address || !delivery.phone) throw new Error('failed')
   return {
-    id: crypto.randomUUID().slice(0, 8).toUpperCase(),
-    total: subtotal(lines) + shippingFee(groupByShop(lines), shipping),
-    currency: rates.currency,
+    currency: lines[0].product.currency,
+    items: lines.map(({ variant, quantity }) => ({
+      variantId: variant.id,
+      quantity,
+      unitPriceMinor: priceOf(variant),
+    })),
+    shipping: Object.fromEntries(
+      lines.map(({ shop }) => [shop.id, shipping[shop.id] ?? 'standard']),
+    ),
+    delivery: { name, phone: delivery.phone, ...delivery.address, notes },
   }
+}
+
+export function readAttempt(
+  userId: string,
+): { body: ReturnType<typeof checkoutBody>; idempotencyKey: string } | null {
+  return JSON.parse(sessionStorage.getItem(attemptKey(userId)) ?? 'null')
+}
+
+export async function placeOrder(draft: CheckoutDraft) {
+  const body = checkoutBody(draft)
+  if (mock) return (await import('@/views/orders/fake-responses/orders')).submitDemo(draft, body)
+  // Keep a failed or interrupted attempt replayable even after a reload.
+  const previous = readAttempt(draft.userId)
+  const idempotencyKey =
+    previous && JSON.stringify(previous.body) === JSON.stringify(body)
+      ? previous.idempotencyKey
+      : crypto.randomUUID()
+  sessionStorage.setItem(attemptKey(draft.userId), JSON.stringify({ body, idempotencyKey }))
+  const { data } = await client.post<ResponseData<Checkout>>('/orders/checkout', {
+    ...body,
+    idempotencyKey,
+  })
+  return data.data
 }

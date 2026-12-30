@@ -1,0 +1,57 @@
+.tracking {
+  margin: 0 var(--pad);
+  padding: 16px 0;
+  border-block: 1px solid var(--edge);
+  h3 {
+    font-size: 16px;
+    margin: 0 0 16px;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+    position: relative;
+    padding-left: 24px;
+    color: var(--text);
+  }
+  li:not(:last-child) {
+    padding-bottom: 16px;
+  }
+  li:not(:last-child)::before {
+    position: absolute;
+    content: '';
+    left: 5px;
+    top: 10px;
+    height: 100%;
+    width: 1px;
+    background: var(--edge);
+  }
+  li::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    top: 0.45em;
+    left: 1px;
+    background: var(--edge);
+    border-radius: 50%;
+  }
+  li[aria-current] span {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  li[aria-current]::after {
+    background: var(--ink);
+    box-shadow: 0 0 0 4px var(--sand);
+  }
+  time {
+    font-size: 13px;
+  }
+}
