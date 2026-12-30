@@ -1,0 +1,118 @@
+{
+  "terms": [
+    [
+      "Using Shoppea",
+      "Shoppea connects customers with independent shops. You can browse without an account. To register, manage a cart or place orders, you must be at least 18 and provide accurate information. Keep your sign-in details private.",
+      "The shop sells the goods and is responsible for their authenticity, quality, availability, price, delivery and after-sales service. Shoppea provides listing, order and tracking tools."
+    ],
+    [
+      "How orders work",
+      "An order is a request until the shop confirms it. Each shop receives its own order number and QR code. Confirmation, shipping fees, delivery, payment and cancellation are separate for each shop. Prices and totals are shown in the currency indicated at checkout.",
+      "A shop may decline a request because of stock, pricing errors, delivery limits or suspected fraud. Unconfirmed orders expire after 24 hours. Check your address and phone number before ordering. Delivery dates are estimates."
+    ],
+    [
+      "Payment and responsibility",
+      "Arrange payment directly with the shop after confirmation. Shoppea does not hold funds, provide escrow or verify transfers independently. Payment status reflects the merchant’s records. Keep receipts and messages.",
+      "To the extent permitted by law, Shoppea limits its responsibility for independent merchant transactions. Mandatory consumer rights and obligations remain in effect."
+    ],
+    [
+      "Fair use and changes",
+      "Do not impersonate others, submit fake orders or payment evidence, manipulate statuses, harass anyone or access systems without permission. Shoppea may investigate and restrict accounts for violations.",
+      "We will communicate material changes through the service. Review the version shown before accepting. Contact support about account issues or disputes."
+    ]
+  ],
+  "privacy": [
+    [
+      "What we collect and why",
+      "We use your name, email and password hash for account access. We use your cart, recipient, phone, address, notes, products, quantities and delivery choices to fulfill orders. Missing required information may prevent registration or delivery.",
+      "We record order identifiers, QR references, amounts, statuses and policy acceptance details to track purchases, document agreements and resolve disputes. Security and hosting logs may include network addresses, browser details and request times."
+    ],
+    [
+      "Who receives information",
+      "Each shop receives the delivery details and order information needed for its own shipment. Public shop details include merchant contact links. Only share necessary information when messaging a shop.",
+      "We use Vercel for hosting, Render for the API, TiDB Cloud for storage and Cloudinary for images. Data may be processed abroad. External chat providers apply their own policies. We may disclose information when legally required."
+    ],
+    [
+      "Choices and retention",
+      "We process information to provide the service, protect accounts, meet legal duties and, for optional preferences, follow your choice. We keep account information while the account is active. Order and acceptance records may be needed for disputes and legal duties. Retention depends on those purposes.",
+      "Passwords are hashed and session cookies restrict script access. No system is risk-free. We do not ask for bank passwords, card details, PINs or one-time banking codes."
+    ],
+    [
+      "Your rights",
+      "Contact Shoppea to request access, correction, portability, restriction, objection or deletion, including account closure. We may need to verify your identity. Applicable law determines eligibility, exceptions and complaint rights. You can withdraw optional storage permission in Cookie preferences."
+    ]
+  ],
+  "cookies": [
+    [
+      "Essential storage",
+      "Session cookies keep you signed in. Access cookies last up to one hour and refresh cookies up to seven days. We store your cookie choice for 180 days. Blocking these may disrupt sign-in or checkout.",
+      "During checkout, this tab may store delivery information and a request identifier to prevent duplicate submissions. A successful order clears the saved attempt. Close the tab when using a shared device."
+    ],
+    [
+      "Optional choices",
+      "Accept all lets us remember your language on this device. Essential only removes the saved language. This choice is separate from accepting the terms. We do not currently use optional advertising or analytics cookies.",
+      "You can change your preference in the footer or clear site data in your browser. External social sites manage their own cookies."
+    ]
+  ],
+  "returns": [
+    [
+      "Cancel an order",
+      "You may cancel a pending order. If you cannot cancel in the app, contact the shop immediately. After confirmation, ask the shop whether preparation or shipping can be stopped. Unconfirmed requests expire after 24 hours. Each shop order is handled separately."
+    ],
+    [
+      "Problems with delivery",
+      "For missing, damaged, defective, incorrect or misrepresented goods, contact the shop promptly, ideally within seven days of delivery. Keep photos, packaging, the order number and receipts. Agree on a return address, shipping costs and instructions before sending anything back. This target does not shorten legal rights."
+    ],
+    [
+      "Refunds and disputes",
+      "The merchant issues eligible refunds through an agreed payment method. Cancellation does not automatically reverse a transfer. Shoppea cannot directly reverse external payments.",
+      "If unresolved, report the order to Shoppea with relevant evidence and redact sensitive details. We may investigate and restrict the shop. A report does not guarantee repayment."
+    ]
+  ],
+  "merchant": [
+    [
+      "Opening a shop",
+      "You must be at least 18. Provide accurate business details and verify your identity for review before public launch. Maintain a shop name, description and at least one social account you control. Choose one primary contact. Contact changes require review."
+    ],
+    [
+      "Selling responsibly",
+      "Maintain accurate prices, stock, images and descriptions. Sell authentic, permitted goods. Confirm availability before requesting payment. Aim to respond to orders within 24 hours and disputes within 48 hours. Package, ship and update statuses accurately. Handle eligible refunds and follow applicable laws."
+    ],
+    [
+      "Payment and privacy",
+      "Verify transfers yourself. Never request banking credentials, falsify payment records, divert funds or impersonate Shoppea. Use customer data only to fulfill and support orders. Protect it, limit retention and never sell, publish or reuse it for unauthorized marketing."
+    ],
+    [
+      "Fees and enforcement",
+      "At launch there is no registration fee or sales commission. We will announce changes in advance. Fraud, repeated unresolved complaints, prohibited goods and misuse of information may lead to listing removal or suspension."
+    ]
+  ],
+  "prohibited": [
+    [
+      "Illegal and dangerous goods",
+      "Do not list illicit drugs, controlled substances, weapons, ammunition, explosives, hazardous materials, stolen goods or products prohibited by applicable law."
+    ],
+    [
+      "Restricted products",
+      "Shoppea prohibits tobacco, vaping products, alcohol, prescription medicines, explicit sexual products or content, gambling services, endangered animals and unlawful wildlife products."
+    ],
+    [
+      "Fraud and infringement",
+      "Counterfeits, pirated material, unauthorized copies, fake identity documents, payment credentials, stolen data, unauthorized financial services and fraudulent schemes or account sales are prohibited. Report suspicious listings to Shoppea. We may remove listings and suspend accounts."
+    ]
+  ],
+  "safety": [
+    [
+      "Before you pay",
+      "Wait for the shop to confirm the order. Open its contact link through Shoppea. Verify the amount, currency and recipient directly with the shop. Stop if you are pressured to pay an unrelated account."
+    ],
+    [
+      "Share only what is needed",
+      "Send only that shop’s QR code or order number. A QR code identifies an order and does not prove payment. Never share passwords, PINs or one-time codes. Keep receipts and messages."
+    ],
+    [
+      "If something seems wrong",
+      "Stop the transfer and contact your payment provider immediately if money has been sent. Report the shop and order number to Shoppea. Payments are direct and there is no escrow."
+    ]
+  ]
+}

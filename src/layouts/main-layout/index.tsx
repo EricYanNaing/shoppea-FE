@@ -18,11 +18,13 @@ export function MainLayout() {
   const logout = useLogout()
   const { pathname, state } = useLocation()
   const navigate = useNavigate()
-  const [showCookies, setShowCookies] = useState(() => !cookieChoice())
+  const policyPage = pathname.startsWith('/policies')
+  const [showCookies, setShowCookies] = useState<boolean | undefined>()
+  const showChoice = showCookies ?? (!policyPage && !cookieChoice())
   const store = pathname.startsWith('/shops/') || pathname === '/shops' || pathname === '/products'
   const account =
     pathname.startsWith('/orders') ||
-    pathname === '/profile' ||
+    pathname.startsWith('/profile') ||
     pathname === '/cart' ||
     pathname === '/checkout'
   const detail = pathname.startsWith('/products/')
@@ -106,10 +108,10 @@ export function MainLayout() {
       <main key={pathname}>
         <Outlet />
       </main>
-      {(pathname === '/' || detail || store || account) && (
+      {(pathname === '/' || detail || store || account || policyPage) && (
         <Footer onCookies={() => setShowCookies(true)} />
       )}
-      {showCookies && <CookiePreferences onDismiss={() => setShowCookies(false)} />}
+      {showChoice && <CookiePreferences onDismiss={() => setShowCookies(false)} />}
     </>
   )
 }

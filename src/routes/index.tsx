@@ -6,6 +6,7 @@ import { HomePage } from '@/views/home'
 import { productRoute, unresolvedRoute } from '@/views/product-detail/constants/product-detail'
 import { shopRoute } from '@/views/shop-detail/constants/shop-detail'
 import { AccountLayout } from '@/layouts/account-layout'
+const Policies = lazy(() => import('@/views/policies'))
 const MyOrders = lazy(() => import('@/views/orders/pages/MyOrdersPage'))
 const Confirmation = lazy(() => import('@/views/orders/pages/OrderConfirmationPage'))
 const Cart = lazy(() => import('@/views/cart'))
@@ -27,8 +28,17 @@ export const routes = [
     children: [
       { path: '/', element: <HomePage /> },
       {
+        path: '/policies/:document?',
+        element: (
+          <Suspense fallback={<progress />}>
+            <Policies />
+          </Suspense>
+        ),
+      },
+      {
         element: <AccountLayout />,
         children: [
+          { path: '/profile/policies', element: <Policies history /> },
           { path: '/profile', element: <Profile /> },
           { path: '/cart', element: <Cart /> },
           { path: '/orders', element: <MyOrders /> },

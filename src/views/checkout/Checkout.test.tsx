@@ -58,6 +58,7 @@ test('checkout requires contact and one address, retains unselected items and co
   await screen.findByDisplayValue('Ring bell')
   fireEvent.click(await screen.findByRole('radio', { name: /Express delivery/ }))
   expect(screen.getAllByText(/3,860/).length).toBeGreaterThan(0)
+  fireEvent.click(await screen.findByRole('checkbox'))
   await click('Place demo order')
   await screen.findByText('Demo order confirmed', {}, { timeout: 2500 })
   expect(readCart('demo').map((x) => x.product.id)).toEqual(['1'])
@@ -121,6 +122,7 @@ test('each shop has a distinct receipt and QR, also accessible after reloading a
   fill('City or township', 'Bangkok')
   fill('Country', 'Thailand')
   await click('Save and return to checkout')
+  fireEvent.click(await screen.findByRole('checkbox'))
   await click('Place demo order')
   await screen.findByText('Demo order confirmed')
   const confirmation = window.location.pathname

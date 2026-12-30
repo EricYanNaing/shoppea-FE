@@ -1,3 +1,5 @@
+import { PolicyConsent } from '@/views/policies/components/policy-consent'
+import { policyInput } from '@/views/policies/utils/policy-helper'
 import { useQueryClient } from '@tanstack/react-query'
 import { CheckoutSteps } from '@/views/cart/components/checkout-steps'
 import { useState } from 'react'
@@ -19,7 +21,10 @@ import { Shipment } from '../../components/shipment'
 import type { Shipping } from '../../types'
 import s from './CheckoutPage.module.scss'
 export function CheckoutPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const [agreed, setAgreed] = useState('')
+  const [invalid, setInvalid] = useState(false)
+  const checked = agreed === i18n.language
   const user = useOutletContext<User>()
   const saved = useDelivery(user.id)
   const delivery = saved.data ?? { phone: '', address: null }
@@ -64,8 +69,23 @@ export function CheckoutPage() {
       return
     }
     if (order.isPending) return
+    if (!checked) {
+      setInvalid(true)
+      const box = document.querySelector<HTMLInputElement>('#checkout-policy input')
+      box?.focus({ preventScroll: true })
+      box?.scrollIntoView?.({ block: 'center' })
+      return
+    }
     remember()
-    order.mutate({ lines: items, delivery, shipping, notes, userId: user.id, name: user.name })
+    order.mutate({
+      policy: policyInput(i18n.language),
+      lines: items,
+      delivery,
+      shipping,
+      notes,
+      userId: user.id,
+      name: user.name,
+    })
   }
   return (
     <div className={s.page}>
@@ -154,6 +174,19 @@ export function CheckoutPage() {
                   : 'failed',
               )}
             </p>
+          )}
+          {ready && (
+            <div id="checkout-policy" inert={order.isPending}>
+              <PolicyConsent
+                checkout
+                checked={checked}
+                change={(value) => {
+                  setAgreed(value ? i18n.language : '')
+                  setInvalid(false)
+                }}
+                invalid={invalid}
+              />
+            </div>
           )}
           <OrderSummary
             items={items}

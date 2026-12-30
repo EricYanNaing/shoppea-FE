@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { PolicyConsent } from '@/views/policies/components/policy-consent'
+import { policyInput } from '@/views/policies/utils/policy-helper'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
@@ -9,7 +12,10 @@ import type { Registration } from '../../types'
 import { useNavigate } from 'react-router-dom'
 
 export function RegisterForm() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const [agreed, setAgreed] = useState('')
+  const [invalid, setInvalid] = useState(false)
+  const checked = agreed === i18n.language
   const mutation = useRegister()
   const navigate = useNavigate()
   const {
@@ -23,12 +29,22 @@ export function RegisterForm() {
     <form
       noValidate
       onSubmit={handleSubmit((values) => {
-        mutation.mutate(values, {
-          onSuccess: (user) => {
-            toast.success(t('created'))
-            navigate('/login', { replace: true, state: { email: user.email } })
+        if (!checked) {
+          setInvalid(true)
+          return
+        }
+        mutation.mutate(
+          {
+            ...values,
+            policy: { ...policyInput(i18n.language), adult: true, privacyAcknowledged: true },
           },
-        })
+          {
+            onSuccess: (user) => {
+              toast.success(t('created'))
+              navigate('/login', { replace: true, state: { email: user.email } })
+            },
+          },
+        )
       })}
     >
       <Field field={register('name')} error={errors.name?.message} autoComplete="name" />
@@ -42,6 +58,14 @@ export function RegisterForm() {
         field={register('confirmPassword')}
         error={errors.confirmPassword?.message}
         autoComplete="new-password"
+      />
+      <PolicyConsent
+        checked={checked}
+        change={(value) => {
+          setAgreed(value ? i18n.language : '')
+          setInvalid(false)
+        }}
+        invalid={invalid}
       />
       {mutation.isError && <span role="alert">{t('badRegister')}</span>}
       <button className="primary" disabled={mutation.isPending}>

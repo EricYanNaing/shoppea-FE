@@ -1,3 +1,4 @@
+import { policyIds } from '@/views/policies/constants/policies'
 import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -20,6 +21,14 @@ export function Footer({ onCookies }: { onCookies: () => void }) {
           {t('backToTop')}
           <ArrowUp size={16} />
         </a>
+        <div className={s.policies}>
+          <strong>{t('legal.title')}</strong>
+          {policyIds.map((id) => (
+            <Link key={id} to={'/policies/' + id}>
+              {t('legal.' + id)}
+            </Link>
+          ))}
+        </div>
         <small>
           © {new Date().getFullYear()} Shoppea
           <button onClick={onCookies}>{t('cookieSettings')}</button>

@@ -6,9 +6,10 @@ import type { Checkout } from '@/views/orders/types'
 import type { ResponseData } from '@/views/login/types'
 import type { CheckoutDraft } from '../types'
 
-export function checkoutBody({ lines, delivery, shipping, notes, name }: CheckoutDraft) {
+export function checkoutBody({ lines, delivery, shipping, notes, name, policy }: CheckoutDraft) {
   if (!lines.length || !delivery.address || !delivery.phone) throw new Error('failed')
   return {
+    policy,
     currency: lines[0].product.currency,
     items: lines.map(({ variant, quantity }) => ({
       variantId: variant.id,

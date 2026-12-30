@@ -34,7 +34,17 @@ export function CookiePreferences({ onDismiss }: { onDismiss: () => void }) {
           <X size={19} />
         </button>
       </div>
-      <p id="cookies-info">{t('cookieInfo')}</p>
+      <p id="cookies-info">
+        {t('cookieInfo')}{' '}
+        <a
+          style={{ display: 'inline', textDecoration: 'underline' }}
+          target="_blank"
+          rel="noopener noreferrer"
+          href={'/policies/cookies?lang=' + i18n.language}
+        >
+          {t('legal.cookies')}
+        </a>
+      </p>
       <div className={s.actions}>
         <button className="secondary" onClick={() => choose('essential')}>
           {t('essential')}

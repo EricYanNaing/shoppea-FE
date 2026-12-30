@@ -21,6 +21,7 @@ test('live checkout submits a single request with server fields and reuses a key
     postalCode: '',
   }
   const draft = {
+    policy: { version: '1.0', language: 'en', accepted: true } as const,
     userId: 'customer',
     name: 'Customer',
     delivery: { address, phone: '0987654321' },
@@ -38,6 +39,7 @@ test('live checkout submits a single request with server fields and reuses a key
   expect(post.mock.calls[0]).toEqual([
     '/orders/checkout',
     {
+      policy: draft.policy,
       currency: 'THB',
       idempotencyKey: expect.any(String),
       items: [{ variantId: variant.id, quantity: 2, unitPriceMinor: 189000 }],

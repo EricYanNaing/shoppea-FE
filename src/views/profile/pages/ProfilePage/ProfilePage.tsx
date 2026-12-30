@@ -1,6 +1,6 @@
 import { MobileMenu } from '@/views/home/components/mobile-menu'
 import { Link, useOutletContext } from 'react-router-dom'
-import { Package, ArrowLeft, MapPin, UserRound } from 'lucide-react'
+import { BookOpen, Package, ArrowLeft, MapPin, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { User } from '@/views/login/types'
 import { useDelivery } from '../../queries/useProfile'
@@ -45,6 +45,10 @@ export function ProfilePage() {
             <Link className={s.orders} to="/orders">
               <Package size={17} />
               {t('myOrders')}
+            </Link>
+            <Link className={s.orders} to="/profile/policies">
+              <BookOpen size={17} />
+              {t('legal.history')}
             </Link>
             <div>
               <UserRound size={18} />

@@ -1,0 +1,30 @@
+.consent {
+  font-size: 14px;
+  color: var(--text);
+  margin: 10px 0 16px;
+  scroll-margin: 100px;
+  label {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  input {
+    width: 19px;
+    height: 19px;
+    margin: 2px 0;
+  }
+  a {
+    display: inline;
+    min-height: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 550;
+  }
+  [role='alert'] {
+    color: #a21d36;
+    margin-top: 6px;
+  }
+}

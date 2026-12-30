@@ -43,7 +43,18 @@ test('registration sends only shopper form fields', async () => {
   const post = vi
     .spyOn(client, 'post')
     .mockResolvedValueOnce({ data: { data: { role: 'CUSTOMER' } } })
-  const input = { ...credentials, name: 'Test', confirmPassword: credentials.password }
+  const input = {
+    ...credentials,
+    policy: {
+      version: '1.0',
+      language: 'en',
+      accepted: true,
+      adult: true,
+      privacyAcknowledged: true,
+    } as const,
+    name: 'Test',
+    confirmPassword: credentials.password,
+  }
   const withRole = { ...input, role: 'MERCHANT' }
   await registerAccount(withRole)
   expect(post).toHaveBeenCalledWith('/auth/register', input)

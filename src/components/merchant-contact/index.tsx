@@ -14,7 +14,7 @@ type Props = {
 }
 
 export function MerchantContact({ name, contacts, message, pending }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [feedback, setFeedback] = useState('')
   const id = useId()
   const dialog = useRef<HTMLDialogElement>(null)
@@ -97,7 +97,18 @@ export function MerchantContact({ name, contacts, message, pending }: Props) {
                 <ArrowUpRight size={18} />
               </a>
             ))}
-            {pending && <p className={s.notice}>{t('waitForShop')}</p>}
+            {pending && (
+              <p className={s.notice}>
+                {t('waitForShop')} {t('legal.noPin')}{' '}
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={'/policies/safety?lang=' + i18n.language}
+                >
+                  {t('legal.safety')}
+                </a>
+              </p>
+            )}
           </div>
         </dialog>,
         document.body,

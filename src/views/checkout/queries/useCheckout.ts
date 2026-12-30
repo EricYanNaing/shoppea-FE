@@ -15,6 +15,7 @@ export function useCheckout() {
     retry: false,
     gcTime: 0,
     onSuccess: async (result, { userId, lines }) => {
+      void cache.invalidateQueries({ queryKey: ['policies', userId] })
       cache.setQueryData(checkoutKey(userId, result.id), result)
       void cache.invalidateQueries({ queryKey: ['orders', userId, 'list'] })
       cache.removeQueries({ queryKey: ['checkoutDraft', userId] })

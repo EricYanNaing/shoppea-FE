@@ -15,6 +15,13 @@ export function rememberLanguage(language: string) {
   }
 }
 export function initialLanguage() {
+  const requested = new URLSearchParams(location.search).get('lang')
+  if (
+    location.pathname.startsWith('/policies/') &&
+    requested &&
+    ['en', 'my', 'th'].includes(requested)
+  )
+    return requested
   try {
     if (cookieChoice() === 'all') return localStorage.getItem('language') || 'en'
   } catch {
