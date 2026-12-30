@@ -4,7 +4,9 @@ React, TypeScript and Vite. Use Node 24 and npm. Run `npm ci` then `npm run dev`
 
 ## Live development
 
-Run `npm run dev` in shoppea-server and shoppea-FE. Vite forwards /api to the server on port 3000. Open /register, create a test shopper and sign in. Production must route /api to the backend or set VITE_API_BASE_URL. Never put credentials in VITE_ variables.
+Run `npm run dev` in shoppea-server and shoppea-FE. Vite forwards /api to the server on port 3000. Open /register, create a test shopper and sign in. Never put credentials in VITE_ variables.
+
+On Vercel, use `VITE_API_BASE_URL=/api/v1` and `VITE_USE_MOCK_API=false`. The API rewrite in vercel.json forwards requests to Render before the React Router fallback handles page refreshes. On Render, include `https://shoppea-fe.vercel.app` in the comma-separated `CORS_ORIGIN` list without a trailing slash so the server accepts storefront POST requests. Redeploy after changing environment variables.
 
 Tests use mock mode. To explicitly enable the demo run `VITE_USE_MOCK_API=true npm run dev`. The alex@example.com demo account only exists in that mode.
 
