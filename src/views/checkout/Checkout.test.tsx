@@ -34,7 +34,7 @@ test('checkout requires contact and one address, retains unselected items and co
   await click('Add to cart · Classic Wristwatch')
   fireEvent.click(screen.getByRole('link', { name: 'Cart' }))
   await click('Increase quantity · Studio Headphones')
-  expect(readCart('demo').find((x) => x.product.id === '0')?.quantity).toBe(2)
+  await waitFor(() => expect(readCart('demo').find((x) => x.product.id === '0')?.quantity).toBe(2))
   fireEvent.click(screen.getByRole('checkbox', { name: /Classic Wristwatch/ }))
   await screen.findByText('Shopping cart (3)')
   await click('Checkout (2)')

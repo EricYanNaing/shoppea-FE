@@ -21,8 +21,9 @@ import s from './CheckoutPage.module.scss'
 export function CheckoutPage() {
   const { t } = useTranslation()
   const user = useOutletContext<User>()
-  const { data: delivery } = useDelivery(user.id)
-  const { lines } = useCart()
+  const saved = useDelivery(user.id)
+  const delivery = saved.data ?? { phone: '', address: null }
+  const { lines, loading, busy, error, retry } = useCart()
   const items = lines.filter((item) => item.selected)
   const groups = groupByShop(items)
   const ready = !!(delivery.address && delivery.phone)
@@ -37,6 +38,20 @@ export function CheckoutPage() {
   const edit = '/profile?from=checkout'
   if (order.data)
     return <Navigate replace to={'/orders/confirmation/' + encodeURIComponent(order.data.id)} />
+  if (saved.isError)
+    return (
+      <button className="secondary" onClick={() => void saved.refetch()}>
+        {t('retry')}
+      </button>
+    )
+  if (saved.isPending) return <progress aria-label={t('loading')} />
+  if (loading) return <progress aria-label={t('loading')} />
+  if (error)
+    return (
+      <button className="secondary" onClick={() => void retry()}>
+        {t('retry')}
+      </button>
+    )
   if (!items.length && order.isPending) return <progress aria-label={t('loading')} />
   if (!items.length) return <Navigate replace to="/cart" />
   function remember() {
@@ -146,7 +161,7 @@ export function CheckoutPage() {
             shipping={shippingFee(groups, shipping)}
             action={ready ? (mock ? 'placeOrder' : 'submitOrder') : 'completeProfile'}
             onAction={submit}
-            disabled={order.isPending}
+            disabled={order.isPending || busy}
           />
         </div>
       </div>

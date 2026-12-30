@@ -12,12 +12,16 @@ export function getDelivery(id: string): Delivery {
 export function saveDelivery(id: string, data: Delivery) {
   sessionStorage.setItem(deliveryKey(id), JSON.stringify(data))
 }
-export async function updateContact(user: User, values: Contact) {
+export async function fetchDelivery(id: string) {
+  if (mock) return getDelivery(id)
+  return (await client.get<ResponseData<Delivery>>('/users/me/delivery')).data.data
+}
+export async function updateContact(user: User, values: Contact, delivery: Delivery) {
   const { name, email, currentPassword } = values
   const changed = email !== user.email.toLowerCase()
-  if (name === user.name && !changed) return user
+  if (mock && name === user.name && !changed) return user
   if (mock)
     return (await import('@/utils/mock-auth')).updateDemo(user.id, name, email, currentPassword)
   const body = changed ? { name, email, currentPassword } : { name }
-  return (await client.patch<ResponseData<User>>('/users/me', body)).data.data
+  return (await client.patch<ResponseData<User>>('/users/me', { ...body, delivery })).data.data
 }

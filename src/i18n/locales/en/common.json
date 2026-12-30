@@ -208,7 +208,7 @@
   "orderPlaced": "Order placed",
   "splitNotice": "Each shop gets a separate order and QR code.",
   "directPayment": "Arrange payment directly with each shop. Shoppea won’t charge you.",
-  "deliveryLocal": "Your phone number and address stay in this tab and are sent to shops when you order.",
+  "deliveryLocal": "Your phone number and delivery address are saved to your account and shared with shops when you order.",
   "orderQr": "Order QR code for {{shop}}",
   "saveQr": "Save QR code",
   "copyId": "Copy order number",

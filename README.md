@@ -2,23 +2,13 @@
 
 React, TypeScript and Vite. Use Node 24 and npm. Run `npm ci` then `npm run dev` to open Home automatically on the first available Vite port. Run `npm test`, `npm run lint` and `npm run build` before shipping. Static hosting needs an index.html fallback for client routes.
 
-## Try the demo
+## Live development
 
-Development and tests use mock auth. Open /register to create a shopper account. Register with test details and log in using the same credentials. A built-in shopper is alex@example.com with password shoppea. Demo accounts live in memory until reload. The active session and built-in demo profile survive a tab reload. Never enter real credentials in demo mode.
+Run `npm run dev` in shoppea-server and shoppea-FE. Vite forwards /api to the server on port 3000. Open /register, create a test shopper and sign in. Production must route /api to the backend or set VITE_API_BASE_URL. Never put credentials in VITE_ variables.
 
-## API configuration
+Tests use mock mode. To explicitly enable the demo run `VITE_USE_MOCK_API=true npm run dev`. The alex@example.com demo account only exists in that mode.
 
-Copy .env.example to .env.local and set VITE_USE_MOCK_API=false to connect to the server on localhost:3000. Restart Vite. Production defaults to same-origin /api/v1 unless overridden. To preview a demo build explicitly use `VITE_USE_MOCK_API=true npm run build`. Keep secrets out of VITE_ variables.
-
-The cookie client supports login, session lookup, refresh, logout and customer registration. Only CUSTOMER sessions are accepted by the storefront. The shared server still handles other roles. No store is created by these forms.
-
-## Structure
-
-Each view owns api, components, constants, fake-responses, pages, queries, utils, types.ts and index.ts. Keep requests in api, hooks in queries and response fixtures in fake-responses. Home lists shops and products publicly. Submit a search with Enter or the search icon to match names in both lists. Product and shop categories filter independently. Selecting a shop opens its storefront. Home keeps filters in the URL and automatically loads 12 more products within 520px of the bottom. Shop cards load in batches of 12 near the end of the horizontal slider. Each visible shop previews up to three products. Product cards use the first 100 public shops to resolve shop names, falling back to the category if the shop is outside this directory. Guest profile and cart clicks open login. Signed-in cart actions update the current tab’s cart. For live API development, include the actual frontend origin in the server CORS_ORIGIN list. See DESIGN.md for visual rules.
-
-## Public catalog API
-
-Edit the development fixtures in `src/views/home/fake-responses/`. The product and shop files each represent a complete single-page response requested with a large limit. The mock API filters the full dataset and recalculates metadata for each request. Category files contain independent, unpaginated lists. The initial catalog includes 96 products, 24 shops, 12 product categories and 8 shop categories.
+Edit the development fixtures in `src/views/home/fake-responses/`. The product and shop files each represent a complete single-page response requested with a large limit. The mock API filters the full dataset and recalculates metadata for each request. Category files contain independent, unpaginated lists. The initial catalog includes 96 products, 24 shops, 51 product categories and 8 shop categories.
 
 Call the functions in `src/views/home/api/homeApi.ts` or use their React Query hooks in `queries/useHome.ts`. UI components should never import fixtures directly.
 
@@ -59,12 +49,11 @@ The landing carousel links to `/products` and `/shops`. Both directories use the
 
 ## Profile, cart and checkout
 
-Use test details only. Profile, cart, checkout and order routes require a signed-in shopper. Live name and email changes use `PATCH /users/me`. Changing the email requires the current password and a new login. Phone, one replaceable address and cart data use per-user session storage in the current tab.
+Use test details only. Profile, cart, checkout and order routes require a signed-in shopper. Live name and email changes use `PATCH /users/me`. Changing the email requires the current password and a new login. The backend saves phone, one replaceable delivery address and cart data per account.
 
 Checkout submits all selected variants once to `POST /orders/checkout` in live mode. Standard delivery is free and THB express adds ฿80 per shop. An interrupted attempt retains its request and retry key in this tab until success or replacement. Only purchased quantities are removed after success.
 
 Open **Profile → My orders** (`/orders`) for the paginated history. Each shop order has its own status, amount and downloadable QR. The confirmation route `/orders/confirmation/:checkoutId` reloads the full checkout. Share each QR or reference with its shop and arrange payment directly.
 
-Development uses demo data by default. Demo receipts stay in session storage for this tab and never reach merchants. To use the server, apply the order migrations described in `shoppea-server/user_guide/orders.md`, set `VITE_USE_MOCK_API=false` and `VITE_API_BASE_URL` to your server's API root including `/api/v1` in `.env.development.local`, then restart Vite. Sign in with a real customer account.
 
 In **Profile → My orders**, expand a shop order to view its dated status history. The visible list refreshes every minute and on demand. Tracking is read-only and reflects updates from the server. Demo orders remain pending until expiry.

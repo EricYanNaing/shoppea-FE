@@ -7,7 +7,9 @@ import { sessionKey } from '@/views/login/constants/login'
 import type { User } from '@/views/login/types'
 import type { Product, Shop } from '@/views/home/types'
 import { initialVariant } from '@/views/product-detail/utils/product-helper'
-import { readCart, writeCart } from '../api/cartApi'
+import { mock } from '@/configs/environment'
+import { useMutation, useIsMutating } from '@tanstack/react-query'
+import { fetchCart, persistCart, readCart, type CartSnapshot } from '../api/cartApi'
 import { cartKey } from '../constants/cart'
 import { addLine, units } from '../utils/cart-helper'
 import type { CartLine } from '../types'
@@ -17,20 +19,44 @@ export function useCart() {
   const cache = useQueryClient()
   const id = user?.id
   const key = [cartKey(id ?? 'guest')]
-  const { data: lines } = useQuery({
+  const options = {
     queryKey: key,
-    queryFn: () => (id ? readCart(id) : []),
-    initialData: () => (id ? readCart(id) : []),
-    staleTime: Infinity,
-  })
-  function save(change: (current: CartLine[]) => CartLine[]) {
-    if (!id || cache.getQueryData<User>(sessionKey)?.id !== id) return false
-    const next = change(readCart(id))
-    writeCart(id, next)
-    cache.setQueryData(key, next)
-    return true
+    queryFn: () => fetchCart(id!),
+    staleTime: mock ? Infinity : 30000,
   }
-  return { lines, count: units(lines), save }
+  const cart = useQuery({
+    ...options,
+    enabled: !!id,
+    initialData: () => (mock && id ? { version: 0, lines: readCart(id) } : undefined),
+  })
+  const lines = cart.data?.lines ?? []
+  const mutationKey = ['saveCart', id]
+  const busy = useIsMutating({ mutationKey }) > 0
+  const mutation = useMutation({
+    mutationKey,
+    scope: { id: key[0] },
+    mutationFn: async (change: (current: CartLine[]) => CartLine[]) => {
+      if (!id || cache.getQueryData<User>(sessionKey)?.id !== id) return false
+      const current = await cache.fetchQuery(options)
+      const next = change(current.lines)
+      await cache.cancelQueries({ queryKey: key })
+      const result = await persistCart(id, current.version, next)
+      cache.setQueryData<CartSnapshot>(key, result)
+      return true
+    },
+    onError: () => {
+      void cache.invalidateQueries({ queryKey: key })
+    },
+  })
+  return {
+    lines,
+    count: units(lines),
+    save: mutation.mutateAsync,
+    busy,
+    loading: cart.isLoading,
+    error: cart.isError,
+    retry: cart.refetch,
+  }
 }
 
 export function useAddToCart() {
@@ -65,7 +91,7 @@ export function useAddToCart() {
         shop = (await getProductShop(slug)).data
       }
       const line = { product, shop, variant, quantity, selected: true }
-      if (save((current) => addLine(current, line)))
+      if (await save((current) => addLine(current, line)))
         toast.success(t('added'), {
           action: { label: t('cart'), onClick: () => navigate('/cart') },
         })

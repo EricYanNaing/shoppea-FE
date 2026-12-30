@@ -15,19 +15,19 @@ import type { CartLine } from '../../types'
 import s from './CartPage.module.scss'
 export function CartPage() {
   const { t } = useTranslation()
-  const { lines, count, save } = useCart()
+  const { lines, count, save, busy, loading, error, retry } = useCart()
   const navigate = useNavigate()
   const selected = lines.filter((item) => item.selected)
   function update(items: CartLine[], patch: Partial<Pick<CartLine, 'quantity' | 'selected'>>) {
-    save((current) =>
+    void save((current) =>
       current.map((line) =>
         items.some((i) => i.variant.id === line.variant.id) ? { ...line, ...patch } : line,
       ),
-    )
+    ).catch(() => toast.error(t('failed')))
   }
-  function changeVariant(item: CartLine, variant: CartLine['variant']) {
+  async function changeVariant(item: CartLine, variant: CartLine['variant']) {
     try {
-      save((current) => {
+      await save((current) => {
         const old = current.find((line) => line.variant.id === item.variant.id)
         if (!old) return current
         const other = current.find((line) => line.variant.id === variant.id)
@@ -49,12 +49,24 @@ export function CartPage() {
   function remove(items: CartLine[], all = false) {
     if (items.length) setRemoval({ items, all })
   }
-  function confirmRemoval() {
+  async function confirmRemoval() {
     if (!removal) return
     const ids = new Set(removal.items.map((item) => item.variant.id))
-    if (save((current) => current.filter((line) => !ids.has(line.variant.id))))
+    if (
+      await save((current) => current.filter((line) => !ids.has(line.variant.id))).catch(() => {
+        toast.error(t('failed'))
+        return false
+      })
+    )
       toast.success(t('removed'))
   }
+  if (loading) return <progress aria-label={t('loading')} />
+  if (error)
+    return (
+      <button className="secondary" onClick={() => void retry()}>
+        {t('retry')}
+      </button>
+    )
   const first = removal?.items[0]
   return (
     <div className={s.page}>
@@ -120,6 +132,7 @@ export function CartPage() {
             items={selected}
             currency={lines[0].product.currency}
             action="checkout"
+            disabled={busy}
             onAction={() => navigate('/checkout')}
           />
         </div>

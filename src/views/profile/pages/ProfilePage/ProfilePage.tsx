@@ -10,7 +10,15 @@ import s from './ProfilePage.module.scss'
 export function ProfilePage() {
   const user = useOutletContext<User>()
   const { t } = useTranslation()
-  const { data: delivery } = useDelivery(user.id)
+  const saved = useDelivery(user.id)
+  const delivery = saved.data ?? { phone: '', address: null }
+  if (saved.isError)
+    return (
+      <button className="secondary" onClick={() => void saved.refetch()}>
+        {t('retry')}
+      </button>
+    )
+  if (saved.isPending) return <progress aria-label={t('loading')} />
   return (
     <div data-account className={s.page}>
       <Link to="/" className="back">

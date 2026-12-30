@@ -1,7 +1,7 @@
 import type { categoryKinds } from './constants/home'
 
 export type CategoryKind = (typeof categoryKinds)[number]
-export type Category = { id: string; name: string; slug: string }
+export type Category = { cover?: string; id: string; name: string; slug: string }
 
 type Listing = {
   id: string
