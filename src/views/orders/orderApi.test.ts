@@ -48,8 +48,10 @@ test('live checkout submits a single request with server fields and reuses a key
     },
   ])
   expect(post.mock.calls[1][1]).toEqual(payload)
+  await placeOrder({ ...draft, policy: { ...draft.policy, language: 'th' } })
+  expect(post.mock.calls[2][1]).toMatchObject({ idempotencyKey: payload.idempotencyKey })
   await placeOrder({ ...draft, shipping: { [shop.id]: 'express' } })
-  expect(post.mock.calls[2][1]).not.toMatchObject({ idempotencyKey: payload.idempotencyKey })
+  expect(post.mock.calls[3][1]).not.toMatchObject({ idempotencyKey: payload.idempotencyKey })
 })
 test('live receipts, paginated orders and PNG use the authenticated API client', async () => {
   const get = vi.spyOn(client, 'get').mockResolvedValue({ data: { data: { id: 'receipt' } } })

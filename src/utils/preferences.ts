@@ -1,10 +1,13 @@
+import { policyVersion } from '@/views/policies/constants/policies'
 export type Choice = 'essential' | 'all'
 export function cookieChoice(): Choice | undefined {
   const stored = document.cookie
     .split('; ')
     .find((pair) => pair.startsWith('shoppea_consent='))
     ?.split('=')[1]
-  return stored === 'essential' || stored === 'all' ? stored : undefined
+  const [choice, version] = stored?.split(':') ?? []
+  if (version && version !== policyVersion) return undefined
+  return choice === 'essential' || choice === 'all' ? choice : undefined
 }
 export function rememberLanguage(language: string) {
   try {
@@ -32,7 +35,7 @@ export function initialLanguage() {
 export function saveChoice(choice: Choice, language: string) {
   document.cookie =
     'shoppea_consent=' +
-    choice +
+    [choice, policyVersion, language, Date.now()].join(':') +
     '; Path=/; SameSite=Lax; Max-Age=15552000' +
     (location.protocol === 'https:' ? '; Secure' : '')
   rememberLanguage(language)

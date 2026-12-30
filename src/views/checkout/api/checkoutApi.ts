@@ -35,7 +35,9 @@ export async function placeOrder(draft: CheckoutDraft) {
   // Keep a failed or interrupted attempt replayable even after a reload.
   const previous = readAttempt(draft.userId)
   const idempotencyKey =
-    previous && JSON.stringify(previous.body) === JSON.stringify(body)
+    previous &&
+    JSON.stringify({ ...previous.body, policy: undefined }) ===
+      JSON.stringify({ ...body, policy: undefined })
       ? previous.idempotencyKey
       : crypto.randomUUID()
   sessionStorage.setItem(attemptKey(draft.userId), JSON.stringify({ body, idempotencyKey }))

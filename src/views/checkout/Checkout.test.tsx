@@ -58,6 +58,8 @@ test('checkout requires contact and one address, retains unselected items and co
   await screen.findByDisplayValue('Ring bell')
   fireEvent.click(await screen.findByRole('radio', { name: /Express delivery/ }))
   expect(screen.getAllByText(/3,860/).length).toBeGreaterThan(0)
+  await click('Place demo order')
+  await screen.findByText('Please read and accept the policies to continue.')
   fireEvent.click(await screen.findByRole('checkbox'))
   await click('Place demo order')
   await screen.findByText('Demo order confirmed', {}, { timeout: 2500 })
